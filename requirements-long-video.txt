@@ -1,0 +1,12 @@
+# 61 秒长片（MiniMaxH3LongFilm61）运行依赖
+#
+# 1. ComfyUI >= 0.33（需要原生 MiniMax H3 任意关键帧 / AV 掩码支持）
+# 2. Herrgotts H3 Infinite Continuation Suite v1.4（GPL-3.0，提供原生续接节点）：
+#      cd ComfyUI/custom_nodes
+#      git clone https://github.com/HerrgottMargott/Herrgotts-H3-Infinite-Continuation-Suite.git
+#    需要其中的 H3ContinuousStartV14 / H3ContinuousContinueV14 /
+#    H3ContinuousAnalyzeHandoverV14 节点；安装后重启 ComfyUI。
+# 3. 模型文件（与普通 U11 相同）：H3 FL2VA/Hybrid 底模、qwen3vl_32b CLIP、
+#    minimax_h3_video_vae_fp16、minimax_h3_audio_vae_fp32。
+#
+# 本项目无额外 pip 依赖；长片分段、断点与拼接由 nodes/longfilm*.py 自带实现。

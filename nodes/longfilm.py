@@ -15,7 +15,12 @@ def require_capabilities(registry=None):
         registry = getattr(nodes, 'NODE_CLASS_MAPPINGS', {})
     missing = [name for name in INFINITE_NODES if name not in registry]
     if missing:
-        raise RuntimeError('61 秒长片需要 Herrgotts H3 Infinite v1.4；缺少节点：' + ', '.join(missing) + '。请安装依赖并重启 ComfyUI。')
+        raise RuntimeError(
+            '61 秒长片需要 Herrgotts H3 Infinite v1.4 续接套件；缺少节点：' + ', '.join(missing)
+            + '。安装：cd custom_nodes && git clone '
+              'https://github.com/HerrgottMargott/Herrgotts-H3-Infinite-Continuation-Suite.git '
+              '然后重启 ComfyUI。'
+        )
     return {name: registry[name] for name in INFINITE_NODES}
 
 
@@ -54,7 +59,14 @@ class MiniMaxH3LongFilm61:
             'story_json': ('STRING', {'multiline': True, 'default': '{}'}),
             'target': (['1080p', '2K'], {'default': '1080p'}),
             'seed': ('INT', {'default': 0, 'min': 0, 'max': 0xffffffffffffffff}),
-        }, 'optional': {'first_image': ('IMAGE',)}, 'hidden': {'prompt': 'PROMPT'}}
+        }, 'optional': {
+            'first_image': ('IMAGE', {'tooltip': 'I2VA 长片的首帧图；T2VA 故事请勿连接'}),
+            'steps': ('INT', {'default': 15, 'min': 1, 'max': 100, 'tooltip': '采样步数；套件验证基线为 15，加速模型可调低'}),
+            'sampler_name': (['res_multistep', 'euler', 'res'], {'default': 'res_multistep'}),
+            'scheduler': (['simple', 'beta', 'normal'], {'default': 'simple'}),
+            'shift_video': ('FLOAT', {'default': 12.0, 'min': 0.01, 'max': 100.0, 'step': 0.01, 'tooltip': '模型未打 SigmaShift 补丁时自动应用的 video shift'}),
+            'shift_audio': ('FLOAT', {'default': 3.0, 'min': 0.01, 'max': 100.0, 'step': 0.01}),
+        }, 'hidden': {'prompt': 'PROMPT'}}
     RETURN_TYPES = ('STRING', 'STRING', 'STRING')
     RETURN_NAMES = ('成片路径', '运行状态JSON', '项目名')
     OUTPUT_NODE = True
@@ -72,7 +84,9 @@ class MiniMaxH3LongFilm61:
         prompts = [json.loads(compile_prompt(story, c)) for c in chunks]
         return (json.dumps({'total_seconds': 61, 'total_frames': 1464, 'chunks': chunks}, ensure_ascii=False), json.dumps(prompts, ensure_ascii=False), str(project_name))
 
-    def generate(self, model, clip, video_vae, audio_vae, project_name, story_json, target, seed, first_image=None, prompt=None):
+    def generate(self, model, clip, video_vae, audio_vae, project_name, story_json, target, seed,
+                 first_image=None, steps=15, sampler_name='res_multistep', scheduler='simple',
+                 shift_video=12.0, shift_audio=3.0, prompt=None):
         story = validate_story(story_json)
         if target not in ('1080p', '2K'):
             raise ValueError('target must be 1080p or 2K')
@@ -86,7 +100,9 @@ class MiniMaxH3LongFilm61:
         except ImportError as exc:
             raise RuntimeError('61 秒运行后端尚未安装完整，无法开始生成。') from exc
         backend = LongFilmBackend(model=model, clip=clip, video_vae=video_vae, audio_vae=audio_vae,
-                                  capabilities=capabilities, first_image=first_image, prompt=prompt)
+                                  capabilities=capabilities, first_image=first_image, prompt=prompt,
+                                  steps=steps, sampler_name=sampler_name, scheduler=scheduler,
+                                  shift_video=shift_video, shift_audio=shift_audio)
         import folder_paths
         project = media.safe_project_dir(folder_paths.get_output_directory(), project_name)
         result = run_project(project, story, backend, target, seed)
