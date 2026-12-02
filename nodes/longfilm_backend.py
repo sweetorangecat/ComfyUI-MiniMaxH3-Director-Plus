@@ -159,6 +159,7 @@ class LongFilmBackend:
         self.total_vram_gb = _detect_total_vram_gb()
         self.generation_config = {
             "backend": BACKEND_NAME,
+            "backend_contract": 2,
             "capabilities": _capability_names(self.capabilities),
             "width": self.width,
             "height": self.height,
@@ -260,21 +261,26 @@ class LongFilmBackend:
             positive, latent = result[0], result[1]
             head_actual = 0
         else:
-            tail = int((handover or {}).get("landing_tail_frames", DEFAULT_LANDING_TAIL))
+            if not isinstance(handover, dict) or not handover.get("available"):
+                raise ValueError(
+                    "第 %d 段缺少上一段的原生安全交接元数据（H3_CONTINUOUS_HANDOVER），无法续接"
+                    % (int(chunk.get("index", 0)) + 1)
+                )
             continue_cls = self._capability("H3ContinuousContinueV14")
             LOGGER.info(
-                "[H3 长片] 第 %d 段：Continue 原生续接（%s 帧，上下文 %d，落点尾 %d）",
-                chunk.get("index", 0) + 1, sample_frames, CONTEXT_FRAMES, tail,
+                "[H3 长片] 第 %d 段：Continue 原生掩码续接（净新增 %d 帧 + 上下文 %d）",
+                chunk.get("index", 0) + 1, sample_frames - CONTEXT_FRAMES, CONTEXT_FRAMES,
             )
             result = _unwrap(continue_cls().build(
                 clip=self.clip, vae=self.video_vae, previous_latent=previous_latent,
                 prompt=text, width=self.width, height=self.height,
-                duration=sample_frames / FPS,
-                context_frames=str(CONTEXT_FRAMES),
-                handover_mode="manual",
-                alignment_mode="phase_aligned_extended",
-                manual_landing_tail_frames=tail,
-                handover=None,
+                duration=(sample_frames - CONTEXT_FRAMES) / FPS,
+                masked_context_frames=str(CONTEXT_FRAMES),
+                audio_feather_ticks=0,
+                ref_image_size="match",
+                duration_mode="Net New Content",
+                audio_tail_carryover="Full Previous Tail",
+                handover=handover,
             ))
             result = result if isinstance(result, (tuple, list)) else (result,)
             positive, latent = result[0], result[1]
@@ -294,22 +300,35 @@ class LongFilmBackend:
         images, audio = self._decode_av(sampled)
         total_frames = int(images.shape[0])
         visible_start = head_actual
-        visible_end = head_actual + visible_frames
+
+        # 原生安全交接：冻结/亮度安全边界决定本段可见末端，接缝天然无缝。
+        handover_out = self._analyze_handover(images)
+        safe_end = handover_out.get("handover_end_frame")
+        if isinstance(safe_end, int) and head_actual < safe_end < total_frames:
+            visible_end = int(safe_end)
+        else:
+            # 兜底：分析器未给出安全边界时退回计划账本窗口。
+            visible_end = head_actual + visible_frames
+            LOGGER.warning(
+                "[H3 长片] 安全交接边界缺失（%r），退回计划可见窗口 %d–%d",
+                safe_end, visible_start, visible_end,
+            )
         if visible_end > total_frames:
+            visible_end = total_frames
+        if visible_end <= visible_start:
             raise ValueError(
-                f"长片段 {chunk.get('index', 0) + 1} 可见末端 {visible_end} 超过实际解码帧数 {total_frames}"
+                f"长片段 {chunk.get('index', 0) + 1} 可见窗口为空（{visible_start}–{visible_end} / {total_frames}）"
             )
 
         kept_images = images[visible_start:visible_end]
         kept_audio = self._slice_audio(audio, visible_start, visible_end)
 
-        handover_out = self._analyze_handover(images, visible_end, total_frames)
-
         latent_clean = {"samples": sampled["samples"]} if isinstance(sampled, dict) else sampled
         LOGGER.info(
-            "[H3 长片] 段完成：可见 %d–%d / %d 帧，落点尾 %d，冻结检测 %s",
+            "[H3 长片] 段完成：可见 %d–%d / %d 帧，安全边界 %s，落点尾 %s，冻结检测 %s",
             visible_start, visible_end, total_frames,
-            handover_out["landing_tail_frames"],
+            handover_out.get("handover_end_frame"),
+            handover_out.get("landing_tail_frames"),
             "有" if handover_out.get("freeze_detected") else "无",
         )
         return {
@@ -317,39 +336,28 @@ class LongFilmBackend:
             "audio": kept_audio,
             "latent": latent_clean,
             "handover": handover_out,
+            "kept_frames": int(visible_end - visible_start),
+            "head_actual": int(head_actual),
+            "visible_end_local": int(visible_end),
         }
 
-    def _analyze_handover(self, images, visible_end, total_frames):
-        """冻结检测诊断 + 供下一段使用的确定性手动交接参数。"""
-        handover = {
-            "available": True,
-            "backend": BACKEND_NAME,
-            "frame_count": int(total_frames),
-            "landing_tail_frames": int(max(0, total_frames - visible_end)),
-            "context_frames": CONTEXT_FRAMES,
-            "visible_local_end": int(visible_end),
-        }
-        analyzer = self.capabilities.get("H3ContinuousAnalyzeHandoverV14")
-        if analyzer is None:
-            return handover
-        try:
-            result = analyzer().analyze(
-                images=images, preset="Balanced", context_frames=str(CONTEXT_FRAMES))
-            result = _unwrap(result)
-            analysis = result[0] if isinstance(result, (tuple, list)) else result
-            if isinstance(analysis, dict):
-                handover["freeze_detected"] = bool(analysis.get("freeze_detected"))
-                freeze_start = analysis.get("freeze_start_frame")
-                if freeze_start is not None:
-                    handover["freeze_start_frame"] = int(freeze_start)
-                if analysis.get("freeze_detected"):
-                    LOGGER.warning(
-                        "[H3 长片] 检测到上一段尾部冻结（起点约 %s 帧）；本段仍按计划账本续接，"
-                        "如成片末尾出现停滞请降低上一段动作复杂度",
-                        freeze_start,
-                    )
-        except Exception as exc:  # 诊断失败不影响主流程
-            LOGGER.warning("[H3 长片] 冻结检测诊断失败（不影响续接）: %s", exc)
+    def _analyze_handover(self, images):
+        """对完整解码帧跑 V14 冻结分析，返回原生 H3_CONTINUOUS_HANDOVER 元数据。"""
+        analyzer = self._capability("H3ContinuousAnalyzeHandoverV14")
+        result = _unwrap(analyzer().analyze(
+            images=images, preset="Balanced", context_frames=str(CONTEXT_FRAMES)))
+        analysis = result[0] if isinstance(result, (tuple, list)) else result
+        if not isinstance(analysis, dict) or "handover_end_frame" not in analysis:
+            raise ValueError("H3 长片：安全交接分析器未返回 handover_end_frame")
+        handover = _jsonable(analysis)
+        handover["available"] = True
+        handover["frame_count"] = int(images.shape[0])
+        handover["backend"] = BACKEND_NAME
+        if handover.get("freeze_detected"):
+            LOGGER.warning(
+                "[H3 长片] 检测到本段尾部冻结（起点约 %s 帧）：安全边界回退到 %s",
+                handover.get("freeze_start_frame"), handover.get("handover_end_frame"),
+            )
         return handover
 
     # --------------------------------------------------------------- exports

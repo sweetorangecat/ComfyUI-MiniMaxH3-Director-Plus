@@ -177,6 +177,10 @@ def run_project(project, story, backend, target, seed):
                     'video': {'name': video_path.name, 'sha256': media.sha256_file(video_path)},
                     'latent': {'name': latent_path.name, 'sha256': media.sha256_file(latent_path)},
                 }}
+                kept = result.get('kept_frames')
+                if isinstance(kept, int) and kept > 0:
+                    record['kept_frames'] = kept
+                    record['visible_window'] = [result.get('head_actual'), result.get('visible_end_local')]
                 del result
             state['chunks'].append(record)
             state['completed_frames'] = chunk['visible_end']
@@ -199,7 +203,9 @@ def run_project(project, story, backend, target, seed):
             state['status'] = 'cancelled'
         else:
             final_path = project / f'film-61s-{target}.mkv'
-            state['media'] = media.join_segments(exports, final_path, expected_frames=1464, fps=24)
+            kept_records = [r.get('kept_frames') for r in state['chunks']]
+            expected = sum(kept_records) if all(isinstance(k, int) and k > 0 for k in kept_records) else 1464
+            state['media'] = media.join_segments(exports, final_path, expected_frames=expected, fps=24)
             state['output'] = str(final_path)
             state['status'] = 'complete'
         media.atomic_write_json(state_path, state)
