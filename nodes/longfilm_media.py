@@ -171,7 +171,9 @@ def join_segments(paths, output_path, expected_frames=1464, fps=24):
         if any(info[key] != first[key] for key in ('width', 'height', 'sample_rate', 'channels')) or abs(info['fps'] - fps) > .001:
             raise ValueError('Segment AV formats must match')
     samples = sum(info['audio_samples'] for info in infos)
-    if samples != round(expected_frames * first['sample_rate'] / fps):
+    # 每段音频按 round(frames*rate/fps) 对齐，逐段取整之和与总帧数取整可能有
+    # 每段不到 1 个采样的累计舍入差，按段数放宽容差。
+    if abs(samples - round(expected_frames * first['sample_rate'] / fps)) > len(infos):
         raise ValueError('Audio samples do not match expected duration')
     temporary = _temporary(output_path)
     try:
