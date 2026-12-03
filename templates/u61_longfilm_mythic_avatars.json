@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "total_frames": 1464,
+  "mode": "T2VA",
+  "voice_mode": "none",
+  "title_zh": "《金云与靛》云海法相对决｜巨型尺度 + 双法相同步出手",
+  "global_setting": "Two celestial warriors fight one uninterrupted duel above a vast sea of clouds at dawn. SUBJECT A (the Golden general): an adult man in worn gold-bronze plate with a long vermilion celestial sash and a trailing golden head-streamer, holding a gilded halberd in his right hand. SUBJECT B (the Indigo ascetic): an adult figure in deep indigo robes and a featureless pale mask, with a long indigo prayer ribbon, holding a ringed staff with both hands. Both fighters stay hovering at a fixed height above the cloud surface for the entire film; both weapons stay in their owners' hands at all times; neither lands, falls, changes costume, or changes weapon. One fixed landmark never moves: a broken stone arch half-sunk in the cloud sea at the right background, with a single pale sun low on the horizon behind it. All impacts throw gold sparks, indigo light dust, shattered stone flakes and billowing cloud wisps instead of blood: no blood, no wounds, no gore. Effects use exactly two opposing colours, gold for A and indigo for B, bursting together on contact. Both fighters also project one giant avatar each from the seventh card onward, matching their own face, armour and weapon, and both avatars stay present until the finisher. Keep both silhouettes, both weapons, both sashes, the stone arch, screen direction and the pale dawn light identical in every shot.",
+  "overall_soundscape": "Continuous high-altitude wind, the low rush of moving cloud, the deep ring of halberd on staff, distant stone grinding, low breathing and effort grunts from both fighters, a sustained low overtone when the avatars form. No speech, no dialogue, no music.",
+  "non_diegetic_music": "None.",
+  "cards": [
+    {
+      "id": "card-1",
+      "start_frame": 0,
+      "end_frame": 216,
+      "opening_state": "Both fighters hover at opposite sides of the cloud sea, weapons lowered.",
+      "ending_state": "Both fighters circle with weapons raised, cloud wisps streaming around them.",
+      "camera": "One continuous wide aerial tracking shot at chest height, starting on the broken stone arch and drifting left to reveal both fighters; keep the arch in the right background; no cuts.",
+      "review_zh": "第1卡｜云海开场破局（轻震×1）",
+      "beats": [
+        {
+          "start_frame": 0,
+          "end_frame": 72,
+          "action": "The camera drifts left from the broken stone arch at chest height and reveals A in the left foreground in three-quarter profile facing right, his vermilion sash and golden head-streamer streaming to screen right, halberd held low; B glides out of the cloud haze on the right, first seen from behind then turning to three-quarter profile, pale mask lit by the low sun, staff held across the chest. Cloud wisps keep flowing between them and the pale dawn light holds constant as both close distance slowly without completing a strike.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 144,
+          "action": "B opens first: he sweeps the ringed staff upward and an indigo arc of light climbs off the rings and clips the broken arch, shattering loose stone into the cloud. A turns side-on and catches the arc across the halberd shaft; gold and indigo sparks burst together at the contact, both fighters slide back through the air half a pace, and the picture gives one light shake. Both remain side-on to camera.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 144,
+          "end_frame": 216,
+          "action": "B follows with two quick staff thrusts at A's chest and shoulder; A parries the first with the halberd shaft and slips sidewise past the second, his vermilion sash flipping over his hip. Metal rings deeply, stone flakes keep tumbling into the cloud, wisps keep curling around their legs, and the two circle apart without lowering their weapons, still side-on to camera, the movement still in progress.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-2",
+      "start_frame": 216,
+      "end_frame": 432,
+      "opening_state": "Both fighters are circling with weapons raised.",
+      "ending_state": "Both fighters have traded places; a small notch is visible on B's staff ring.",
+      "camera": "The same continuous aerial shot arcs halfway around them at chest height, following their circular drift; keep the stone arch fixed in the right background; no cuts.",
+      "review_zh": "第2卡｜反击留缺口 + 换位（轻震×1）｜切点 243 落在持续游走",
+      "beats": [
+        {
+          "start_frame": 216,
+          "end_frame": 288,
+          "action": "Both fighters keep drifting along a slow circular path around each other, halberd and staff still crossed in a probing bind, cloud wisps swirling continuously around their feet and streaming sideways in the high wind. A gradually winds his torso, borrowing the rotation from the last parry. Neither strike is completed: the bind, the circling and the streaming sashes stay in progress, the vermilion sash and indigo ribbon both still pulled to screen right. This is a sustained transitional exchange, not a finished blow.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 288,
+          "end_frame": 360,
+          "action": "A snaps a backhand cut from that wound-up rotation and the halberd's crescent blade bites exactly where B's upper staff ring meets the shaft, opening one small notch there; indigo shards of light spray out of the notch. B yields by turning his wrists and leaning aside so the staff deflects, and a string of two-color sparks streams along the fresh notch. The picture gives one light shake. A stays side-on to camera.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 360,
+          "end_frame": 432,
+          "action": "The two fighters brush past each other and trade places, A still side-on and B now turning his back to camera, indigo robe settling behind him. Indigo light dust and gold sparks drift down into the cloud between them, stone flakes finish falling, and the broken arch remains unmoving in the right background while both keep their weapons raised and keep drifting.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-3",
+      "start_frame": 432,
+      "end_frame": 648,
+      "opening_state": "A is side-on, B shows his back, both circling.",
+      "ending_state": "A has been driven back across the cloud sea and now shows his back to camera; B has recovered.",
+      "camera": "The aerial shot stays behind A and pulls backward with his slide, showing his back and the incoming indigo wave head-on, then eases down to a low cloud-surface angle; no cuts.",
+      "review_zh": "第3卡｜对手招牌技「回身撩杖」（中震×1）｜切点 447 落在蓄力",
+      "beats": [
+        {
+          "start_frame": 432,
+          "end_frame": 504,
+          "action": "B draws the staff back half a pace and traces a slow indigo mandala in the air with the rings; loose cloud vapour is drawn toward the rings and keeps gathering into a thin swirling veil around the shaft. Both hold the confrontation without completing a strike, A side-on and B in three-quarter profile, sashes still streaming, the mandala still brightening and the vapour still accumulating.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 504,
+          "end_frame": 576,
+          "action": "B unleashes his signature technique: he pivots in the air and sweeps the staff in a rising return arc, the gathered indigo vapour peeling up off the cloud surface and rolling toward A as a low wave. It slams flat into A's halberd and drives him three full paces backward with the weapon still in his grip; he is knocked around so his back now faces camera, and the vermilion sash is flattened and snapped by the pressure wave. The picture shakes visibly and a wall of cloud vapour and indigo light fills the frame.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 576,
+          "end_frame": 648,
+          "action": "A keeps sliding backward through the air, both boots ploughing two long furrows through the cloud surface, a vapour wave chasing him from behind. B recovers with his staff tip lowered, and the indigo wave thins into drifting indigo light dust; stone flakes keep tumbling and settling while A gradually arrests his slide, still with his back to camera.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-4",
+      "start_frame": 648,
+      "end_frame": 864,
+      "opening_state": "A is sliding backward, back to camera; B is advancing.",
+      "ending_state": "A is half-kneeling on the cloud surface with the halberd planted, B stands three paces away; both breathe hard.",
+      "camera": "The shot rides with B's advance at chest height, dips to a high downward angle on A at the low point, then settles to a wide low view; the stone arch stays in frame; no cuts.",
+      "review_zh": "第4卡｜连击压制到最低点（中震×1）｜切点 651/855 都在持续拍",
+      "beats": [
+        {
+          "start_frame": 648,
+          "end_frame": 720,
+          "action": "B keeps closing with three driving steps, his staff rings riding along the halberd shaft and trailing a continuous ribbon of two-color sparks, while A gives ground one step at a time. The vermilion sash and indigo robe are pulled and flapped steadily by the high wind, cloud keeps boiling around their boots, and the grind of metal stays continuous; neither fighter completes a finishing blow and the pressure simply continues.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 720,
+          "end_frame": 792,
+          "action": "B lands a horizontal sweep across A's shoulder plate; A drops until one knee almost touches the cloud surface but stays upright, the halberd never leaving his right hand. Several gold-bronze plates chip off and spin away with gold sparks and indigo light dust, and a fresh rift splits the cloud under his boot. The picture shakes visibly.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 792,
+          "end_frame": 864,
+          "action": "At the low point A braces the halberd against the cloud surface, half-kneeling, chest heaving, eyes hardening; B stands three paces away with his staff tip resting low and his robe slowly coming to rest. Vapour and light dust settle slowly between them in the flat pale dawn light, their long shadows stretching across the cloud, the broken arch still behind them. Nothing completes; the standoff simply continues.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-5",
+      "start_frame": 864,
+      "end_frame": 1080,
+      "opening_state": "A is half-kneeling, halberd planted; B stands three paces away.",
+      "ending_state": "A is standing, a golden cloud dragon coils behind him; B has been pushed back behind an indigo ward.",
+      "camera": "The shot starts tight on the halberd butt striking the cloud surface, then cranes up and back into a very wide view to show the full scale of the raised cloud dragon, keeping both fighters and the stone arch in one frame; no cuts.",
+      "review_zh": "第5卡｜唯一大招「金云龙」（环境化武 + 巨型尺度，零震动）｜切点 1059 落在持续盘旋",
+      "beats": [
+        {
+          "start_frame": 864,
+          "end_frame": 936,
+          "action": "A slams the halberd butt down into the cloud surface; thin rifts keep spreading outward from the butt in branching lines and vapour begins lifting off the cloud in slow sheets. Both fighters hold their positions, A still half-kneeling and B still standing, the high wind and the pale dawn light unchanged, the rifts still propagating.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 936,
+          "end_frame": 1008,
+          "action": "The single ultimate technique forms: the whole cloud field is heaved upward, and gold firelight runs along the branching rifts to gather into one roughly three-hundred-meter-long coiling dragon of vapour, gold light and stone flakes. It rises from behind A, its scales made of compacted cloud and gold sparks, lowers its head and presses toward B; the surrounding vapour keeps boiling and the raised cloud stays in the scene. A comes up to a full stand with the halberd still in hand, and B braces and opens a flat indigo ward in front of him. No camera shake in this beat: the formation is held as a clean dramatic pause.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1008,
+          "end_frame": 1080,
+          "action": "The cloud dragon's first wave crashes into the ward and drives B backward one pace; the ward holds but ripples with indigo light, and a rain of stone flakes, gold sparks and vapour spreads across the frame. The dragon keeps coiling behind A without dispersing, the broken stone arch sways slightly in the pressure wind but never falls, and both fighters remain tiny but clearly in view while the vapour slowly thins and the coils keep turning.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-6",
+      "start_frame": 1080,
+      "end_frame": 1296,
+      "opening_state": "The cloud dragon coils behind A; B is pressed back behind his ward.",
+      "ending_state": "Both fighters are in a fresh standoff, A with his halberd low, B with his staff held crosswise.",
+      "camera": "The aerial shot pushes in through the drifting sparks to a close three-quarter view of the clashing weapons, then eases back to a wide two-shot that keeps the dragon's scale visible; no cuts.",
+      "review_zh": "第6卡｜全力对轰（中震×1）+ 零震动对峙｜切点 1263 落在对峙",
+      "beats": [
+        {
+          "start_frame": 1080,
+          "end_frame": 1152,
+          "action": "B bursts out through his own ward, his staff rings flaring with indigo light, and brings down a full-power cut that splits the dragon's head open at one side, sending its cloud scales down as a shower of gold vapour. A rides the collapse forward in a bounding glide; halberd and staff meet in mid-air and a double burst of gold and indigo sparks fills the frame. The picture shakes visibly.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1152,
+          "end_frame": 1224,
+          "action": "The two fighters keep colliding at close quarters through three rapid exchanges: halberd shaft against staff rings, butt against shoulder plate, then crescent blade against staff shaft, each contact producing an immediate block and a counter. The dragon's remaining coils keep turning slowly behind them, gold vapour keeps falling, and both fighters stay side-on to camera with their weapons in hand; the exchange stays in progress rather than resolving.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1224,
+          "end_frame": 1296,
+          "action": "A uses the rebound of the last collision to give half a step back and lower his halberd into a loaded guard; B simultaneously draws his staff crosswise in front of his chest. They hold the standoff across drifting gold vapour, only breathing, high wind and the low overtone audible, the pale dawn light steady; the picture is deliberately still with no shake at all, and nothing completes.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-7",
+      "start_frame": 1296,
+      "end_frame": 1464,
+      "opening_state": "Both fighters are braced in the standoff, A's halberd low, B's staff crosswise.",
+      "ending_state": "A stands holding his halberd at center-left; B is on one knee behind him; vapour settles; the picture freezes.",
+      "camera": "One continuous aerial shot that rushes forward with the final charge, whips sideways through the crossing, then lands in a locked wide frame for the final held image; no cuts except the single white flash frame.",
+      "review_zh": "第7卡｜法相同步终结技 + 定格（重震×1、白闪×1、轻震×1）",
+      "beats": [
+        {
+          "start_frame": 1296,
+          "end_frame": 1368,
+          "action": "Both fighters launch at the same instant and both giant avatars behind them strike in perfect sync with their smaller bodies; halberd and staff cross in one passing instant and throw one continuous two-color arc of gold and indigo light across the entire frame. At the exact crossing the picture flashes pure white for one frame and every sound is cut out for that instant; their momentum carries them past each other without stopping.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1368,
+          "end_frame": 1416,
+          "action": "A lands facing camera with his back to B, the vermilion sash and golden head-streamer settling behind him; half a beat later the small notch left on B's upper staff ring in the second exchange bursts with gold sparks and indigo shards, and B staggers two steps down onto one knee with his staff tip planted in the cloud surface, his avatar cracking at the same shoulder. Two gold-bronze plates also break off A's shoulder and his avatar's shoulder, so the winner pays a small price. The picture shakes hard and the whole frame is flashed white three times by gold light.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1416,
+          "end_frame": 1464,
+          "action": "The final tableau holds: A stands at center-left with his halberd lowered and his golden avatar slowly dissolving into vapour behind him, B kneels in the right background with his fading indigo avatar, the broken stone arch still stands far behind them, gold sparks and the last cloud wisps drift down through the pale dawn light. The picture gives one light shake and then settles into a complete freeze; sound falls away to high wind and the low rush of cloud.",
+          "indivisible": false
+        }
+      ]
+    }
+  ]
+}

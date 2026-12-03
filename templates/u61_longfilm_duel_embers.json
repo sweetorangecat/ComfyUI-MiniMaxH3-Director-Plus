@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "total_frames": 1464,
+  "mode": "T2VA",
+  "voice_mode": "none",
+  "title_zh": "《烬与碧》古战场双武士对决｜三幕八拍扩展·环境化武大招",
+  "global_setting": "Two armored warriors fight a single uninterrupted duel on a ruined ancient battlefield at sunset. SUBJECT A (the Ember fighter): a broad-shouldered adult man in weathered red-copper scale armor, a long crimson battle robe that streams in the wind, and a red silk forehead ribbon with a long trailing tail; he holds a chipped single-edged long saber in his right hand. SUBJECT B (the Jade fighter): a lean adult man in dark teal lamellar armor and a slate grey cloak, his face hidden behind a featureless bronze mask; he holds a straight longsword with both hands. Both fighters stay standing on the ground for the entire film; both weapons stay in their owners' hands at all times; neither mounts, flies, transforms, drops a weapon, changes costume, or changes armor. One cracked stone banner pole stands motionless in the right background as a fixed spatial anchor, with a collapsed city gate further behind; the ground is dry cracked loam. Low sunset backlight rims both figures and dust hangs in the air. All impacts throw red-gold sparks, jade-green light dust, chipped armor flakes and loam clods instead of blood or wounds: no blood, no gore, no open wounds. Attack effects use exactly two opposing colours: red-gold for A and jade-green for B, and both colours burst together wherever they collide. Keep both silhouettes, armor, weapons, the banner pole, screen direction and the warm backlight identical in every shot.",
+  "overall_soundscape": "Continuous dry wind, boots grinding on cracked loam, the ring and scrape of steel on steel, rolling dust and tumbling pebbles, low male breathing and effort grunts from both fighters. No speech, no dialogue, no music.",
+  "non_diegetic_music": "None.",
+  "cards": [
+    {
+      "id": "card-1",
+      "start_frame": 0,
+      "end_frame": 216,
+      "opening_state": "Both fighters are already in their starting positions, six paces apart, weapons lowered.",
+      "ending_state": "Both fighters remain standing and circling, weapons raised, still roughly six paces apart.",
+      "camera": "One continuous low handheld tracking shot at knee height, starting on the cracked banner pole and drifting left to reveal both fighters; keep the pole in the right background throughout; no cuts, no freeze, no static tripod.",
+      "review_zh": "第1卡｜开场破局 + 第一次正面交锋（轻震×1）。持续拍收尾，为下一卡留出可继承的运动。",
+      "beats": [
+        {
+          "start_frame": 0,
+          "end_frame": 72,
+          "action": "The camera drifts left from the cracked banner pole at knee height and reveals A standing in the left foreground in three-quarter profile, facing right, saber tip dragging one shallow line through the loam; B walks out of the dust haze on the right, first seen from behind and then turning to three-quarter profile, sword held low. A's crimson robe and red ribbon tail stream steadily to screen right in the wind. Dust drifts between them and the sunset backlight holds constant; both fighters keep closing distance slowly without completing a strike.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 144,
+          "action": "B opens first: he steps in and sweeps his longsword upward from the hip, a jade-green arc of sword light climbing off the blade and clipping the base of the banner pole, shattering loose stone. A turns side-on and catches the arc across the flat of his saber; red-gold and jade-green sparks burst together at the contact point, both men slide back half a pace, and the picture gives one light shake. Both remain side-on to camera.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 144,
+          "end_frame": 216,
+          "action": "B follows with two quick thrusts at A's chest and shoulder; A parries the first with the saber spine and slips sidewise past the second, his robe flipping over his hip. Steel rings and scrapes, pebbles keep skittering across the loam, dust keeps settling around their boots, and the two fighters circle apart without lowering their weapons, still side-on to camera, the movement still in progress.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-2",
+      "start_frame": 216,
+      "end_frame": 432,
+      "opening_state": "Both fighters are circling with weapons raised, six paces apart.",
+      "ending_state": "Both fighters have traded places; A is still side-on, B now shows his back to camera; a small notch is visible on B's sword guard.",
+      "camera": "The same continuous handheld shot arcs halfway around the two fighters at waist height, following their circular footwork; keep the banner pole fixed in the right background; no cuts.",
+      "review_zh": "第2卡｜主角反击留下缺口 + 换位（轻震×1）。物理切点 243 落在 beat1 的持续游走中。",
+      "beats": [
+        {
+          "start_frame": 216,
+          "end_frame": 288,
+          "action": "Both fighters keep walking a slow circular path around each other, saber and sword still crossed in a probing bind, dust swirling continuously around their boots and drifting sideways in the wind. A gradually winds his torso, borrowing the rotation from the last parry. Neither strike is completed: the bind, the circling and the streaming robes stay in progress throughout, with the crimson robe and grey cloak both still pulled to screen right. This is a sustained transitional exchange, not a finished blow.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 288,
+          "end_frame": 360,
+          "action": "A snaps a backhand cut from that wound-up rotation and the chipped edge bites exactly where B's sword guard meets the spine of the blade, opening one small notch there; jade-green shards of light spray out of the notch. B yields by turning his wrists and leaning aside so the blade deflects, and a string of two-color sparks streams along the fresh notch. The picture gives one light shake. A stays side-on to camera.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 360,
+          "end_frame": 432,
+          "action": "The two fighters brush past each other and trade places, A still side-on to camera and B now turning his back to camera, cloak settling behind him. Jade-green light dust and red-gold sparks drift down slowly in the space between them, pebbles finish rolling, and the banner pole remains unmoving in the right background while they keep their weapons raised and keep moving.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-3",
+      "start_frame": 432,
+      "end_frame": 648,
+      "opening_state": "A is side-on, B shows his back, both circling after the exchange.",
+      "ending_state": "A has been driven three paces back and now shows his back to camera; B has recovered his stance.",
+      "camera": "The handheld shot stays behind A and pulls backward with his slide, showing his back and the incoming jade-green wave head-on, then eases down to a low angle; no cuts.",
+      "review_zh": "第3卡｜对手招牌技 + 主角被掀退（中震×1）。物理切点 447 落在 beat1 的蓄力过程中。",
+      "beats": [
+        {
+          "start_frame": 432,
+          "end_frame": 504,
+          "action": "B draws his sword back half a pace and traces a slow jade-green sigil in the air with the point; loose dust is drawn toward the tip and keeps gathering into a thin swirling veil around the blade. Both fighters hold the confrontation without completing a strike, A side-on and B in three-quarter profile, cloaks and robe still streaming, the sigil still brightening and the dust still accumulating.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 504,
+          "end_frame": 576,
+          "action": "B unleashes his signature technique: he pivots on his leading foot and sweeps the sword in a rising return cut, the gathered jade-green wave peeling up off the ground and rolling across the loam toward A. It slams flat into A's saber and drives him three full paces backward with the weapon still in his grip; A is knocked around so his back now faces camera, and his crimson robe is flattened and snapped by the pressure wave. The picture shakes visibly and a wall of loam dust and jade-green light flakes fills the frame.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 576,
+          "end_frame": 648,
+          "action": "A keeps sliding backward on his heels, both boot soles ploughing two long furrows through the cracked loam, a dust wave chasing him from behind. B recovers with his sword tip lowered, and the jade-green wave thins into drifting jade light dust; broken stone chips keep tumbling and settling while A gradually arrests his slide, still with his back to camera.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-4",
+      "start_frame": 648,
+      "end_frame": 864,
+      "opening_state": "A is sliding backward, back to camera; B is advancing.",
+      "ending_state": "A is half-kneeling with the saber planted, B stands three paces away; both breathe hard.",
+      "camera": "The shot rides with B's advance at chest height, dips to a high downward angle on A at the low point, then settles to a wide low waist-height view; the banner pole stays in frame; no cuts.",
+      "review_zh": "第4卡｜连击压制到最低点（中震×1）。物理切点 651 与 855 均落在持续拍内。",
+      "beats": [
+        {
+          "start_frame": 648,
+          "end_frame": 720,
+          "action": "B keeps closing with three driving steps, his sword edge riding along the flat of A's saber and trailing a continuous ribbon of two-color sparks, while A gives ground one step at a time. The crimson robe and grey cloak are pulled and flapped steadily by wind and pressure, dust keeps boiling around their boots, and the grinding of steel stays continuous; neither fighter completes a finishing blow and the pressure simply continues.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 720,
+          "end_frame": 792,
+          "action": "B lands a horizontal cut across A's shoulder plate; A drops until one knee almost touches the loam but stays standing, his saber never leaving his right hand. Several red-copper armor flakes chip off and spin away with red-gold sparks and jade-green light dust, and a fresh crack splits the ground under his boot. The picture shakes visibly.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 792,
+          "end_frame": 864,
+          "action": "At the low point A braces the saber against the ground, half-kneeling, chest heaving, eyes hardening; B stands three paces away with his sword tip resting on the loam and his cloak slowly coming to rest. Dust and embers settle slowly between them in the flat sunset backlight, their long shadows stretching across the cracked ground, the banner pole still upright behind them. Nothing completes; the standoff simply continues.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-5",
+      "start_frame": 864,
+      "end_frame": 1080,
+      "opening_state": "A is half-kneeling, saber planted; B stands three paces away.",
+      "ending_state": "A is standing, the loam dragon coils behind him; B has been pushed back behind a jade-green ward.",
+      "camera": "The shot starts tight on the saber pommel striking the ground, then cranes up and back into a wide view to show the full scale of the raised loam dragon, keeping both fighters and the banner pole in one frame; no cuts.",
+      "review_zh": "第5卡｜唯一大招「熔焰地龙」（环境化武，零震动留白）。物理切点 1059 落在 beat3 的持续盘旋中。",
+      "beats": [
+        {
+          "start_frame": 864,
+          "end_frame": 936,
+          "action": "A slams the saber pommel down into the loam; thin cracks keep spreading outward from the pommel in branching lines and dust begins lifting off the ground in slow sheets. Both fighters hold their positions, A still half-kneeling and B still standing, the wind and the low backlight unchanged, the cracking still propagating.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 936,
+          "end_frame": 1008,
+          "action": "The single ultimate technique forms: the whole cracked field is heaved upward, and red-gold firelight runs along the branching cracks to gather into one roughly twenty-meter-long coiling dragon of loam, embers and stone chips. It rises from behind A, its scales made of broken stone and red-gold sparks, lowers its head and presses toward B; the surrounding dust keeps boiling and the raised ground stays in the scene. A comes up to a full stand with the saber still in hand, and B braces and opens a flat jade-green ward in front of him. No camera shake in this beat: the formation is held as a clean dramatic pause.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1008,
+          "end_frame": 1080,
+          "action": "The loam dragon's first wave crashes into the ward and drives B backward one pace; the ward holds but ripples with jade-green light, and a rain of stone chips, embers and dust spreads across the frame. The dragon keeps coiling behind A without dispersing, the cracked banner pole sways slightly in the pressure wind but never falls, and both fighters remain in view while the dust slowly thins and the coils keep turning.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-6",
+      "start_frame": 1080,
+      "end_frame": 1296,
+      "opening_state": "The loam dragon coils behind A; B is pressed back behind his ward.",
+      "ending_state": "Both fighters are in a fresh standoff, A with his saber low, B with his sword held crosswise.",
+      "camera": "The handheld shot pushes in through the falling embers to a close three-quarter view of the clashing blades, then eases back to a waist-height two-shot; follow the momentum of each collision rather than orbiting; no cuts.",
+      "review_zh": "第6卡｜全力对轰（中震×1）+ 零震动对峙留白。物理切点 1263 落在 beat3 的对峙中。",
+      "beats": [
+        {
+          "start_frame": 1080,
+          "end_frame": 1152,
+          "action": "B bursts out through his own ward, his longsword flaring with jade-green light, and brings down a full-power cut that splits the dragon's head open at one side, sending its stone scales down as a shower of embers. A rides the collapse forward in a bounding step; saber and sword meet in mid-air and a double burst of red-gold and jade-green sparks fills the frame. The picture shakes visibly.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1152,
+          "end_frame": 1224,
+          "action": "The two fighters keep colliding at close quarters through three rapid exchanges: saber spine against sword guard, pommel against shoulder plate, then blade flat against blade flat, each contact producing an immediate block and a counter. The dragon's remaining coils keep turning slowly behind them, embers keep falling, and both fighters stay side-on to camera with their weapons in hand; the exchange stays in progress rather than resolving.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1224,
+          "end_frame": 1296,
+          "action": "A uses the rebound of the last collision to give half a step back and lower his saber edge into a loaded guard; B simultaneously draws his sword crosswise in front of his chest. They hold the standoff across drifting embers, only breathing and the hiss of settling dust audible, the sunset backlight steady; the picture is deliberately still with no shake at all, and nothing completes.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-7",
+      "start_frame": 1296,
+      "end_frame": 1464,
+      "opening_state": "Both fighters are braced in the standoff, A's saber low, B's sword crosswise.",
+      "ending_state": "A stands holding his saber at center-left; B is on one knee behind him; dust and embers settle; the picture freezes on the final tableau.",
+      "camera": "One continuous shot that rushes forward with the final charge, whips sideways through the crossing, then lands in a locked waist-height wide frame for the final held image; no cuts except the single white flash frame.",
+      "review_zh": "第7卡｜终结技 + 定格（重震×1、白闪×1、轻震×1）。缺口回收、胜者也付出代价、定格收尾。",
+      "beats": [
+        {
+          "start_frame": 1296,
+          "end_frame": 1368,
+          "action": "Both fighters launch at the same instant; saber and sword cross in one passing instant and throw one continuous two-color arc of red-gold and jade-green light across the entire frame. At the exact crossing the picture flashes pure white for one frame and every sound is cut out for that instant; their momentum carries them past each other without stopping.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1368,
+          "end_frame": 1416,
+          "action": "A lands facing camera with his back to B, the crimson robe and red ribbon tail settling behind him; half a beat later the small notch left on B's sword guard in the second exchange bursts with red-gold sparks and jade-green shards, and B staggers two steps down onto one knee with his sword tip planted in the loam. Two red-copper flakes also break off A's shoulder plate, so the winner pays a small price. The picture shakes hard and the whole frame is flashed white three times by red-gold light.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1416,
+          "end_frame": 1464,
+          "action": "The final tableau holds: A stands at center-left with his saber lowered, B kneels in the right background, the cracked banner pole still stands far behind them, dust and the last embers drift down through the flat sunset backlight. The picture gives one light shake and then settles into a complete freeze; sound falls away to dry wind and the faint hiss of cooling embers.",
+          "indivisible": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "total_frames": 1464,
+  "mode": "T2VA",
+  "voice_mode": "none",
+  "title_zh": "《霓虹雨巷》赛博巷战｜机械义肢 vs 电磁长棍·环境化武大招",
+  "global_setting": "Two fighters clash in one uninterrupted duel in a narrow rain-soaked neon alley at night. SUBJECT A (the Magenta runner): an adult woman in a scuffed black technical jacket with a long magenta-lined coat whose hem whips in the wind, a magenta fibre-optic braid trailing from her left temple, and a short mono-edged blade held in her right hand; her left forearm is a visible brushed-steel prosthetic. SUBJECT B (the Cyan enforcer): a tall adult man in a dark armoured coat with a cyan-lit visor covering his face, wielding a two-handed telescopic baton that hums with cyan arcs. Both fighters stay on their feet on the wet pavement for the entire film; both weapons stay in their owners' hands at all times; neither changes outfit, gains or loses a limb, or changes weapon. One fixed landmark never moves: a tall flickering magenta signpole at the far end of the alley, with stacked cargo crates beside it. Rain falls steadily; puddles reflect magenta and cyan neon; wet concrete, drifting steam from a ground vent. All impacts throw magenta and cyan electrical sparks, shattered concrete chips, kicked water spray and steam instead of blood: no blood, no wounds, no gore. Effects use exactly two opposing colours, magenta for A and cyan for B, bursting together on contact. Keep both silhouettes, the prosthetic arm, both weapons, the signpole, screen direction and the neon reflections identical in every shot.",
+  "overall_soundscape": "Continuous heavy rain on concrete and metal, water splashing under boots, the crackle and clang of blade on baton, distant traffic hum, low breathing and effort grunts from both fighters, the electric buzz of the baton. No speech, no dialogue, no music.",
+  "non_diegetic_music": "None.",
+  "cards": [
+    {
+      "id": "card-1",
+      "start_frame": 0,
+      "end_frame": 216,
+      "opening_state": "Both fighters stand at opposite ends of the wet alley, weapons lowered.",
+      "ending_state": "Both fighters circle with weapons raised, water spraying around their boots.",
+      "camera": "One continuous low handheld tracking shot at ankle height along the puddles, drifting from the magenta signpole to reveal both fighters; keep the signpole in the far background; no cuts.",
+      "review_zh": "第1卡｜雨巷开场破局（轻震×1）",
+      "beats": [
+        {
+          "start_frame": 0,
+          "end_frame": 72,
+          "action": "The camera skims the puddles at ankle height and reveals A in the left foreground in three-quarter profile facing right, her magenta-lined coat hem and fibre-optic braid whipping to screen right in the wind, short blade held low; B steps out of the steam at the far end, first seen from behind then turning to three-quarter profile, cyan visor glowing, baton held across his chest. Rain keeps falling, steam keeps drifting from the ground vent, and both neon colours keep rippling in the puddles as the two close distance slowly without completing a strike.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 144,
+          "action": "B opens first: the baton extends with a cyan crackle and he sweeps it down in a diagonal arc that clips a stacked cargo crate, shattering its corner into concrete chips. A turns side-on and catches the arc on her steel prosthetic forearm; magenta and cyan sparks burst together at the contact and water sprays up from the puddle under her boots, both fighters sliding back half a pace. The picture gives one light shake. Both remain side-on to camera.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 144,
+          "end_frame": 216,
+          "action": "B follows with two rapid baton jabs at A's shoulder and ribs; A blocks the first with the prosthetic forearm and slips sidewise past the second, coat hem flipping over her hip. Metal clangs, water keeps sheeting off the crates, steam keeps curling around their legs, and the two circle apart without lowering their weapons, still side-on to camera, the movement still in progress.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-2",
+      "start_frame": 216,
+      "end_frame": 432,
+      "opening_state": "Both fighters are circling with weapons raised.",
+      "ending_state": "Both fighters have traded places; a small crack is visible on B's baton housing.",
+      "camera": "The same continuous shot arcs halfway around them at waist height through the rain, following their footwork; keep the signpole fixed in the far background; no cuts.",
+      "review_zh": "第2卡｜反击留缺口 + 换位（轻震×1）｜切点 243 落在持续游走",
+      "beats": [
+        {
+          "start_frame": 216,
+          "end_frame": 288,
+          "action": "Both fighters keep walking a slow circular path around each other, blade and baton still crossed in a probing bind, rain running down both coats and water swirling continuously around their boots. A gradually winds her shoulders, borrowing the rotation from the last block. Neither strike is completed: the bind, the circling and the streaming coat stay in progress, the magenta braid and the dark coat both still pulled to screen right. This is a sustained transitional exchange, not a finished blow.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 288,
+          "end_frame": 360,
+          "action": "A snaps a backhand cut from that wound-up rotation and the short blade bites exactly where B's baton housing meets the telescoping shaft, opening one small crack there; cyan sparks spit out of the crack. B yields by rolling his wrists and leaning aside so the shaft deflects, and a string of two-color sparks streams along the fresh crack. The picture gives one light shake. A stays side-on to camera.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 360,
+          "end_frame": 432,
+          "action": "The two fighters brush past each other and trade places, A still side-on and B now turning his back to camera, coat settling behind him. Cyan sparks and magenta light dust drift down through the rain between them, water keeps running off the crates, and the signpole still flickers at the far end while both keep their weapons raised and keep moving.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-3",
+      "start_frame": 432,
+      "end_frame": 648,
+      "opening_state": "A is side-on, B shows his back, both circling.",
+      "ending_state": "A has been driven back along the wet alley and now shows her back to camera; B has recovered.",
+      "camera": "The handheld shot stays behind A and pulls backward with her slide, showing her back and the incoming cyan wave head-on, then eases down to a low puddle-level angle; no cuts.",
+      "review_zh": "第3卡｜对手招牌技「回身撩棍」（中震×1）｜切点 447 落在蓄力过程",
+      "beats": [
+        {
+          "start_frame": 432,
+          "end_frame": 504,
+          "action": "B draws the baton back half a pace and traces a slow cyan ring in the air with its tip; puddle water is drawn upward into a thin swirling veil around the shaft and keeps gathering. Both hold the confrontation without completing a strike, A side-on and B in three-quarter profile, coat hems still streaming, the cyan ring still brightening and the water veil still thickening.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 504,
+          "end_frame": 576,
+          "action": "B unleashes his signature technique: he pivots on his leading foot and sweeps the baton in a rising return arc, the gathered cyan water sheet peeling up off the pavement and rolling toward A as a low wave. It slams flat into A's blade and drives her three full paces backward with the weapon still in her grip; she is knocked around so her back now faces camera, and the magenta-lined coat is flattened and snapped by the pressure. The picture shakes visibly and a wall of water spray, steam and cyan light fills the frame.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 576,
+          "end_frame": 648,
+          "action": "A keeps sliding backward on her heels, both soles ploughing two long sheets of water through the puddles, the spray wave chasing her from behind. B recovers with his baton tip lowered, and the cyan sheet thins into drifting light droplets; concrete chips keep skittering and settling while A gradually arrests her slide, still with her back to camera.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-4",
+      "start_frame": 648,
+      "end_frame": 864,
+      "opening_state": "A is sliding backward, back to camera; B is advancing.",
+      "ending_state": "A is half-kneeling with her blade planted, B stands three paces away; both breathe hard.",
+      "camera": "The shot rides with B's advance at chest height, dips to a high downward angle on A at the low point, then settles to a wide low view; the signpole stays in frame; no cuts.",
+      "review_zh": "第4卡｜连击压制到最低点（中震×1）｜切点 651/855 都在持续拍",
+      "beats": [
+        {
+          "start_frame": 648,
+          "end_frame": 720,
+          "action": "B keeps closing with three driving steps, his baton edge riding along the flat of A's blade and trailing a continuous ribbon of two-color sparks, while A gives ground one step at a time. The magenta coat hem and the dark armoured coat are pulled and flapped steadily by wind and pressure, rain keeps hammering the pavement, and the grind of metal stays continuous; neither fighter completes a finishing blow and the pressure simply continues.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 720,
+          "end_frame": 792,
+          "action": "B lands a horizontal sweep across A's prosthetic forearm; A drops until one knee almost touches the wet concrete but stays on her feet, the blade never leaving her right hand. Several steel plates chip off and spin away with magenta sparks and cyan light dust, and a fresh crack splits the puddle edge under her boot. The picture shakes visibly.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 792,
+          "end_frame": 864,
+          "action": "At the low point A braces the blade against the pavement, half-kneeling, chest heaving, eyes hardening; B stands three paces away with his baton tip resting on the concrete and his coat slowly coming to rest. Steam and rain settle slowly between them under the flickering magenta sign, their long reflections stretching across the puddles. Nothing completes; the standoff simply continues.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-5",
+      "start_frame": 864,
+      "end_frame": 1080,
+      "opening_state": "A is half-kneeling, blade planted; B stands three paces away.",
+      "ending_state": "A is standing, a magenta water-serpent coils behind her; B has been pushed back behind a cyan ward.",
+      "camera": "The shot starts tight on the blade pommel striking the wet concrete, then cranes up and back into a wide view to show the full scale of the raised water-serpent, keeping both fighters and the signpole in one frame; no cuts.",
+      "review_zh": "第5卡｜唯一大招「霓虹水蟒」（环境化武，零震动）｜切点 1059 落在持续盘旋",
+      "beats": [
+        {
+          "start_frame": 864,
+          "end_frame": 936,
+          "action": "A slams the blade pommel down into the puddles; thin cracks keep spreading outward from the pommel through the wet concrete and sheets of water begin lifting off the ground in slow ripples. Both fighters hold their positions, A still half-kneeling and B still standing, the rain and the neon reflections unchanged, the ripples still propagating.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 936,
+          "end_frame": 1008,
+          "action": "The single ultimate technique forms: the whole sheet of puddle water is heaved upward, and magenta light runs along the branching ripples to gather into one roughly twenty-meter-long coiling serpent of water, steam and reflected neon. It rises from behind A, its scales made of suspended droplets and magenta sparks, lowers its head and presses toward B; the surrounding rain keeps falling and the raised water stays in the scene. A comes up to a full stand with the blade still in hand, and B braces and opens a flat cyan ward in front of him. No camera shake in this beat: the formation is held as a clean dramatic pause.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1008,
+          "end_frame": 1080,
+          "action": "The water-serpent's first wave crashes into the ward and drives B backward one pace; the ward holds but ripples with cyan light, and a rain of droplets, magenta sparks and steam spreads across the frame. The serpent keeps coiling behind A without dispersing, the magenta signpole flickers harder in the pressure wind but never falls, and both fighters remain in view while the spray slowly thins and the coils keep turning.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-6",
+      "start_frame": 1080,
+      "end_frame": 1296,
+      "opening_state": "The water-serpent coils behind A; B is pressed back behind his ward.",
+      "ending_state": "Both fighters are in a fresh standoff, A with her blade low, B with his baton held crosswise.",
+      "camera": "The handheld shot pushes in through the spray to a close three-quarter view of the clashing weapons, then eases back to a waist-height two-shot; follow the momentum of each collision; no cuts.",
+      "review_zh": "第6卡｜全力对轰（中震×1）+ 零震动对峙｜切点 1263 落在对峙",
+      "beats": [
+        {
+          "start_frame": 1080,
+          "end_frame": 1152,
+          "action": "B bursts out through his own ward, his baton flaring with cyan light, and brings down a full-power cut that splits the serpent's head open at one side, sending its droplets down as a shower of spray. A rides the collapse forward in a bounding step; blade and baton meet in mid-air and a double burst of magenta and cyan sparks fills the frame. The picture shakes visibly.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1152,
+          "end_frame": 1224,
+          "action": "The two fighters keep colliding at close quarters through three rapid exchanges: blade flat against baton shaft, pommel against shoulder plate, then prosthetic forearm against baton guard, each contact producing an immediate block and a counter. The serpent's remaining coils keep turning slowly behind them, spray keeps falling, and both fighters stay side-on to camera with their weapons in hand; the exchange stays in progress rather than resolving.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1224,
+          "end_frame": 1296,
+          "action": "A uses the rebound of the last collision to give half a step back and lower her blade into a loaded guard; B simultaneously draws his baton crosswise in front of his chest. They hold the standoff across drifting spray, only breathing, rain and the electric buzz of the baton audible, the neon reflections steady; the picture is deliberately still with no shake at all, and nothing completes.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-7",
+      "start_frame": 1296,
+      "end_frame": 1464,
+      "opening_state": "Both fighters are braced in the standoff, A's blade low, B's baton crosswise.",
+      "ending_state": "A stands holding her blade at center-left; B is on one knee behind her; spray settles; the picture freezes.",
+      "camera": "One continuous shot that rushes forward with the final charge, whips sideways through the crossing, then lands in a locked waist-height wide frame for the final held image; no cuts except the single white flash frame.",
+      "review_zh": "第7卡｜终结技 + 定格（重震×1、白闪×1、轻震×1）",
+      "beats": [
+        {
+          "start_frame": 1296,
+          "end_frame": 1368,
+          "action": "Both fighters launch at the same instant; blade and baton cross in one passing instant and throw one continuous two-color arc of magenta and cyan light across the entire frame. At the exact crossing the picture flashes pure white for one frame and every sound is cut out for that instant; their momentum carries them past each other without stopping.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1368,
+          "end_frame": 1416,
+          "action": "A lands facing camera with her back to B, the magenta coat hem and fibre-optic braid settling behind her; half a beat later the small crack left on B's baton housing in the second exchange bursts with magenta sparks and cyan shards, and B staggers two steps down onto one knee with his baton tip planted in the wet concrete. Two steel plates also break off A's prosthetic forearm, so the winner pays a small price. The picture shakes hard and the whole frame is flashed white three times by magenta light.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1416,
+          "end_frame": 1464,
+          "action": "The final tableau holds: A stands at center-left with her blade lowered, B kneels in the right background, the flickering magenta signpole still stands at the far end, spray and the last sparks drift down through the steady rain, both neon colours still rippling in the puddles. The picture gives one light shake and then settles into a complete freeze; sound falls away to rain and distant traffic.",
+          "indivisible": false
+        }
+      ]
+    }
+  ]
+}
