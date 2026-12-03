@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "total_frames": 1464,
+  "mode": "T2VA",
+  "voice_mode": "none",
+  "title_zh": "《霜桥夺锋》雪夜窄桥 · 全程贴身近景 · 七幕高密度刀剑对决",
+  "global_setting": "Two adult swordsmen fight one uninterrupted duel at night on a NARROW ICED STONE BRIDGE. The bridge is only two paces wide with waist-high stone railings on both sides and thick fog below, so neither fighter can step back more than half a pace or move to the opposite side of the frame. SUBJECT A: a broad-shouldered man in a matte black travel cloak with a copper forearm guard, holding a chipped single-edged long dao in his RIGHT hand only. SUBJECT B: a lean man in a plain white close-fitting martial jacket with an indigo sash, holding a short straight jian with BOTH hands. A single iron wind lantern with warm amber light hangs from the right railing and stays there; one bare dead pine stands far behind in cold blue moonlight; a thin frozen puddle lies between their boots; thin snow covers the flagstones; snow falls steadily. LOCKED FOR THE ENTIRE FILM: both fighters stay within arm's reach, their shoulders overlap in a tight waist-up two-shot, both faces and both weapons are in frame, and at least one blade-to-blade or blade-to-body contact is visible in EVERY beat. They never separate to opposite sides of the frame, never use a wide or full-body shot, never put empty space between them. Both weapons stay in their owners' hands; neither drops a weapon, changes costume, flies, transforms, or leaves the bridge. The dao always belongs to A's right hand, the jian always to B's two hands. Screen direction never reverses: A is always on the left of the frame and B on the right. Attack light uses exactly two colours: copper-gold for A, cold blue-white for B, and both colours burst together ONLY at the single point where the blades touch. All impacts throw sparks, flying ice chips, scraped snow, a torn strip of cloth, or a tilted lantern instead of blood: NO blood, NO gore, NO wounds, NO open injuries. Keep both silhouettes, the black cloak, the white jacket, the copper guard, the indigo sash, both weapons, the lantern, the railing, the frozen puddle, the cold backlight and the screen direction identical in every shot.",
+  "overall_soundscape": "Continuous night wind over the bridge, steady soft snowfall, boots grinding and scraping thin snow off stone, the prolonged metallic grind and ring of two blades pressed together, low effort breathing from both men, ice chips skittering across flagstones, and the iron lantern creaking on its hook. No speech, no dialogue, no shouting, no music.",
+  "non_diegetic_music": "None.",
+  "cards": [
+    {
+      "id": "card-1",
+      "start_frame": 0,
+      "end_frame": 216,
+      "opening_state": "Both fighters already stand within arm's reach at the centre of the bridge, A on the left and B on the right, shoulders overlapping in a tight waist-up two-shot; the dao tip is already resting against the flat of the jian at chest height.",
+      "ending_state": "Both fighters still stand shoulder to shoulder with the blades pressed together, A having forced the guard down slightly; B's front boot has left one furrow in the snow; the pressure is still building.",
+      "camera": "One continuous tight waist-up two-shot at chest height with both fighters' shoulders overlapping, both faces and both weapons inside the frame at all times; no wide framing, no full-body long shot, no empty space between them, no cuts. The shot starts on the amber lantern and drifts left a hand's width to settle on the two overlapping figures; it never pulls back.",
+      "review_zh": "第1卡｜蓄：开场即接触（刀尖抵剑脊），第一次缓慢压刃，轻震×1。切点不在本卡。",
+      "soundscape": "A thin continuous metallic creak from the resting blades.",
+      "beats": [
+        {
+          "start_frame": 0,
+          "end_frame": 72,
+          "action": "The camera drifts left off the amber lantern and settles on the two overlapping figures: A on the left in the black cloak holds the chipped long dao in his right hand with its tip already resting against the flat of B's short jian at chest height; B grips the jian with both hands. Snowflakes land on the touching steel and melt at once. Both men are still, breathing, shoulders overlapping, both faces and both blades inside the tight waist-up frame; the contact and the falling snow keep going without resolving.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 144,
+          "action": "A initiates from that anchored stance and slowly leans his weight into the dao, pressing the jian's guard down one inch along a single continuous line; B receives it with both hands on the hilt and resists, his front boot sliding one long furrow through the thin snow. A thin string of copper-gold and cold blue-white sparks runs only along the single contact point. The picture gives one light shake. The blades stay crossed and pressed together for the whole beat and the pressure keeps building without finishing.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 144,
+          "end_frame": 216,
+          "action": "Keeping the blades pressed, both fighters shuffle half a step sideways along the narrow bridge toward the lantern, shoulders still overlapping, the amber light sliding slowly along the crossed steel. Sleeve wind brushes a line of snow off the right railing into the fog below. Their boots keep scraping two parallel furrows in the snow and the metallic grind stays continuous; the movement is still in progress and nothing resolves.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-2",
+      "start_frame": 216,
+      "end_frame": 432,
+      "opening_state": "Both fighters are shuffling sideways with blades pressed, A left, B right, shoulders overlapping, moving toward the amber lantern.",
+      "ending_state": "The two have traded half-positions: A now has the lantern behind his shoulder, B faces the lantern; the dao and jian are crossed again between their faces; one radial crack has opened in the frozen puddle.",
+      "camera": "One continuous tight waist-up two-shot at chest height with both fighters' shoulders overlapping, both faces and both weapons inside the frame at all times; no wide framing, no full-body long shot, no empty space between them, no cuts. The shot tracks sideways with the shuffle at chest height and pushes in a hand's width on each contact; it never widens.",
+      "review_zh": "第2卡｜起：第一记明确夺位（剑脊贴刀身）、换位、冰洼第一道裂纹，轻震×1。切点 243 落在 beat1 持续侧移。",
+      "soundscape": "One short bright ring as the blades slide free and re-bind.",
+      "beats": [
+        {
+          "start_frame": 216,
+          "end_frame": 288,
+          "action": "Both fighters keep shuffling sideways along the narrow bridge with the dao and jian still pressed together, shoulders overlapping, boots dragging two parallel furrows through the thin snow, the lantern light sliding steadily across the steel. Amber light and cold blue moonlight hold constant. Neither man completes a strike: the bind, the shuffle and the grinding stay in progress throughout. This is a sustained transitional exchange, not a finished blow.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 288,
+          "end_frame": 360,
+          "action": "B twists both wrists and slips the jian out of the bind, then lays its spine flat against the OUTER face of A's dao, levering the long blade half an inch out of line; A yields by turning his right wrist and keeps the dao in contact rather than pulling away. As A's rear heel takes the shift, it cracks the frozen puddle with one radial line. Copper-gold and cold blue-white sparks meet only where the two steel surfaces now touch. The picture gives one light shake and the new bind keeps sliding.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 360,
+          "end_frame": 432,
+          "action": "The two fighters brush past each other without separating and trade half-positions along the railing: A now has the lantern just behind his left shoulder, B faces the lantern, and they bring the dao and jian back into a cross at chest height between their faces. The iron lantern tilts one notch in the displaced air and swings back. Both remain inside the same tight waist-up two-shot with shoulders overlapping, both blades still touching, the exchange still in progress.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-3",
+      "start_frame": 432,
+      "end_frame": 648,
+      "opening_state": "A has the lantern behind his shoulder, B faces the lantern; dao and jian are crossed between their faces, shoulders overlapping.",
+      "ending_state": "The three-beat exchange has ended with the blades locked again at chest height; a strip of A's black cloak cuff has been shaved open; A's rear boot has cut a second long furrow into the frozen puddle.",
+      "camera": "One continuous tight waist-up two-shot at chest height with both fighters' shoulders overlapping, both faces and both weapons inside the frame at all times; no wide framing, no full-body long shot, no empty space between them, no cuts. The shot holds at chest height and pushes in slightly on each new bind, following the pressure rather than orbiting; the railing stays at the edge of frame.",
+      "review_zh": "第3卡｜密：三记递进（B压→A顶→B回推），主攻方交替，中震×1。切点 447 落在 beat1 持续加力。",
+      "soundscape": "Three short steel-on-steel scrapes, close and dry.",
+      "beats": [
+        {
+          "start_frame": 432,
+          "end_frame": 504,
+          "action": "B uses the jian's hilt to press down on the back of A's dao and keeps adding weight; A bends both knees and sinks one inch to receive it, their foreheads almost level, the two blades still in full contact at chest height. Snow is shaken off the steel in a fine continuous drift and the iron lantern creaks on its hook. The pressure and the grind stay continuous; neither fighter completes a blow and the bind simply keeps tightening.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 504,
+          "end_frame": 576,
+          "action": "A attacks from that low stance: he drives the dao's brass guard up into the jian's hilt to lever it open, and B folds his elbows to absorb it. The jian slides along A's copper forearm guard and shaves one clean strip of black cloth off the cloak cuff, the strip spinning away into the fog; no skin is shown. Copper-gold and cold blue-white sparks burst together only at that one contact point. The picture gives one visible shake and the blades stay close.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 576,
+          "end_frame": 648,
+          "action": "B counters at once and drives the short jian crosswise back onto A's dao, so the two edges lock again at chest height between their faces; A receives it with his right wrist low and lets his rear boot slide one long second furrow across the iced puddle, widening the radial crack. Ice chips skitter across the flagstones. Both men stay shoulder to shoulder in the tight two-shot, blades still locked, the exchange still in progress rather than resolved.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-4",
+      "start_frame": 648,
+      "end_frame": 864,
+      "opening_state": "A is low with his wrist down, B pressing the jian crosswise onto the dao, blades locked at chest height, shoulders overlapping.",
+      "ending_state": "A has reversed the pressure and is slowly driving B half a pace toward the right railing; both blades remain pressed together, shoulders still overlapping, the puddle now a web of radial cracks.",
+      "camera": "One continuous tight waist-up two-shot at chest height with both fighters' shoulders overlapping, both faces and both weapons inside the frame at all times; no wide framing, no full-body long shot, no empty space between them, no cuts. The shot rides with the pressure at chest height, dips a hand's width as A sinks, then rises back with his reversal; it never pulls back to a wide view.",
+      "review_zh": "第4卡｜逆：被压到桥栏 → 借栏反蹬夺势 → 持续贴身压制，中震×1。切点 651 / 855 均落在持续拍。",
+      "soundscape": "A low sustained grind plus one heavy boot stamp on ice.",
+      "beats": [
+        {
+          "start_frame": 648,
+          "end_frame": 720,
+          "action": "B keeps pushing the jian crosswise and steadily walks the pressure forward; A is forced to lean back until his shoulder blade touches the left railing, and a whole line of railing snow breaks loose and drops into the fog below. The two blades never part, both faces stay inside the tight waist-up frame, and their shoulders keep overlapping. The grinding, the falling snow and the pressure remain continuous; no finishing blow is completed.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 720,
+          "end_frame": 792,
+          "action": "A reverses from the railing: he kicks off the stone, drops low and drives his dao's spine up against the jian's guard, prying B's two-handed grip out of line while staying inside arm's reach. The stamped boot bursts the frozen puddle into a full web of radial cracks and the amber lantern swings hard to one side. Copper-gold and cold blue-white sparks meet only at the guard. The picture gives one visible shake; A's cloak hem snaps with the movement and the blades stay in contact.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 792,
+          "end_frame": 864,
+          "action": "A now keeps the close pressure on, slowly walking B half a pace toward the right railing with the dao and jian still pressed together, shoulders overlapping, both faces and both weapons in frame. Their boots plough two continuous furrows through the thin snow, the lantern keeps swinging in smaller arcs, and loose ice chips keep skittering underfoot. The pressure simply continues; nothing completes and the movement stays in progress.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-5",
+      "start_frame": 864,
+      "end_frame": 1080,
+      "opening_state": "A is driving B slowly toward the right railing, blades locked at chest height, shoulders overlapping, the puddle cracked into a web.",
+      "ending_state": "The single pressure ring has thinned into drifting ice crystals; the dao and jian are pressed together again at chest height; both men remain half a pace apart inside the same tight two-shot.",
+      "camera": "One continuous tight waist-up two-shot at chest height with both fighters' shoulders overlapping, both faces and both weapons inside the frame at all times; no wide framing, no full-body long shot, no empty space between them, no cuts. The shot stays locked at chest height without any shake, holds absolutely still through the burst, then eases in a hand's width as the blades re-bind; no cut, no whip, no pull-back.",
+      "review_zh": "第5卡｜爆：全片唯一大招「霜环」从贴身刀锁炸开，两人只被推开半步、绝不分离，零震动留白。切点 1059 落在 beat3 余波持续拍。",
+      "soundscape": "One deep compressed thud and a long hiss of displaced snow; then only wind.",
+      "beats": [
+        {
+          "start_frame": 864,
+          "end_frame": 936,
+          "action": "Both men sink their shoulders into the locked blades at the same instant and hold; a single hairline of copper-gold and cold blue-white light gathers along the touching edges, and falling snowflakes hang almost still between their faces. There is NO shake, NO flash and NO sound effect beyond the continuous wind and the creak of steel. The two figures stay shoulder to shoulder in the tight waist-up frame, the pressure still gathering and not yet released.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 936,
+          "end_frame": 1008,
+          "action": "The single ultimate technique erupts FROM the point where the blades are locked: one flat ring of pressure expands outward at chest height, flattening the falling snow into a single horizontal disc, lifting the whole line of railing snow off the stone, and swinging the iron lantern out almost sideways. The two fighters are pushed only HALF A PACE apart, still facing each other, still inside the same tight waist-up two-shot with their shoulders overlapping, both blades still pointing toward the other man. There is NO giant wall of light, NO dragon, NO creature, NO second burst, and absolutely NO camera shake: the burst is held as one clean dramatic pause, then the ring immediately begins to thin.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1008,
+          "end_frame": 1080,
+          "action": "The ring thins into slowly drifting ice crystals; the two fighters step back into the bind and press the dao and jian together again at chest height, shoulders overlapping once more. Their boots pack the lifted snow back down, the lantern swings back one notch at a time, and crystals keep settling on the crossed steel. The settling, the swing and the drifting snow stay in progress; nothing completes.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-6",
+      "start_frame": 1080,
+      "end_frame": 1296,
+      "opening_state": "The ring has faded; dao and jian are pressed together again at chest height, shoulders overlapping, snow still drifting.",
+      "ending_state": "The decisive crossing is over; the two fighters hold a fresh blade-to-blade standoff at chest height, shoulders overlapping, chests heaving, the frame completely steady.",
+      "camera": "One continuous tight waist-up two-shot at chest height with both fighters' shoulders overlapping, both faces and both weapons inside the frame at all times; no wide framing, no full-body long shot, no empty space between them, no cuts. The shot pushes in to the crossed steel for a few frames, rides the single crossing without whipping, then settles back to the same chest-height two-shot; no cuts.",
+      "review_zh": "第6卡｜决：压刃到底 → 决胜交叉一次白闪 → 零震动对峙，中震×1 + 白闪×1。切点 1263 落在 beat3 对峙持续拍。",
+      "soundscape": "One long steel scrape, one single hard clash, then a near-silent held breath.",
+      "beats": [
+        {
+          "start_frame": 1080,
+          "end_frame": 1152,
+          "action": "A twists his right wrist and drives the dao along the jian's spine all the way down to the guard, one continuous scrape; B receives it with both hands and is pressed half an inch lower, his elbows folding. A single travelling string of copper-gold and cold blue-white sparks follows the contact along the blade. The picture gives one visible shake. Both faces, both weapons and both overlapping shoulders stay inside the tight frame, and the blades never part.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1152,
+          "end_frame": 1224,
+          "action": "Both men step forward at the same instant and the dao and jian cross once between their faces; the frame flashes pure white for exactly ONE frame and all sound cuts out for that instant. Their momentum carries them through without separating and the edges bite back into a fresh bind. A's cloak hem is flipped up by his own forward step and B's indigo sash is tugged sideways by the displaced air; no blood, no wound, no injury. All colour returns on the very next frame.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1224,
+          "end_frame": 1296,
+          "action": "After the crossing the two fighters hold the new bind at chest height, shoulders overlapping, chests heaving, breath fogging between their faces, snow landing on the still-touching steel. Only wind, snowfall and low breathing are audible. The picture is deliberately completely steady with NO shake at all, and the standoff simply continues without completing or restarting anything.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-7",
+      "start_frame": 1296,
+      "end_frame": 1464,
+      "opening_state": "The two fighters hold a steady blade-to-blade standoff at chest height, shoulders overlapping, breath fogging between them.",
+      "ending_state": "Both fighters still stand facing each other within arm's reach on the bridge, weapons lowered but still in hand, snow still falling, the lantern still gently swinging, and a faint residual movement still in the cloak and jacket; the film simply ends while that motion is still going on.",
+      "camera": "One continuous tight waist-up two-shot at chest height with both fighters' shoulders overlapping, both faces and both weapons inside the frame at all times; no wide framing, no full-body long shot, no empty space between them, no cuts. The shot eases back only a hand's width at the very end and never cuts; it keeps both figures waist-up with shoulders overlapping for the whole card.",
+      "review_zh": "第7卡｜余：卸力收势、余动持续到最后一帧，轻震×1。严禁定格或完全静止。",
+      "soundscape": "The steel grind fades away to wind, soft snowfall and the lantern hook.",
+      "beats": [
+        {
+          "start_frame": 1296,
+          "end_frame": 1368,
+          "action": "A slowly drains the pressure off and withdraws the dao from the bind one inch at a time until the blade hangs low and angled, its tip still brushing the jian guard; B simultaneously draws the short jian back in front of his chest, both hands still on the hilt. They remain within arm's reach with shoulders overlapping, both faces in frame. The lantern swings back toward centre. The picture gives one last light shake, then steadies.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1368,
+          "end_frame": 1416,
+          "action": "Snow settles back onto the railings, fine crystals float up out of the cracked puddle, and both men let out one visible breath of white fog. The dao and jian stay low and in hand, their tips still lightly touching, neither lowered to the ground. The camera eases back only a hand's width while keeping the tight waist-up two-shot, and the black cloak hem and white jacket still shift slightly in the wind.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1416,
+          "end_frame": 1464,
+          "action": "Both fighters keep standing face to face within arm's reach, weapons low but ready with the dao tip still resting lightly against the jian guard, shoulders still overlapping, snow still falling steadily, the iron lantern still swinging in small arcs, and the cloak and jacket still moving faintly in the night wind. The metallic grind has faded entirely to wind and soft snowfall. The residual motion continues right up to the final frame.",
+          "indivisible": false
+        }
+      ]
+    }
+  ]
+}
