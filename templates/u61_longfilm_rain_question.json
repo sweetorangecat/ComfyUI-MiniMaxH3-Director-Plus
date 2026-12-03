@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "total_frames": 1464,
+  "mode": "T2VA",
+  "voice_mode": "none",
+  "title_zh": "《檐下问剑》雨夜庭院｜文戏起 · 武戏中 · 文戏收（7 卡 21 拍 · 7 句中文台词）",
+  "global_setting": "Two adult swordsmen share one rain-soaked courtyard at night, filmed as a single continuous handheld shot. SUBJECT A (the elder): a tall adult man with white hair tied back, wearing an indigo-blue long robe with damp dark cuffs, calm clean-shaven face; a black-sheathed straight sword rests beside his right hand on the stone table and stays in his right hand whenever it is lifted. SUBJECT B (the younger): a compact adult man in a russet-red short jacket and dark trousers, hair bound high, clean-shaven; a short single-edged dao with a brass guard hangs at his left waist and stays in his right hand whenever drawn. Both keep the same faces, hair, costumes, weapons, body build and screen direction for the entire film; neither changes clothes, age, weapon or hairstyle, and neither bleeds or shows a wound. A low square stone table with two small tea cups and a lidded teapot stands at the center-left as a fixed spatial anchor; a paper lantern on a wooden post glows warm orange in the right background; a tiled eave above drips a steady curtain of rain; the ground is dark wet flagstone with shallow puddles. Cold blue-grey rain light rims both figures from the left and warm lantern light from the right. Sword energy from A is always cool cyan-blue and from B always warm amber-orange, and both colours burst together wherever they meet. All impacts throw up sheets of rainwater, bamboo splinters from a broken screen, and spinning tea splashes instead of blood: no blood, no gore, no open wounds. Keep the stone table, the lantern post, the eave, the puddles, the two opposing colours and the rain identical in every shot.",
+  "overall_soundscape": "Continuous steady night rain on roof tiles and wet flagstone, eaves dripping into puddles, a paper lantern creaking softly in the wind, tea pouring into a small cup, two calm adult male voices speaking short Chinese lines, cloth and sleeves rustling, boots splashing through shallow water, the ring and scrape of steel on steel, water spray and bamboo splinters scattering. No music, no narration, no shouting.",
+  "non_diegetic_music": "None.",
+  "cards": [
+    {
+      "id": "card-1",
+      "start_frame": 0,
+      "end_frame": 216,
+      "opening_state": "Both men are already seated on opposite sides of the stone table, the elder on the left in three-quarter profile facing right, the younger on the right in three-quarter profile facing left, both weapons at rest, rain falling steadily.",
+      "ending_state": "Both men remain seated in the same positions, the younger's hand has just settled on the dao hilt, the rain curtain and lantern glow unchanged.",
+      "camera": "One continuous handheld shot at waist height starting on the dripping eave, tilting slowly down and drifting left to reveal the stone table and both seated men; keep the lantern post in the right background and the eave along the top of frame throughout; no cuts, no freeze, no static tripod.",
+      "review_zh": "第1卡｜文戏开场·檐雨对坐，两句台词。收尾把「手移到刀柄」留成可继承的持续动作。",
+      "beats": [
+        {
+          "start_frame": 0,
+          "end_frame": 72,
+          "action": "The camera tilts down from the dripping tiled eave and drifts left to reveal the wet courtyard; rain runs in a steady curtain off the eave, the warm paper lantern sways gently on its post at the right, and thin steam rises from the teapot on the stone table. The elder sits on the left in three-quarter profile and slowly lifts the teapot to pour one cup, his indigo sleeve moving with the motion, the black-sheathed sword lying untouched beside his right hand. The younger sits opposite with both hands flat on the table, watching the pour. The pouring and the rain stay in progress throughout; nothing is completed.",
+          "indivisible": false,
+          "dialogue": {
+            "start_frame": 20,
+            "end_frame": 56,
+            "text": "雨还没停。"
+          }
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 144,
+          "action": "The elder sets the pot down and slides the filled cup across the wet stone toward the younger with two fingers; the cup leaves a short dark trail on the tabletop. The younger lifts his head and answers without moving his shoulders, his breath fogging faintly in the cold air. Rain keeps threading down between them, the lantern keeps swaying, and tea steam keeps curling upward; both men remain seated and in profile, and the exchange stays in progress.",
+          "indivisible": false,
+          "dialogue": {
+            "start_frame": 96,
+            "end_frame": 132,
+            "text": "你等了很久。"
+          }
+        },
+        {
+          "start_frame": 144,
+          "end_frame": 216,
+          "action": "Neither man speaks for this beat. The younger's right hand slowly leaves the tabletop and comes to rest on the brass guard of the dao at his waist, fingers closing around it one at a time without drawing; the elder's gaze drops to that hand while his own right hand stays relaxed beside the sword sheath. Raindrops keep sliding down the lantern paper and the curtain of eave water stays unbroken, the cup of tea still steaming between them; the movement of the hand is still in progress and not completed.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-2",
+      "start_frame": 216,
+      "end_frame": 432,
+      "opening_state": "Both men are seated, the younger's hand resting on the dao guard, the elder watching it.",
+      "ending_state": "Both men are still seated but the younger has half risen and sunk back, the tea cup has shifted half an inch on the table, and the lantern is swinging a little wider.",
+      "camera": "The same continuous handheld shot eases in a little at waist height, holding both profiles and the lantern post in the right background; no cuts, no freeze.",
+      "review_zh": "第2卡｜文戏收紧·旧事与带刀之问。物理切点 243 落在 beat1 的持续握柄动作里，安全。",
+      "beats": [
+        {
+          "start_frame": 216,
+          "end_frame": 288,
+          "action": "The younger keeps his fingers closed on the dao guard and slowly turns the hilt a quarter turn in its scabbard, the brass guard catching warm lantern light; the elder answers by laying two fingers along the black sheath and lifting its tip a hand's width off the table, both movements slow and continuous. Rain hisses steadily on the flagstone and the lantern keeps swaying; neither blade is drawn and neither man rises, the small adjustments staying in progress throughout.",
+          "indivisible": false,
+          "dialogue": {
+            "start_frame": 250,
+            "end_frame": 286,
+            "text": "我不是来问旧的。"
+          }
+        },
+        {
+          "start_frame": 288,
+          "end_frame": 360,
+          "action": "The elder speaks again and the younger's jaw tightens, his shoulders rising once with a slow breath; a gust pushes the lantern into a wider swing so its amber light slides across the wet tabletop and over the two cups. The teapot lid gives one small click from the wind, rain keeps pouring off the eave in an unbroken curtain, and tea steam keeps thinning upward. Both men stay in their seats and in profile, the tension building without any completed action.",
+          "indivisible": false,
+          "dialogue": {
+            "start_frame": 310,
+            "end_frame": 346,
+            "text": "那你为何带刀。"
+          }
+        },
+        {
+          "start_frame": 360,
+          "end_frame": 432,
+          "action": "The younger shifts his weight and half rises from the stool, then settles back down; the stool legs scrape a short arc through a shallow puddle and the tea cup skates half an inch across the wet stone without tipping. The elder does not move, only his gaze follows the cup. Rain grows slightly heavier, the lantern swing slowly steadies, and the younger's hand stays on the dao guard; the rise-and-settle motion is still in progress and is not resolved.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-3",
+      "start_frame": 432,
+      "end_frame": 648,
+      "opening_state": "Both men are seated, the younger has just settled back with his hand on the dao guard.",
+      "ending_state": "Both men are on their feet in the open courtyard, blades crossed once, the stone table shoved aside but still upright, one tea cup spinning on its rim.",
+      "camera": "The handheld shot rises with the younger as he stands and pulls back a half step to keep both full figures and the lantern post in frame; no cuts.",
+      "review_zh": "第3卡｜文转武·起身、最后一句、首次交锋（轻震×1）。物理切点 447 落在 beat1 的起身过程中，安全。",
+      "beats": [
+        {
+          "start_frame": 432,
+          "end_frame": 504,
+          "action": "The younger finally stands up in one continuous motion, pushing the stool back with his calves so it slides through the puddle; water sheets off his russet jacket and his right hand draws the dao halfway out, warm amber light running along the exposed blade. The elder rises a half beat later, unhurried, his right hand closing on the black sheath and lifting it from the table. The lantern swings, the eave curtain keeps falling, and the standing-up motion is still in progress throughout; nothing is completed.",
+          "indivisible": false,
+          "dialogue": {
+            "start_frame": 470,
+            "end_frame": 500,
+            "text": "拔刀吧。"
+          }
+        },
+        {
+          "start_frame": 504,
+          "end_frame": 576,
+          "action": "The younger completes the draw and sweeps the dao across in a flat amber arc; the elder meets it with the sheathed sword held crosswise, and a cool cyan-blue ridge of rain-light spills from the sheath mouth where the two meet. The contact throws a sheet of puddle water and a spray of bamboo splinters from the broken screen into the air, both colours bursting together at the point of impact, and the picture gives one light shake. Neither man is wounded; both stay on their feet and keep their weapons in hand.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 576,
+          "end_frame": 648,
+          "action": "The two men brush past each other and trade places in the courtyard, the elder now nearer the lantern and the younger nearer the eave; their shoulders almost touch and the sheathed sword and dao stay crossed for a moment before sliding apart. The stone table is nudged a hand's width and one tea cup spins slowly on its rim, spilling a thin arc of tea, while rain and lantern light keep the same directions. Water droplets keep flying and settling; the crossing movement is still in progress and does not resolve.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-4",
+      "start_frame": 648,
+      "end_frame": 864,
+      "opening_state": "Both men are on their feet, blades just separated after the first cross, the table nudged aside.",
+      "ending_state": "Both men are three paces apart again, chests heaving, rain settling back into a steady curtain.",
+      "camera": "The handheld shot follows their footwork at waist height, drifting sideways through the rain rather than orbiting, keeping the lantern post and stone table in frame; no cuts.",
+      "review_zh": "第4卡｜武戏·追击与三记快交（中震×1）+ 零震动留白。物理切点 651 落在 beat1 的持续追击里，安全。",
+      "beats": [
+        {
+          "start_frame": 648,
+          "end_frame": 720,
+          "action": "The younger keeps pressing forward with three quick splashing steps, the dao tracing a continuous amber ribbon through the rain; the elder gives ground in a steady backward glide with the sheath still raised, parrying without striking back. Cool cyan-blue and warm amber streaks weave across the wet flagstone and the puddles churn under their boots; the lantern sways in the pressure of their passing. Neither blow lands and neither man stops: the chase and the parrying stay in progress throughout.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 720,
+          "end_frame": 792,
+          "action": "Three rapid exchanges land in close order: sheath spine against dao flat, dao guard against shoulder seam, then blade flat against sheath flat, each contact producing an immediate block and a counter. Every impact throws up a fan of puddle water, bamboo splinters and spinning drops of tea, with cyan-blue and amber light bursting together at each contact; the picture shakes visibly once at the second exchange. Both men stay on their feet, side-on to camera, weapons in hand, no blood and no wounds.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 792,
+          "end_frame": 864,
+          "action": "The elder uses the last rebound to break away three paces, the younger lets him go and lowers the dao a hand's width. Rain falls back into an even curtain, the lantern swing slowly settles, puddle ripples flatten out, and the bamboo splinters finish pattering onto the wet stone. Both men breathe hard, shoulders still moving, steam still faintly rising from the tea cup on the table behind them. The picture is deliberately steady with no shake at all and nothing completes; the standoff simply continues.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-5",
+      "start_frame": 864,
+      "end_frame": 1080,
+      "opening_state": "Both men are three paces apart, rain settling, weapons lowered slightly.",
+      "ending_state": "A curtain of lifted rainwater still coils around both men, the younger has just split it open and the elder is stepping through the gap.",
+      "camera": "The shot starts tight on the sheathed sword tip touching the puddle, then cranes up and back into a wide waist-height view to show the whole raised water curtain; keep the lantern, eave and stone table in one frame; no cuts.",
+      "review_zh": "第5卡｜武戏唯一大招「檐雨成帘」（环境化武，零震动留白）。物理切点 1059 落在 beat3 的持续盘旋里，安全。",
+      "beats": [
+        {
+          "start_frame": 864,
+          "end_frame": 936,
+          "action": "The elder plants the tip of the sheathed sword into a shallow puddle; concentric ripples keep spreading outward from the tip and the falling rain is pressed lower by a rising pressure, thin streams of water beginning to lift off the flagstone in slow sheets. The younger braces with the dao held low, the lantern glow steady at the right, the stone table and tea cups unmoving behind them. The ripples and the lifting water keep propagating throughout; the charge is not yet released.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 936,
+          "end_frame": 1008,
+          "action": "The single ultimate technique forms: the whole curtain of eave rain and the water on the flagstone are drawn up into one tall coiling wall of cool cyan-blue rainwater that circles both men, the warm amber lantern light stretching into a long ribbon inside it. It rises slowly behind the elder, its surface made of thousands of separate drops and drifting bamboo splinters, and lowers its leading edge toward the younger; the raised water stays in the scene and the ground puddles stay visible beneath it. The younger opens a flat amber ward with the dao held crosswise. No camera shake in this beat: the formation is held as a clean dramatic pause, with no completed strike.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1008,
+          "end_frame": 1080,
+          "action": "The leading edge of the water curtain presses down onto the ward and drives the younger back one pace; he cuts a single amber diagonal through it and the wall splits open along that line, bursting into a rain of cyan-blue and amber droplets that spin across the frame. The elder steps forward into the gap with the sheath still in hand, and the remaining water keeps coiling behind both men without dispersing; the lantern post sways slightly but never falls, the stone table stays upright, and droplets keep falling while the coils keep turning.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-6",
+      "start_frame": 1080,
+      "end_frame": 1296,
+      "opening_state": "The water curtain still coils behind them, the elder stepping through the gap.",
+      "ending_state": "Both men are in a fresh standoff three paces apart, the elder's sheathed sword tip lowered, the younger's dao held crosswise.",
+      "camera": "The handheld shot pushes in through the falling droplets to a close three-quarter view of the crossing weapons, then eases back to a waist-height two-shot; follow the momentum of each collision rather than orbiting; no cuts.",
+      "review_zh": "第6卡｜武戏·全力对轰（中震×1）+ 零震动对峙留白。物理切点 1263 落在 beat3 的对峙里，安全。",
+      "beats": [
+        {
+          "start_frame": 1080,
+          "end_frame": 1152,
+          "action": "The younger bursts out through the falling droplets with a full-power amber cut; the elder rides the collapse forward and meets it with the sheathed sword, and a double burst of cool cyan-blue and warm amber light fills the frame along with a sheet of puddle water. The remaining coils of the water curtain break into a shower of drops behind them. The picture shakes visibly once. Both men stay side-on to camera, on their feet, weapons in hand, no blood and no wounds.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1152,
+          "end_frame": 1224,
+          "action": "The two men keep colliding at close quarters through three rapid exchanges: sheath spine against dao guard, pommel against shoulder seam, then blade flat against sheath flat, each contact producing an immediate block and a counter. Droplets keep spraying off the wet flagstone, bamboo splinters keep skittering, and the lantern keeps swaying while the two fighters stay side-on with their weapons in hand. The exchange stays in progress rather than resolving into a finishing blow.",
+          "indivisible": false
+        },
+        {
+          "start_frame": 1224,
+          "end_frame": 1296,
+          "action": "The elder uses the rebound of the last collision to give half a step back and lower the sheathed sword tip toward the wet stone; the younger simultaneously draws the dao crosswise in front of his chest. They hold the standoff across the thinning rain, only breathing and the hiss of water on flagstone audible, the lantern light steady and the steam still faintly rising from the tea cup behind them. The picture is deliberately still with no shake at all, and nothing completes.",
+          "indivisible": false
+        }
+      ]
+    },
+    {
+      "id": "card-7",
+      "start_frame": 1296,
+      "end_frame": 1464,
+      "opening_state": "Both men are braced in the standoff, sheath tip lowered, dao crosswise.",
+      "ending_state": "Both men are seated again at the stone table with two cups of tea, rain thinning, the lantern steady, the shot slowly easing back.",
+      "camera": "One continuous shot that drifts back with the two men as they lower their weapons and return to the table, then eases into a slow waist-height two-shot; no cuts, no freeze, no locked final image.",
+      "review_zh": "第7卡｜文戏回归·收剑、复坐、两句收尾台词，缓慢收势绝不定格（避免冻结检测器裁掉收尾）。",
+      "beats": [
+        {
+          "start_frame": 1296,
+          "end_frame": 1368,
+          "action": "Both men lower their weapons at the same unhurried moment: the younger slides the dao back into its scabbard at his left waist, the elder lays the black-sheathed sword back beside his right hand on the stone table. The rain eases from a downpour to a steady thin drizzle, the lantern swing settles, and puddle ripples flatten; the elder pulls the stool back with one foot and sits down again. Every movement is slow and continuous, with the water still dripping off the eave and their damp sleeves still moving, and the settling is still in progress.",
+          "indivisible": false,
+          "dialogue": {
+            "start_frame": 1320,
+            "end_frame": 1356,
+            "text": "茶还温着。"
+          }
+        },
+        {
+          "start_frame": 1368,
+          "end_frame": 1416,
+          "action": "The younger sits down opposite and the elder lifts the teapot to pour a second cup, then slides it across the wet stone with two fingers; thin steam rises again between them and their eyes meet across the table. The lantern glow holds steady at the right, the eave still drips at a slower rhythm, and the two cups sit side by side with the black sheath beside the elder's hand. The pouring and the exchanged look stay gently in progress.",
+          "indivisible": false,
+          "dialogue": {
+            "start_frame": 1380,
+            "end_frame": 1408,
+            "text": "下次别等这么久。"
+          }
+        },
+        {
+          "start_frame": 1416,
+          "end_frame": 1464,
+          "action": "The camera keeps easing slowly backward as the two men sit quietly with their tea, the drizzle thinning further, the lantern post steady in the right background, the stone table, two cups, teapot and black sheath all in frame. Rain still threads down off the eave, tea steam still curls, damp sleeves still stir slightly in the night air and the puddles still catch small ripples; nothing freezes and nothing is locked. Sound falls back to steady rain on tiles and the soft creak of the lantern, with no completed final pose.",
+          "indivisible": false
+        }
+      ]
+    }
+  ]
+}
