@@ -34,10 +34,19 @@ DEFAULT_SHIFT_AUDIO = 3.0
 CONTEXT_FRAMES = 39
 DEFAULT_LANDING_TAIL = 34
 EXPORT_TARGETS = {
-    # 1344x768 (7:4) 源画布按短边等比放大，尺寸保持偶数（H.264 yuv420p）
+    # 源画布按短边等比放大，尺寸保持偶数（H.264 yuv420p）
     "1080p": (1890, 1080),
     "2K": (2520, 1440),
 }
+
+# 采样画布分辨率（16:9，能被 VAE 下采样整除，显存可控）。
+# 默认 1344x768 为套件验证基线；追求打击/兵器清晰度可升到 1536x864。
+# 注意：源画布比例是 7:4（1344/768 = 1.75），导出按短边等比放大，
+# 因此改采样分辨率时务必保持 7:4，否则导出会变形。
+SAMPLE_WIDTH_DEFAULT = 1344
+SAMPLE_HEIGHT_DEFAULT = 768
+SAMPLE_WIDTH_HIGH = 1536
+SAMPLE_HEIGHT_HIGH = 864
 
 
 def _unwrap(result):
@@ -142,7 +151,8 @@ class LongFilmBackend:
                  first_image=None, prompt=None,
                  steps=DEFAULT_STEPS, sampler_name=DEFAULT_SAMPLER,
                  scheduler=DEFAULT_SCHEDULER,
-                 shift_video=DEFAULT_SHIFT_VIDEO, shift_audio=DEFAULT_SHIFT_AUDIO):
+                 shift_video=DEFAULT_SHIFT_VIDEO, shift_audio=DEFAULT_SHIFT_AUDIO,
+                 sample_width=SAMPLE_WIDTH_DEFAULT, sample_height=SAMPLE_HEIGHT_DEFAULT):
         self.model = model
         self.clip = clip
         self.video_vae = video_vae
@@ -154,8 +164,8 @@ class LongFilmBackend:
         self.scheduler = str(scheduler)
         self.shift_video = float(shift_video)
         self.shift_audio = float(shift_audio)
-        self.width = 1344
-        self.height = 768
+        self.width = int(sample_width)
+        self.height = int(sample_height)
         self.total_vram_gb = _detect_total_vram_gb()
         self.generation_config = {
             "backend": BACKEND_NAME,

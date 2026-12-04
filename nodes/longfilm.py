@@ -66,6 +66,8 @@ class MiniMaxH3LongFilm61:
             'scheduler': (['simple', 'beta', 'normal'], {'default': 'simple'}),
             'shift_video': ('FLOAT', {'default': 12.0, 'min': 0.01, 'max': 100.0, 'step': 0.01, 'tooltip': '模型未打 SigmaShift 补丁时自动应用的 video shift'}),
             'shift_audio': ('FLOAT', {'default': 3.0, 'min': 0.01, 'max': 100.0, 'step': 0.01}),
+            'sample_width': ('INT', {'default': 1344, 'min': 256, 'max': 4096, 'step': 64, 'tooltip': '采样画布宽（须为 7:4，导出按短边等比放大；追求清晰度可设 1536）'}),
+            'sample_height': ('INT', {'default': 768, 'min': 256, 'max': 4096, 'step': 64, 'tooltip': '采样画布高（须为 7:4；1536x864 为高清档）'}),
         }, 'hidden': {'prompt': 'PROMPT'}}
     RETURN_TYPES = ('STRING', 'STRING', 'STRING')
     RETURN_NAMES = ('成片路径', '运行状态JSON', '项目名')
@@ -86,7 +88,8 @@ class MiniMaxH3LongFilm61:
 
     def generate(self, model, clip, video_vae, audio_vae, project_name, story_json, target, seed,
                  first_image=None, steps=15, sampler_name='res_multistep', scheduler='simple',
-                 shift_video=12.0, shift_audio=3.0, prompt=None):
+                 shift_video=12.0, shift_audio=3.0, sample_width=1344, sample_height=768,
+                 prompt=None):
         story = validate_story(story_json)
         if target not in ('1080p', '2K'):
             raise ValueError('target must be 1080p or 2K')
@@ -102,7 +105,8 @@ class MiniMaxH3LongFilm61:
         backend = LongFilmBackend(model=model, clip=clip, video_vae=video_vae, audio_vae=audio_vae,
                                   capabilities=capabilities, first_image=first_image, prompt=prompt,
                                   steps=steps, sampler_name=sampler_name, scheduler=scheduler,
-                                  shift_video=shift_video, shift_audio=shift_audio)
+                                  shift_video=shift_video, shift_audio=shift_audio,
+                                  sample_width=sample_width, sample_height=sample_height)
         import folder_paths
         project = media.safe_project_dir(folder_paths.get_output_directory(), project_name)
         result = run_project(project, story, backend, target, seed)
