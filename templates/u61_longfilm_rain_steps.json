@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "total_frames": 1464,
+  "mode": "T2VA",
+  "voice_mode": "none",
+  "title_zh": "雨阶夺锋",
+  "review_zh": "《雨阶夺锋》：长枪控远 vs 短刃贴身，三回合因果 + 一记别枪定胜负；逐卡变机位、静爆对比、无魔法特效、姿态锁定。",
+  "global_setting": "Two adult men fight one uninterrupted duel at night on the rain-soaked stone steps of an abandoned mountain gate. Seven wide wet stone steps climb from the foreground to a covered corridor; two rows of dark wooden pillars line the corridor; two paper lanterns with warm amber light hang from the beam, one on the left and one on the right; cold blue moonlight comes from behind; heavy rain falls steadily and a shallow sheet of standing water covers the lower steps. SUBJECT A: a broad man in a matte black short martial jacket with a copper forearm guard, holding a long spear with a red tassel in BOTH hands. SUBJECT B: a lean man in a plain white close-fitting short jacket with an indigo sash, holding ONE short straight single-edged blade in his RIGHT hand. A stands one step higher. A is ALWAYS on the left of the frame and B ALWAYS on the right; screen direction never reverses. DISTANCE LOCK: the two men stay between one arm's reach and two paces apart for the entire film, never farther, and the SPEAR SHAFT always crosses the frame between them as one continuous visual line connecting the two figures - even after A loses the spear, its butt or its blade-end stays visible between them, stuck in a pillar or held low. The picture must NEVER become two isolated figures posing separately on opposite sides; they are always joined by the shaft, a blade or a sleeve across the middle of the frame. POSTURE LOCK: both men remain upright on their feet for the whole film, both knees straight, both boots planted flat on the wet stone, hips held above waist height and weight carried high and forward; their legs stay long and straight from the first frame to the last. Both always hold their own weapon until the single disarm, and neither flies, transforms, changes costume or leaves the steps. IMPACT FEEDBACK ONLY, NO BLOOD: water spray kicked up by boots, a pillar shedding its collected rain, a lantern knocked askew, a strip of cloth shaved off a cuff, a chip of stone from a step, and small metal sparks exactly where steel meets steel. No blood, no wounds, no gore. NO MAGIC EFFECTS: no wall of light, no light column, no dragon, no creature, no full-screen two-colour explosion, no glowing aura. Only real cold blue moonlight, warm amber lantern light, wet reflections and the tiny sparks at the contact point. Keep A's black jacket and copper guard, B's white jacket and indigo sash, the spear, the short blade, the red tassel, both lanterns, the pillars, the seven steps, the standing water, the rain and the screen direction identical in every single shot.",
+  "overall_soundscape": "Continuous heavy rain on stone and paper lanterns, boots splashing and skidding through shallow water, wet cloth snapping in the wind, three distinctly spaced steel-on-steel impacts across the film, low effort breathing from both men, and one long water hiss at the single climax followed by a short beat where only the rain is audible. No speech, no dialogue, no shouting, no music.",
+  "non_diegetic_music": "None.",
+  "cards": [
+    {
+      "id": "card-1",
+      "start_frame": 0,
+      "end_frame": 216,
+      "opening_state": "Two paces apart on the wet steps, A one step higher on the left holding the spear low and angled down, B on the right with the short blade held close to his own wrist; rain hammers the standing water.",
+      "ending_state": "A has slowly levelled the spear and sent its tip three inches forward in a probe that stops unfinished; B has let the tip pass outside his left shoulder; both remain upright, two paces apart, the shaft crossing the frame between them.",
+      "camera": "One continuous unbroken shot with both fighters always inside the same medium two-shot, the spear shaft always crossing the frame between them so the two figures are never isolated, A always left and B always right, screen direction never reverses; no cuts and no wide full-body long shot. The shot begins at ground level on the two pairs of boots and their reflections in the standing water, then rises very slowly to knee height as the spear is levelled; it never rises above waist height in this card and never pulls back.",
+      "review": "第1卡｜蓄：低机位静张力，雨/积水/靴，枪尖试探三寸即停。全片最静。无切点。",
+      "soundscape": "Only rain, ripples and two slow breaths; no metal contact yet.",
+      "beats": [
+        {
+          "start_frame": 0,
+          "end_frame": 72,
+          "action": "At ground level the frame shows only the two pairs of boots, the sheet of standing water and their broken reflections, with the spear tip hanging down into the water between them. Rain drops punch expanding rings into the puddles and the red tassel drips steadily. B's front boot edges forward half an inch and drags one thin line through the water. Both men stay completely upright with knees straight and boots planted. The rain, the ripples and the slow edging keep going in progress without completing."
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 144,
+          "action": "The camera rises slowly to knee height. A brings the spear up to a level line with both hands, the red tassel flattened by the rain, the tip now pointing at B's chest. B does not retreat; he simply turns the short blade sideways in front of his own body. Both men hold still with knees straight, two paces apart, the shaft crossing the frame between them. Only the rain, the water running off the shaft and their breathing keep moving; the standoff is still in progress and nothing resolves."
+        },
+        {
+          "start_frame": 144,
+          "end_frame": 216,
+          "action": "A dips his wrist and sends the spear tip forward along one straight line by just three inches, then stops. B lets the tip slide past the outside of his left shoulder without stepping back; the point lifts a thin line of rainwater off the white jacket sleeve. The shaft still crosses the frame between the two figures, both upright with knees straight. This is a probe that never becomes a strike: the forward pressure, the dripping and the rain stay in progress without completing."
+        }
+      ]
+    },
+    {
+      "id": "card-2",
+      "start_frame": 216,
+      "end_frame": 432,
+      "opening_state": "Two paces apart, A on the left with the spear levelled, B on the right with the short blade across his body; the aborted probe still hangs in the air.",
+      "ending_state": "Round one is finished: B has been forced back DOWN two whole stone steps, two big bursts of water still settling around his boots, and the pair are now two paces apart again with the spear shaft between them.",
+      "camera": "One continuous unbroken shot with both fighters always inside the same medium two-shot, the spear shaft always crossing the frame between them so the two figures are never isolated, A always left and B always right, screen direction never reverses; no cuts and no wide full-body long shot. The shot follows the long straight push, then pushes in fast to a tight insert close-up of hands, shaft and blade as they slide together, then pulls back out to a medium two-shot with the sweep so the two-step height difference becomes visible. All one unbroken move, no cut.",
+      "review": "第2卡｜起：第一回合 直刺→顺杆突进→撤杆横扫逼退两级台阶，一击一果。切点 243 落在 beat1 持续前送。",
+      "soundscape": "The first steel scrape, close and dry, then one heavy boot splash.",
+      "beats": [
+        {
+          "start_frame": 216,
+          "end_frame": 288,
+          "action": "A initiates from the levelled stance and drives the spear forward along one straight line in a long continuous push, the red tassel flattened by its own speed and rain streaming off the shaft. B turns side-on so the shaft slides past his ribs, and at the same instant lays his short blade flat ALONG the shaft and begins sliding it forward toward A's leading hand. The push, the slide and the spray off the shaft keep going in one continuous line without completing; both men stay upright with knees straight and the shaft keeps crossing the frame between them."
+        },
+        {
+          "start_frame": 288,
+          "end_frame": 360,
+          "action": "B keeps sliding his blade along the shaft and closes half a pace, the steel-on-steel contact throwing a thin continuous string of sparks at that one point. A reacts by hauling the shaft straight back through the contact so the blade slides off it. The camera pushes in fast to a tight insert: only two pairs of hands, the wet shaft, the short blade and rain beads on the steel are visible. The slide, the haul and the sparks stay in progress without completing."
+        },
+        {
+          "start_frame": 360,
+          "end_frame": 432,
+          "action": "From that insert the shot pulls back out as A completes the movement with one low horizontal sweep: the shaft skims the standing water and lifts a single sloping arc of it into the air. B is forced back DOWN two whole stone steps, his boots landing in the water with two large bursts of spray, and he stops there upright with knees straight. A stays one step higher on the left, B on the right, the shaft horizontal between them. The water arc is still falling and the spray still settling; this round has a clear result but the rain and the settling keep going in progress."
+        }
+      ]
+    },
+    {
+      "id": "card-3",
+      "start_frame": 432,
+      "end_frame": 648,
+      "opening_state": "B is two steps lower, two paces from A; the swept water is still falling back onto the steps; both upright, shaft between them.",
+      "ending_state": "The faster second round has ended with the pair one arm's reach apart again, the left lantern swinging back toward centre, and the short blade pressed to the shaft once more.",
+      "camera": "One continuous unbroken shot with both fighters always inside the same medium two-shot, the spear shaft always crossing the frame between them so the two figures are never isolated, A always left and B always right, screen direction never reverses; no cuts and no wide full-body long shot. The shot tracks sideways with the exchange at chest height from a slightly high angle, following them around the near wooden pillar so the two-step height change and the swapped footing both read clearly; it never widens into a long shot.",
+      "review": "第3卡｜密：第二回合更快 滑步突进→撞柱→旋身别刃→回压。切点 447 落在 beat1 持续滑步。",
+      "soundscape": "The second steel impact plus one dull thud on a wooden pillar.",
+      "beats": [
+        {
+          "start_frame": 432,
+          "end_frame": 504,
+          "action": "B attacks this time: he drives forward through the shallow water in one continuous skidding run, short blade staying pressed flat against the spear shaft and pushing it down and outward. A gives ground while pressing the shaft crosswise to receive it. The gap closes steadily from two paces to one arm's reach boots skidding, water fanning up behind B, both men upright with knees straight and the shaft still joining them across the frame. The skid and the closing keep going in progress without completing."
+        },
+        {
+          "start_frame": 504,
+          "end_frame": 576,
+          "action": "B's left shoulder strikes the near wooden pillar; the pillar shudders and sheds the whole sheet of rain collected on its top. A uses the pillar to pivot half a turn and levers B's blade outward with the middle of the shaft, and the displaced wind knocks the LEFT lantern almost horizontal on its hook. The camera tracks around the pillar with them so A stays on the left of frame and B on the right. The pivot, the falling water off the pillar and the lantern swing stay in progress without completing."
+        },
+        {
+          "start_frame": 576,
+          "end_frame": 648,
+          "action": "B turns the levered force back on itself and presses the short blade onto the shaft again, so the two men come face to face one arm's reach apart with the steel re-joined between them. Rain runs down the blade in a thin continuous thread. A is still left, B still right, both upright with knees straight and boots planted. The re-press, the running water and the lantern's return swing stay in progress; this faster exchange does not resolve yet."
+        }
+      ]
+    },
+    {
+      "id": "card-4",
+      "start_frame": 648,
+      "end_frame": 864,
+      "opening_state": "One arm's reach apart, blade pressed to shaft, the left lantern still swinging back; both upright with knees straight.",
+      "ending_state": "A has lost his leading-hand grip and now holds the shaft single-handed crosswise; a strip of black cuff cloth is spinning away into the rain; the pair are circling half a turn around the pillar with the shaft still between them.",
+      "camera": "One continuous unbroken shot with both fighters always inside the same medium two-shot, the spear shaft always crossing the frame between them so the two figures are never isolated, A always left and B always right, screen direction never reverses; no cuts and no wide full-body long shot. The shot lifts to a gently high angle and follows the half-circle around the pillar from above, so the seven wet steps, the pillar and the circling footprints all read at once; it keeps A on frame-left and B on frame-right throughout the orbit.",
+      "review": "第4卡｜逆：竖杆持续下压→弃硬顶反切取握把→单手横杆绕柱换位。切点 651 在 beat1、855 在 beat3，均为持续态。",
+      "soundscape": "One long steel grind and a short tear of cloth.",
+      "beats": [
+        {
+          "start_frame": 648,
+          "end_frame": 720,
+          "action": "A raises the spear to a vertical line, the red tassel swinging out one arc in the rain, and uses the butt end to press B's blade down inch by inch in one sustained push. B resists with both knees straight and both boots planted hard on the wet stone, hips held above waist height and his weight carried high. The shaft still crosses the frame between them. The downward pressure, the tassel swing and the rain keep going in progress without completing."
+        },
+        {
+          "start_frame": 720,
+          "end_frame": 792,
+          "action": "B suddenly gives up the hard resist: he lets the blade slip off the press and cuts back UP along the inside of the shaft toward A's leading hand. A is forced to open that hand and the shaft tilts out of balance. One small cluster of metal sparks appears at that single contact point and a narrow strip of black cloth is shaved off A's cuff, spinning away into the rain; no skin is shown. The cut, the tilt and the spinning cloth stay in progress without completing."
+        },
+        {
+          "start_frame": 792,
+          "end_frame": 864,
+          "action": "A catches the shaft single-handed and brings it back to a horizontal guard. The two men then circle half a turn around the near pillar at one arm's reach, boots scuffing long wet arcs into the step, the shaft still crossing between them the whole time. The camera orbits with them so A remains on the left and B on the right. Their shoulders stay square, knees straight, boots planted. The circling, the scuffing and the lantern swing stay in progress without completing; no blow lands here."
+        }
+      ]
+    },
+    {
+      "id": "card-5",
+      "start_frame": 864,
+      "end_frame": 1080,
+      "opening_state": "One arm's reach apart mid-orbit, A holding the shaft single-handed crosswise, B's blade against it; strip of black cuff cloth still spinning down into the water.",
+      "ending_state": "The spear has been disarmed and stands stuck by its tip in the right-hand pillar, still crossing the frame between the two men; both are half a pace apart, A empty-handed and B with the blade still raised; the water arc has fallen back and both lanterns are swinging.",
+      "camera": "One continuous unbroken shot with both fighters always inside the same medium two-shot, the spear shaft always crossing the frame between them so the two figures are never isolated, A always left and B always right, screen direction never reverses; no cuts and no wide full-body long shot. The camera LOCKS at a fixed chest height for this whole card: no shake, no push, no pull, no orbit. The single climax is held as one clean dramatic pause and the frame is never widened afterward.",
+      "review": "第5卡｜爆：全片唯一大招「顺杆挑枪」从相抵处爆发，枪脱手斜插木柱、积水成一低弧、双灯掀斜，零震动留白。切点 1059 落在 beat3 余波。",
+      "soundscape": "One compressed thud and a long water hiss, then a short beat of rain only.",
+      "beats": [
+        {
+          "start_frame": 864,
+          "end_frame": 936,
+          "action": "Both men stop dead with the blade and the shaft pressed together at chest height, and for one brief moment the rain seems to thin. There is NO shake, NO flash, NO glow and NO sound beyond the continuous rain and the creak of wet steel. The camera is locked. Both stand upright with knees straight, the shaft crossing the frame between them. The held pressure is still in progress and nothing releases yet."
+        },
+        {
+          "start_frame": 936,
+          "end_frame": 1008,
+          "action": "The single climax erupts FROM that point of contact: B drives his blade straight along the shaft in one short upward lever and twists the spear out of A's hand. The spear spins half a turn and lands TIP-FIRST in the right-hand wooden pillar, where it stays, its shaft still crossing the frame between the two men and its red tassel dripping. The move lifts the whole sheet of standing water into one LOW horizontal arc and knocks both lanterns askew. The two men are pushed only HALF A PACE apart, still facing each other, still in the same medium two-shot, A on the left empty-handed and B on the right with the blade raised. There is NO wall of light, NO column, NO dragon, NO second burst and absolutely NO camera shake; the burst is held as one clean pause and then immediately begins to thin."
+        },
+        {
+          "start_frame": 1008,
+          "end_frame": 1080,
+          "action": "The water arc falls back onto the steps, both lanterns swing back one notch at a time, and the spear stuck in the pillar keeps quivering. The two men step back into one arm's reach, A empty-handed and B still holding the blade level in front of him. The settling water, the lantern swing, the quivering shaft and the rain stay in progress without completing; the settling keeps going and nothing resolves."
+        }
+      ]
+    },
+    {
+      "id": "card-6",
+      "start_frame": 1080,
+      "end_frame": 1296,
+      "opening_state": "Half a pace apart, A on the left empty-handed, B on the right with the blade level; the spear still stuck in the right pillar, its shaft crossing between them.",
+      "ending_state": "The duel is decided: B's blade rests one inch from A's throat, A holding only the broken half of the shaft low; both stand upright and still, one arm's reach apart, rain and lantern swing continuing.",
+      "camera": "One continuous unbroken shot with both fighters always inside the same medium two-shot, the spear shaft always crossing the frame between them so the two figures are never isolated, A always left and B always right, screen direction never reverses; no cuts and no wide full-body long shot. The shot pushes in fast to an extreme close-up of the blade edge and A's throat with rain beads running down the steel, then eases slowly back out to a medium two-shot; all one unbroken move with no cut.",
+      "review": "第6卡｜决：抄半截枪杆→抢内圈→极近特写刃停喉前一寸，胜负已定。切点 1263 落在 beat3 持续对峙。",
+      "soundscape": "The third and last light steel ring, then only rain and two breaths.",
+      "beats": [
+        {
+          "start_frame": 1080,
+          "end_frame": 1152,
+          "action": "A does not retreat. He reaches back, grips the butt of the spear still stuck in the pillar, and wrenches it free with a twist; the shaft snaps and he is left holding a short broken half, which he brings across his body as a guard. B steps in at once and lays the short blade flat along that broken half. The two are joined by steel across the middle of the frame again, A left and B right, both upright with knees straight. The wrench, the step-in and the rain keep going in progress without completing."
+        },
+        {
+          "start_frame": 1152,
+          "end_frame": 1224,
+          "action": "After one short crossing B wins the inside line. The camera pushes in fast to an extreme close-up: only the short blade's edge one inch from A's throat, rain beads rolling down the steel, and A's throat moving once as he swallows. No blood, no contact with skin. The outcome is now clear. The shot then begins easing slowly back out while the rain beads and the held edge stay in progress without completing."
+        },
+        {
+          "start_frame": 1224,
+          "end_frame": 1296,
+          "action": "Back in the medium two-shot the two men hold at one arm's reach: A lowers the broken shaft inch by inch, B keeps the blade level and does not press forward. Both stand upright with knees straight and boots planted. Rain runs off both jackets, both lanterns swing in smaller and smaller arcs, and ripples keep opening in the standing water. The standoff, the breathing and the rain stay in progress without completing; nobody sheathes and nobody walks away."
+        }
+      ]
+    },
+    {
+      "id": "card-7",
+      "start_frame": 1296,
+      "end_frame": 1464,
+      "opening_state": "One arm's reach apart, B's blade one inch from A's throat, A holding the broken shaft half low; both upright, rain steady.",
+      "ending_state": "Both men still stand on the wet steps one arm's reach apart, upright with knees straight, weapons lowered but still in hand, rain still falling, lanterns still drifting, water still rippling and cloth still dripping right up to the final frame.",
+      "camera": "One continuous unbroken shot with both fighters always inside the same medium two-shot, the spear shaft always crossing the frame between them so the two figures are never isolated, A always left and B always right, screen direction never reverses; no cuts and no wide full-body long shot. The shot settles back down to ground level on the water and the two pairs of boots, then eases back only a hand's width while keeping both figures in frame; it never widens to a long shot and never cuts.",
+      "review": "第7卡｜余：收刃、垂杆、雨回落到开场密度，余动持续到最后一帧，只写持续动作不写静止否定句。",
+      "soundscape": "Rain returns to the same density as the opening; all metal sound is gone.",
+      "beats": [
+        {
+          "start_frame": 1296,
+          "end_frame": 1352,
+          "action": "B draws the short blade back to his own side one inch at a time, and A lets the broken shaft hang down until its end touches the wet stone. The camera settles to ground level on the standing water and the two pairs of boots with the lantern reflections broken by rain rings. Both men stay upright with knees straight. The withdrawal, the dripping and the ripples keep going in progress without completing."
+        },
+        {
+          "start_frame": 1352,
+          "end_frame": 1408,
+          "action": "The split in the right-hand pillar where the spear struck still bleeds a thin trickle of rainwater; both lanterns swing in smaller and smaller arcs; both men's chests still rise and fall and rain runs off their jacket hems in thin threads. The trickle, the swing, the breathing and the dripping stay in progress without completing; nothing locks in place."
+        },
+        {
+          "start_frame": 1408,
+          "end_frame": 1464,
+          "action": "Both men remain standing on the steps one arm's reach apart, A on the left and B on the right, both upright with knees straight and boots planted, weapons low but still in hand, neither having walked away or fallen. The rain keeps falling at the same steady rate, ripples keep opening across the standing water, the lanterns keep drifting and the wet cloth keeps shedding drops. This residual motion keeps going in progress right up to and through the final frame, with the rain, the ripples, the drifting lanterns and the dripping cloth all continuing without completing."
+        }
+      ]
+    }
+  ]
+}
