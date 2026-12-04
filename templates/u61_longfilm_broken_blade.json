@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "title_zh": "断刃",
+  "title_en": "Broken Blade",
+  "review_zh": "全网抄来的打斗规则落地版：27 拍完整攻防因果链，6 个切点全落在高动能过渡拍，命中拍不跨切点。",
+  "mode": "T2VA",
+  "voice_mode": "none",
+  "fps": 24,
+  "total_frames": 1464,
+  "global_setting": "Photoreal live-action cinema, 35mm film, fast shutter with crisp short motion blur, no smeared frames, no painterly look. A rain-lashed stone stairway of a mountain gate at night: cold blue moonlight through the gate arch behind, two warm amber paper lanterns on a wooden pillar, wet reflective stone steps with standing water, a waist-high stone railing, a hanging bamboo screen, one thick wooden pillar. ONLY two adult men exist in the entire film and nothing else enters: A is a lean man in a black short jacket and dark trousers, holding a short dao with a visible nick in the blade edge; B is a slightly broader man in an ochre-red short tunic and dark trousers, bare-handed. Faces, bodies, hair, clothing and weapons never change for the whole film. The camera always stays on the SAME SIDE of the fighting axis: A is always on the left of frame, B always on the right; screen direction never reverses and neither man teleports. The very first frame is ALREADY in the middle of an exchange: no opening title, no walking in, no face-off, no posing, no warming up, no standing still to square up. Real-time speed throughout; no slow motion, no freeze, no action replay, no time ramp, no held image, no ending on a locked pose. ACTION GRAMMAR (obey for every beat): each beat contains exactly ONE complete attack-defense-result event written as a causal chain: attacker and direction and exact contact target -> the defender's block, slip, parry or counter -> the contact itself -> the RECEIVER's visible body reaction (head snapping, torso folding, ribs compressing, feet leaving the stone, stumbling back, hip dropping into water) -> the resulting displacement in steps or body lengths -> who now holds the initiative -> the physical environment feedback at the real contact point (water bursts, lantern swing, bamboo splinters, sparks off steel, ripples, rain beads). IMPACT IS DEFINED BY THE RECEIVER, NOT THE ATTACKER: an attack that does not visibly change the other man's body is a miss. Every contact must change at least one of body state, weapon state, position, facing, speed, distance, initiative or environment. Contacts resolve FAST and the bodies SEPARATE: after a block, counter immediately; after a hit, both bodies slide, turn, recoil, fly along the force direction and continue from the new position. STRICTLY FORBIDDEN: prolonged grappling, clinching, repeated grip fighting, sustained blade-on-blade pressing, locked overlapping bodies, slowly leaning, inching, pressure that keeps building without finishing, or any two men holding one pose for a long time. POSTURE: except for the explicitly written loss of balance sit-down and the final decisive fall, both men keep both boots planted on wet stone, both knees straight, hips above waist height; neither half-kneels, crouches, squats or sinks. Once a man is written as down, he does NOT get up again. CONTINUITY OF DAMAGE: after the dao is knocked away it stays embedded in the wooden pillar and never returns to any hand; after both lanterns are knocked down they stay on the steps; the torn sleeve, the scattered bamboo slats and the fallen rail pole persist in later shots. NO MAGIC: no energy glow, no light curtain, no light pillar, no dragon, no supernatural effect, no superpower, no acrobatic flips or hovering. Only rain, water spray, sparks off steel, bamboo splinters and physical impact. Both men are always readable in frame even during the 3-frame camera shake on impact; no clipping, no limbs passing through bodies, no weapons passing through bodies, no floating or sliding feet. Rain keeps falling, water keeps running down the steps and the lanterns keep moving in every frame including the final frame; visible motion continues right up to the last frame.",
+  "overall_soundscape": "Continuous heavy night rain on wet stone, water running down the steps, boot soles scraping and splashing in standing water, cloth strain, short hard breaths. Every contact has its own synchronous sound: a bright steel scrape, a low dull body thud, a sharp crack of forearm on forearm, a wet slap of a body hitting water, a wooden CLANG when the dao strikes the pillar, a rip of cloth, a clatter of bamboo slats. The environment briefly drops away just before the midpoint heavy hit, leaving only rain and breath, then a low thud pushes back in. No dialogue, no narration, no music bed, no subtitles, no text, no watermark.",
+  "non_diegetic_music": "None. No score at all; only diegetic rain, impact sounds, footsteps in water, cloth and breath.",
+  "cards": [
+    {
+      "id": "card-1",
+      "start_frame": 0,
+      "end_frame": 216,
+      "opening_state": "Frame zero is already mid-exchange: A's nicked dao is halfway through a horizontal cut and B's left forearm is already rising to meet the blade path. Both men are leaning forward with boots already moving on the wet stone, one arm's length apart, A on frame left, B on frame right.",
+      "ending_state": "A has been driven back one step and is already rebounding off the pillar; B holds the initiative at close range; the nicked dao is still in A's hand; both lanterns still hang; B's sleeve is intact.",
+      "camera": "One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera opens in a side medium two-shot tracking laterally along the blade path at waist height, eases down into a slight low angle as the elbow lands, then pushes in fast to a tight insert on the hands and the notched blade, and pulls back out to a full-body side view for the low sweep. Primary viewing task: establish the attack axis, one-arm distance and who is pressing.",
+      "beats": [
+        {
+          "start_frame": 0,
+          "end_frame": 54,
+          "action": "A's nicked dao is already halfway through a horizontal cut at B's ribs; B slams his left forearm into the blade path and the edge scrapes along the bracer, throwing rain beads and one spark off the steel. B does not retreat: he drives his left shoulder into A's chest, A's upper body folds back a little and he gives half a step, his boot skidding on the water. B now owns the close range.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "relation",
+            "framing": "side medium two-shot",
+            "camera": "lateral track along blade path",
+            "initiator": "A",
+            "attack": "horizontal dao cut at ribs",
+            "defense": "B slams left forearm into blade path",
+            "contact": "edge against bracer",
+            "outcome": "block",
+            "receiver_reaction": "A upper body folds back a little",
+            "displacement": "A gives half a step",
+            "initiative_after": "B",
+            "environment": "rain beads and one spark off steel",
+            "continuity": "both lanterns hang, dao still in A hand"
+          }
+        },
+        {
+          "start_frame": 54,
+          "end_frame": 108,
+          "action": "From the clinch B drives a short right elbow up into A's lower ribs. A's torso folds sharply to his right, his breath punches out, his weight shifts outside his boots and he stumbles one full step backwards into the wooden pillar; the pillar jolts and both paper lanterns swing hard to one side. B separates immediately and steps in behind the elbow.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "result",
+            "framing": "waist-up medium close, low angle",
+            "camera": "ease down into low angle",
+            "initiator": "B",
+            "attack": "short right elbow up into A lower ribs",
+            "defense": "A has no block",
+            "contact": "elbow against A lower ribs",
+            "outcome": "hit",
+            "receiver_reaction": "A torso folds sharply right, breath punches out",
+            "displacement": "A stumbles one full step back into pillar",
+            "initiative_after": "B",
+            "environment": "pillar jolts, lanterns swing",
+            "continuity": "A back against pillar"
+          }
+        },
+        {
+          "start_frame": 108,
+          "end_frame": 162,
+          "action": "A rebounds off the pillar and whips the nicked dao upward at B's leading forearm. B snatches the arm back so the blade only opens the sleeve: a strip of ochre cloth flips away and lands in the standing water. A's blade is still in his hand; B now has a torn sleeve that stays torn.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "detail",
+            "framing": "tight insert on hands and notched blade",
+            "camera": "fast push-in",
+            "initiator": "A",
+            "attack": "upward dao slash at B leading forearm",
+            "defense": "B snatches arm back",
+            "contact": "blade against ochre sleeve",
+            "outcome": "miss (graze)",
+            "receiver_reaction": "A blade still in hand",
+            "displacement": "B arm withdrawn",
+            "initiative_after": "A",
+            "environment": "strip of cloth flips into water",
+            "continuity": "B sleeve torn, persists"
+          }
+        },
+        {
+          "start_frame": 162,
+          "end_frame": 216,
+          "action": "A lunges straight in with a thrust; B slips sideways off the point and simultaneously lands a low sweeping kick on A's front shin. A's front foot leaves the stone, his torso pitches forward, one hand slaps the wet step and he springs straight back up without staying down. Both men are still moving.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "relation",
+            "framing": "side full-body",
+            "camera": "pull back out",
+            "initiator": "A",
+            "attack": "straight thrust",
+            "defense": "B slips sideways off point",
+            "contact": "boot against A front shin (counter)",
+            "outcome": "counter",
+            "receiver_reaction": "A front foot leaves stone, torso pitches",
+            "displacement": "A springs back up from one hand on step",
+            "initiative_after": "B",
+            "environment": "water under the planting hand",
+            "continuity": "both on upper steps"
+          }
+        }
+      ],
+      "soundscape": "Steel scrape on a bracer, one low body thud, a wet boot skid, a rip of cloth, a sharp shin crack.",
+      "review_zh": "第1卡｜交手即入：首帧已交手、四次完整攻防（格/肘中肋/撩臂破袖/扫踢胫骨），每次都有受击形变与位移。"
+    },
+    {
+      "id": "card-2",
+      "start_frame": 216,
+      "end_frame": 432,
+      "opening_state": "Both men are on the upper steps; A is still skidding forward off the swept shin, B is retreating under the shoulder pressure; the dao is in A's hand; both lanterns hang; the torn sleeve persists.",
+      "ending_state": "The dao is embedded in the wooden pillar and no longer in any hand; both men are bare-handed and one half-step apart on the second step down; A has taken a fist to the cheek and a kick to the belly; both lanterns still hang; B holds the initiative.",
+      "camera": "One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera tracks DOWN the steps alongside the two sliding bodies in a side medium shot, then punches in hard to a tight two-hands insert for the wrist lock, holds a frontal medium two-shot for the short punch, and retreats backwards in a full-body side view to show the two-step recoil. Primary viewing task: the weapon state change and the two-step displacement.",
+      "beats": [
+        {
+          "start_frame": 216,
+          "end_frame": 270,
+          "action": "A's forward stumble does not stop: he drops his head and drives his shoulder into B's sternum, and the two men slide together DOWN two whole wet steps, heels skidding, water exploding in sheets off each step edge, rain and spray still flying as they go. Their bodies separate only at the bottom of the slide. Direction, speed and residual force carry straight through this beat without reset.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "relation",
+            "framing": "side medium, tracking down steps",
+            "camera": "track down two steps",
+            "initiator": "A",
+            "attack": "shoulder drive into B sternum",
+            "defense": "B carried back",
+            "contact": "shoulder against sternum",
+            "outcome": "transition",
+            "receiver_reaction": "both bodies sliding, heels skidding",
+            "displacement": "two whole steps DOWN the stair",
+            "initiative_after": "A",
+            "environment": "sheets of water off each step edge",
+            "continuity": "direction and residual force continue"
+          }
+        },
+        {
+          "start_frame": 270,
+          "end_frame": 324,
+          "action": "During the slide B clamps both hands on A's dao wrist and wrenches it outward. The nicked dao leaves A's grip, spins once and buries itself in the wooden pillar with a heavy CLANG, and it STAYS there. A is now bare-handed; both men break one half-step apart and keep moving. The dao never returns to a hand for the rest of the film.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "detail",
+            "framing": "tight two-hands insert",
+            "camera": "hard punch-in",
+            "initiator": "B",
+            "attack": "wrench on A dao wrist",
+            "defense": "A grip is broken",
+            "contact": "hands against A wrist",
+            "outcome": "disarm",
+            "receiver_reaction": "A is bare-handed",
+            "displacement": "both break one half-step apart",
+            "initiative_after": "B",
+            "environment": "dao CLANG into pillar",
+            "continuity": "dao stays embedded, never returns"
+          }
+        },
+        {
+          "start_frame": 324,
+          "end_frame": 378,
+          "action": "Bare-handed first exchange: A snaps a short straight punch into B's cheek. B's head whips to his left, his torso twists with it, he gives one step and immediately turns back into a raised guard instead of shaking it off. A takes the initiative for this beat.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "character",
+            "framing": "frontal medium two-shot",
+            "camera": "hold frontal",
+            "initiator": "A",
+            "attack": "short straight punch to B cheek",
+            "defense": "B turns back into raised guard",
+            "contact": "fist against B cheek",
+            "outcome": "hit",
+            "receiver_reaction": "B head whips left, torso twists",
+            "displacement": "B gives one step",
+            "initiative_after": "A",
+            "environment": "short cloth thump",
+            "continuity": "both bare-handed"
+          }
+        },
+        {
+          "start_frame": 378,
+          "end_frame": 432,
+          "action": "B answers with a front push-kick into A's belly. A folds at the waist, stumbles two full steps backwards with his boots ploughing two white furrows through the standing water, and his back hits the stone railing; the water sitting on the rail spills off in a sheet. B owns the range again.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "result",
+            "framing": "side full-body",
+            "camera": "retreat backwards",
+            "initiator": "B",
+            "attack": "front push kick to A belly",
+            "defense": "A folds and takes it",
+            "contact": "boot against A abdomen",
+            "outcome": "hit",
+            "receiver_reaction": "A folds at waist",
+            "displacement": "A two full steps back into railing",
+            "initiative_after": "B",
+            "environment": "two white furrows in water, water off rail",
+            "continuity": "A against railing"
+          }
+        }
+      ],
+      "soundscape": "A long wet skid down two steps, a heavy wooden CLANG, a crisp cheek impact, a dull belly thud, water sheeting off the rail.",
+      "review_zh": "第2卡｜夺刃易手：切点243落在下滑退阶（高动能过渡）；刀脱手插柱并永久保持；短拳中腮、蹬踢中腹各有明确受击。"
+    },
+    {
+      "id": "card-3",
+      "start_frame": 432,
+      "end_frame": 648,
+      "opening_state": "A is against the stone railing having taken the push-kick; B is two steps away pressing in; both bare-handed; dao still in the pillar; both lanterns hang; torn sleeve and fallen water persist.",
+      "ending_state": "Both men are back on the middle steps, one arm's length apart, breathing hard; initiative has changed three times; B has been sat down into the water and is back on his feet; dao still in pillar; lanterns still hang.",
+      "camera": "One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera drops to a low angle and tracks laterally with the two bodies crossing, arcs a quarter turn around their shoulders for the spinning elbow, dips slightly for the hip throw into water, then settles into a steady medium two-shot for the forearm clash. Primary viewing task: relation shot showing distance and initiative swapping.",
+      "beats": [
+        {
+          "start_frame": 432,
+          "end_frame": 486,
+          "action": "A is already rebounding off the railing as this beat opens: he drives forward and plants a palm heel into B's shoulder socket. B rotates sideways under it and the two men skid laterally across the step in opposite directions, rain and water spray streaming off both jackets. The crossing motion and its residual force continue straight through this beat without any restart.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "relation",
+            "framing": "low-angle medium, lateral track",
+            "camera": "track laterally with crossing",
+            "initiator": "A",
+            "attack": "palm heel into B shoulder socket",
+            "defense": "B rotates sideways",
+            "contact": "palm against B shoulder",
+            "outcome": "transition",
+            "receiver_reaction": "B rotates under it",
+            "displacement": "both skid laterally across step",
+            "initiative_after": "A",
+            "environment": "rain and spray off both jackets",
+            "continuity": "crossing motion carries through"
+          }
+        },
+        {
+          "start_frame": 486,
+          "end_frame": 540,
+          "action": "B uses that rotation to spin a back elbow across A's jaw. A's head snaps backwards, his throat opens, his feet tangle for one beat, and he immediately drops his centre and re-seals the middle line with both forearms up. Neither man holds a pose.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "character",
+            "framing": "close, quarter arc",
+            "camera": "arc quarter turn",
+            "initiator": "B",
+            "attack": "spinning back elbow across A jaw",
+            "defense": "A drops centre, re-seals",
+            "contact": "elbow grazing A jaw",
+            "outcome": "hit (graze)",
+            "receiver_reaction": "A head snaps back, throat opens, feet tangle",
+            "displacement": "A holds ground after one tangled beat",
+            "initiative_after": "B",
+            "environment": "rain beads off hair",
+            "continuity": "A low centre"
+          }
+        },
+        {
+          "start_frame": 540,
+          "end_frame": 594,
+          "action": "A ducks under B's arm and drives his shoulder into B's hip. B loses his base, lands seated in the standing water with a waist-high burst of spray, and rolls up off one planted hand in the same movement. The water keeps rippling outward after he is upright.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "result",
+            "framing": "side medium, slight dip",
+            "camera": "dip down",
+            "initiator": "A",
+            "attack": "shoulder into B hip",
+            "defense": "B loses base",
+            "contact": "shoulder against B hip",
+            "outcome": "hit",
+            "receiver_reaction": "B lands seated, waist-high burst",
+            "displacement": "B rolls up off one hand",
+            "initiative_after": "A",
+            "environment": "waist-high water burst, ripples persist",
+            "continuity": "both upright again"
+          }
+        },
+        {
+          "start_frame": 594,
+          "end_frame": 648,
+          "action": "Both men rise and contest the centre line at the same instant: their forearms crack together with one sharp report and each is pushed back half a step. Short hard breaths show as white fog in the cold air; rain keeps falling and the lanterns keep swinging. This is a breathing beat and both men keep moving.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "relation",
+            "framing": "steady medium two-shot",
+            "camera": "settle half a beat",
+            "initiator": "both",
+            "attack": "forearm clash on centre line",
+            "defense": "each absorbs",
+            "contact": "forearm against forearm",
+            "outcome": "block",
+            "receiver_reaction": "each pushed back",
+            "displacement": "each half a step back",
+            "initiative_after": "even",
+            "environment": "one sharp crack, white breath fog",
+            "continuity": "breathing beat, both moving"
+          }
+        }
+      ],
+      "soundscape": "A wet lateral skid, a glancing jaw impact, a heavy seated water slam, one sharp forearm crack, two short breaths.",
+      "review_zh": "第3卡｜拉锯：切点447落在横向错位滑行；掌根推肩、后鞭肘擦颌、肩顶坐水、前臂相撞，主动权三次易手。"
+    },
+    {
+      "id": "card-4",
+      "start_frame": 648,
+      "end_frame": 864,
+      "opening_state": "Both men are one arm's length apart on the middle steps after the forearm clash, both breathing hard; dao still in pillar; lanterns still hang; torn sleeve and ripples persist.",
+      "ending_state": "A has been knocked off his feet into the wooden pillar and is sitting on the step; BOTH lanterns are down on the wet stone and stay there; B is pressing in with clear initiative; A has seized a fallen rail pole and is sweeping it; dao still in pillar.",
+      "camera": "One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera pushes toward B's dropping shoulder for the wind-up, snaps back to a wider side view to reveal the full flight distance into the pillar, holds on the slide down the post, then drops low and tracks the pole sweep across the water. Primary viewing task: the midpoint heavy-hit chain (buildup, contact, displacement, environment response, re-entry).",
+      "beats": [
+        {
+          "start_frame": 648,
+          "end_frame": 702,
+          "action": "B drops his shoulder, drives off his back boot and sends his whole weight forward in a low straight punch at A's lower ribs. The readable wind-up lasts only an instant: the fist is already at the cloth while A is only beginning to pull his arm in. The accelerating drive, the turning hip and the forward rush carry straight through this beat without slowing or restarting.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "character",
+            "framing": "medium close on B shoulder",
+            "camera": "push toward dropping shoulder",
+            "initiator": "B",
+            "attack": "low straight punch at A lower ribs",
+            "defense": "A only beginning to pull arm in",
+            "contact": "fist at A jacket",
+            "outcome": "transition",
+            "receiver_reaction": "A not yet hit",
+            "displacement": "accelerating forward rush",
+            "initiative_after": "B",
+            "environment": "rain slanted by the rush",
+            "continuity": "wind-up carries through"
+          }
+        },
+        {
+          "start_frame": 702,
+          "end_frame": 756,
+          "action": "The fist lands solidly in A's lower ribs: the jacket caves in, A's torso folds hard to his right, both boots leave the stone by an inch and he flies backwards into the wooden pillar. The post shudders, BOTH paper lanterns tear off their hooks and tumble onto the wet steps, and the impact punches a ring of water outward across the step. This is the midpoint heavy hit.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "result",
+            "framing": "contact insert to wider side view",
+            "camera": "snap back to reveal flight",
+            "initiator": "B",
+            "attack": "fist lands in A lower ribs",
+            "defense": "A has no block",
+            "contact": "fist against A lower ribs",
+            "outcome": "hit",
+            "receiver_reaction": "jacket caves, torso folds, boots leave stone",
+            "displacement": "A flies back into pillar",
+            "initiative_after": "B",
+            "environment": "post shudders, both lanterns tear off, water ring",
+            "continuity": "MIDPOINT HEAVY HIT"
+          }
+        },
+        {
+          "start_frame": 756,
+          "end_frame": 810,
+          "action": "A slides down the post and sits on the step with one hand braced on its foot, flinging rainwater out of his hair as he looks up. B does NOT pause or pose: he closes in immediately, and the initiative is now unmistakably B's. A is already rolling sideways off the pressure.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "result",
+            "framing": "medium, pulled back",
+            "camera": "hold distance",
+            "initiator": "A",
+            "attack": "slide down post",
+            "defense": "braces one hand",
+            "contact": "back against pillar",
+            "outcome": "hit (follow-through)",
+            "receiver_reaction": "A sits on step, flings water from hair",
+            "displacement": "A down on one step",
+            "initiative_after": "B",
+            "environment": "water off hair, lanterns on steps",
+            "continuity": "B presses in, no pause"
+          }
+        },
+        {
+          "start_frame": 810,
+          "end_frame": 864,
+          "action": "A rolls out from under the pressure, snatches up the fallen rail pole and sweeps it at B's shins; B jumps it, and the pole cuts through the standing water and throws up a waist-high sheet of spray. Water, bamboo splinters and the moving pole keep travelling through this beat with direction and speed unchanged.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "relation",
+            "framing": "low side track",
+            "camera": "track the pole sweep",
+            "initiator": "A",
+            "attack": "sweep of fallen rail pole at B shins",
+            "defense": "B jumps it",
+            "contact": "pole against standing water",
+            "outcome": "miss",
+            "receiver_reaction": "B airborne, A still moving",
+            "displacement": "B up and over, A follows through",
+            "initiative_after": "A",
+            "environment": "waist-high sheet of water, bamboo splinters",
+            "continuity": "motion carries through"
+          }
+        }
+      ],
+      "soundscape": "A brief drop to rain and breath, then one low rib thud, a heavy post shudder, two lantern hooks tearing, a ring of water, a whoosh of pole through water.",
+      "review_zh": "第4卡｜中段重击：切点651落在加速冲拳蓄势（不在接触点）、855落在飞行中的扫杆；命中拍完整未跨切点；纸灯永久落地。"
+    },
+    {
+      "id": "card-5",
+      "start_frame": 864,
+      "end_frame": 1080,
+      "opening_state": "B has just landed from jumping the pole sweep; A is rising with the rail pole in hand; both lanterns lie on the steps; dao still in pillar; B holds the initiative.",
+      "ending_state": "A has reversed the pressure, both men have crashed through the hanging bamboo screen, B has missed a knee to the face by one inch, and A is driving a palm heel toward B's jaw; lanterns still on the steps, bamboo slats scattered, dao still in pillar.",
+      "camera": "One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera settles at landing height to follow the pole, rises to a frontal medium shot that retreats ahead of the two charging bodies, tracks the cross-body slip laterally, then pushes into an extreme tight insert on A's palm heel and B's jaw. Primary viewing task: the comeback and the final readable wind-up.",
+      "beats": [
+        {
+          "start_frame": 864,
+          "end_frame": 918,
+          "action": "B lands and counters in the same motion: he plants one boot on the rail pole and drives a knee into A's shoulder. A's shoulder drops, his torso rocks backwards, the pole squirts out of his grip and skids away, and the two men break apart again. The pole stays where it slid.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "result",
+            "framing": "medium close at landing height",
+            "camera": "settle on landing",
+            "initiator": "B",
+            "attack": "knee into A shoulder, boot on pole",
+            "defense": "A shoulder drops",
+            "contact": "knee against A shoulder",
+            "outcome": "hit",
+            "receiver_reaction": "A shoulder drops, torso rocks back",
+            "displacement": "pole squirts away, both break apart",
+            "initiative_after": "B",
+            "environment": "boot on wood, pole skid",
+            "continuity": "pole stays where it slid"
+          }
+        },
+        {
+          "start_frame": 918,
+          "end_frame": 972,
+          "action": "A is off one knee and already springing up: he drives his head into B's chest and the two men crash through the hanging bamboo screen together. Bamboo slats burst outward and scattered rain beads hang in the air; the broken screen and its slats remain on the steps afterwards.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "character",
+            "framing": "frontal medium, retreating",
+            "camera": "retreat ahead of charge",
+            "initiator": "A",
+            "attack": "head drive into B chest",
+            "defense": "B carried through",
+            "contact": "head against B chest",
+            "outcome": "hit",
+            "receiver_reaction": "B driven backwards",
+            "displacement": "both crash through bamboo screen",
+            "initiative_after": "A",
+            "environment": "bamboo slats burst, rain beads in air",
+            "continuity": "screen broken, slats persist"
+          }
+        },
+        {
+          "start_frame": 972,
+          "end_frame": 1026,
+          "action": "Before the slats settle, B clamps a hand on the back of A's neck and hauls it down while lifting a knee toward A's face. A slips his head aside in the last inch, the knee grazes past his ear and lifts his hair; no contact lands, and both men keep their feet. A is already coiling to answer.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "detail",
+            "framing": "close two-shot, lateral",
+            "camera": "track the cross-body slip",
+            "initiator": "B",
+            "attack": "hand clamps A neck, knee to A face",
+            "defense": "A slips head aside last inch",
+            "contact": "knee past A ear",
+            "outcome": "miss",
+            "receiver_reaction": "A hair lifted, no contact",
+            "displacement": "A coils to answer",
+            "initiative_after": "A",
+            "environment": "hair lifted by passing knee",
+            "continuity": "both still on feet"
+          }
+        },
+        {
+          "start_frame": 1026,
+          "end_frame": 1080,
+          "action": "A sinks his hips, drives off the wet step and sends his right palm heel out on one straight line from his waist. B's jaw is moving into that line. This is a longer, more readable wind-up than the midpoint punch: the push, the turning hip, the forward drive and the rain slanted by the passing hand keep accelerating straight through this beat without a reset.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "character",
+            "framing": "extreme insert on palm and jaw",
+            "camera": "push along palm line",
+            "initiator": "A",
+            "attack": "right palm heel from waist on straight line",
+            "defense": "B jaw entering the line",
+            "contact": "palm toward B jaw",
+            "outcome": "transition",
+            "receiver_reaction": "B not yet hit",
+            "displacement": "accelerating drive, rain slanted",
+            "initiative_after": "A",
+            "environment": "rain slanted by passing hand",
+            "continuity": "final wind-up carries through"
+          }
+        }
+      ],
+      "soundscape": "A boot on wood, a shoulder thud, a pole skidding, a crash of splitting bamboo, a near-miss knee whiff, a low gathering push.",
+      "review_zh": "第5卡｜反扑：踩杆膝撞、撞穿竹帘、偏头让膝、终局沉腰蹬地掌根推出；切点1059落在加速蓄势而非命中。"
+    },
+    {
+      "id": "card-6",
+      "start_frame": 1080,
+      "end_frame": 1296,
+      "opening_state": "A's palm heel is already travelling on a straight line toward B's jaw; both men are one arm's length apart among the scattered bamboo slats; lanterns lie on the steps; dao still in pillar.",
+      "ending_state": "B is down in the standing water and does NOT get up; A stands two steps away with his chest heaving; the dao is still embedded in the pillar; both lanterns are still on the steps; the scattered bamboo slats and the fallen pole remain. The winner is unambiguous.",
+      "camera": "One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera holds an extreme tight insert on the palm and jaw for the contact, then pulls back fast in a full-body side view to follow B's fall through the water, rises gently into a high angle for the ripples and the heaving chest, and finally slides laterally toward the pillar. Primary viewing task: the decisive result, followed all the way to a visible final state.",
+      "beats": [
+        {
+          "start_frame": 1080,
+          "end_frame": 1134,
+          "action": "A's palm heel lands squarely on B's jaw. B's head snaps backwards, his neck drags his whole torso into a folding back-arch, both boots leave the stone completely, and the rain on his face is flung off in one arc. This decisive contact is shown fully: the camera stays on it and never cuts on the hit.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "result",
+            "framing": "extreme tight insert on palm and jaw",
+            "camera": "hold on contact",
+            "initiator": "A",
+            "attack": "palm heel onto B jaw",
+            "defense": "no defence",
+            "contact": "palm against B jaw",
+            "outcome": "hit",
+            "receiver_reaction": "head snaps back, torso folds into back-arch, boots leave stone",
+            "displacement": "B lifted off his feet",
+            "initiative_after": "A",
+            "environment": "rain flung off in one arc",
+            "continuity": "DECISIVE CONTACT SHOWN FULLY"
+          }
+        },
+        {
+          "start_frame": 1134,
+          "end_frame": 1188,
+          "action": "B lands flat on his back in the standing water, a wide white sheet of spray rising past his knees, and slides one and a half body lengths before stopping; one hand is still raised but cannot push him up. A stays on his feet and does not follow with another strike.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "result",
+            "framing": "side full-body, pulled back",
+            "camera": "pull back to follow fall",
+            "initiator": "B",
+            "attack": "fall backwards",
+            "defense": "water catches him",
+            "contact": "back against standing water",
+            "outcome": "hit",
+            "receiver_reaction": "wide white sheet of spray",
+            "displacement": "B slides one and a half body lengths",
+            "initiative_after": "A",
+            "environment": "waist-high spray, long water slide",
+            "continuity": "B down"
+          }
+        },
+        {
+          "start_frame": 1188,
+          "end_frame": 1242,
+          "action": "B's hand drops back into the water and rings of ripples spread outward; he does NOT rise again. A stands two steps away with his chest heaving hard, rainwater running off his jaw in strings. No victory pose, no adjusting of clothes, no held stare.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "character",
+            "framing": "high angle medium",
+            "camera": "rise gently",
+            "initiator": "B",
+            "attack": "hand drops back into water",
+            "defense": "does not rise",
+            "contact": "hand against water",
+            "outcome": "hit (final)",
+            "receiver_reaction": "B does NOT rise again",
+            "displacement": "ripples spread outward",
+            "initiative_after": "A",
+            "environment": "widening ripples, rain off A jaw",
+            "continuity": "A two steps away, chest heaving"
+          }
+        },
+        {
+          "start_frame": 1242,
+          "end_frame": 1296,
+          "action": "A eases half a step back and lets his hands hang; the nicked dao is still embedded in the pillar with rain striking fine spray off the steel, both fallen lanterns turn gently on the wet steps, and the scattered bamboo slats drift in the running water. Rain, lantern rotation, ripples and running water keep moving straight through this beat without stopping.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "detail",
+            "framing": "medium sliding toward pillar",
+            "camera": "slide laterally to pillar",
+            "initiator": "A",
+            "attack": "eases half a step back",
+            "defense": "none",
+            "contact": "hands lowered",
+            "outcome": "transition",
+            "receiver_reaction": "A hands hang, shoulders still moving",
+            "displacement": "A half a step back",
+            "initiative_after": "A",
+            "environment": "fine spray off embedded dao, lanterns turning, slats drifting",
+            "continuity": "dao, lanterns, slats all persist"
+          }
+        }
+      ],
+      "soundscape": "One sharp jaw crack, a huge wet body splash, a long water slide, widening ripples, two hard breaths, steady rain on steel.",
+      "review_zh": "第6卡｜决胜：掌根正中下颌→倒进积水滑出一步半→不再起身→退半步；切点1263落在雨/灯/竹片持续运动，非定格。"
+    },
+    {
+      "id": "card-7",
+      "start_frame": 1296,
+      "end_frame": 1464,
+      "opening_state": "B is down in the water and stays down; A is two steps away with his hands low and chest heaving; dao in pillar, lanterns on steps, bamboo slats scattered.",
+      "ending_state": "A is standing under the cold blue moonlight at the gate arch with rain still falling; B is still down at the lower edge of frame; dao still in pillar, lanterns still on steps, slats still scattered. Visible motion is still continuing in the final frame.",
+      "camera": "One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera tracks up the steps alongside A at medium distance, eases into a very slow push on the pillar and the embedded dao, then withdraws gently to a wide frame under the gate arch. Primary viewing task: aftermath detail, then the final overall state.",
+      "beats": [
+        {
+          "start_frame": 1296,
+          "end_frame": 1352,
+          "action": "A turns and walks up the steps, each boot landing with a continuous wet splash. He passes the fallen B without stopping and without any victory gesture, only turning his head for one glance, then keeps climbing. B remains down in the water behind him.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "character",
+            "framing": "side medium, tracking up steps",
+            "camera": "track up the steps",
+            "initiator": "A",
+            "attack": "walks up steps",
+            "defense": "none",
+            "contact": "boots on wet stone",
+            "outcome": "transition",
+            "receiver_reaction": "A chest still heaving",
+            "displacement": "continuous wet steps upward",
+            "initiative_after": "A",
+            "environment": "continuous splash under each boot",
+            "continuity": "B remains down"
+          }
+        },
+        {
+          "start_frame": 1352,
+          "end_frame": 1408,
+          "action": "Rainwater runs down the embedded dao blade, one drop hanging at the nick in the edge before it falls; raindrops keep tapping rings into the water at the foot of the pillar and both fallen lanterns keep turning slowly on the wet stone.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "detail",
+            "framing": "slow push on pillar and dao",
+            "camera": "very slow push",
+            "initiator": "rain",
+            "attack": "water runs down blade",
+            "defense": "none",
+            "contact": "drop at blade nick",
+            "outcome": "transition",
+            "receiver_reaction": "drop hangs then falls",
+            "displacement": "none",
+            "initiative_after": "A",
+            "environment": "rings in pillar-foot water, lanterns turning",
+            "continuity": "dao still embedded"
+          }
+        },
+        {
+          "start_frame": 1408,
+          "end_frame": 1464,
+          "action": "A comes to a stop under the cold blue moonlight in the gate arch but does not lock into a pose: his shoulders keep rising and falling with his breath, his jacket hem keeps lifting in the night wind, rain keeps slanting down, the fallen B still rocks faintly with the ripples at the lower edge of frame, the dao, the lanterns and the bamboo slats all remain where they fell. Rain, breath, wind, water and ripples continue right up to the final frame.",
+          "indivisible": false,
+          "ir": {
+            "shot_task": "relation",
+            "framing": "wide under gate arch",
+            "camera": "gentle pull back",
+            "initiator": "A",
+            "attack": "comes to a stop under moonlight",
+            "defense": "none",
+            "contact": "none",
+            "outcome": "transition",
+            "receiver_reaction": "shoulders rise and fall, jacket hem lifts",
+            "displacement": "no displacement, motion continues",
+            "initiative_after": "A",
+            "environment": "slanting rain, ripples, B rocking faintly",
+            "continuity": "motion continues to final frame"
+          }
+        }
+      ],
+      "soundscape": "Receding wet footsteps, steady rain, one drop falling from the blade, soft ripples, slow breathing.",
+      "review_zh": "第7卡｜余韵：上阶侧头、刀身流水特写、月光下呼吸/衣角/雨/水波持续到最后一帧；不含 freeze 或定格。"
+    }
+  ]
+}
