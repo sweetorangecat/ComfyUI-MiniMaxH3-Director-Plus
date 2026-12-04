@@ -18,7 +18,13 @@ STRIDE = 2             # sample every Nth frame around the seam
 
 
 def load_seams(state_path, total_frames):
-    """Recover per-segment kept-frame counts from state.json."""
+    """Recover per-segment kept-frame counts from state.json.
+
+    state.json is authoritative: the backend records the real freeze-safe
+    kept_frames per segment. `total_frames` may be None when the container
+    does not expose a frame count (Matroska commonly reports 0); in that case
+    never second-guess the state with a hardcoded 1579 geometry.
+    """
     info = json.load(open(state_path, encoding='utf-8'))
     kept = None
     for key in ('chunks', 'segments'):
@@ -32,11 +38,13 @@ def load_seams(state_path, total_frames):
                     vals.append(r[k]); break
         if len(vals) >= 2:
             kept = vals; break
-    if kept is None or abs(sum(kept) - total_frames) > 40:
-        # fallback: measured geometry of the freeze-safe pipeline
+    if kept is None:
         kept = [259] + [220] * 6
-        kept[-1] = total_frames - sum(kept[:-1])
+        if total_frames:
+            kept[-1] = max(1, total_frames - sum(kept[:-1]))
         print('[warn] kept_frames not found in state, using fallback geometry')
+    elif total_frames and abs(sum(kept) - total_frames) > 40:
+        print(f'[warn] state kept total {sum(kept)} differs from header {total_frames}; trusting state')
     seams = []
     acc = 0
     for n in kept[:-1]:
@@ -54,7 +62,9 @@ def main():
     container = av.open(film)
     vstream = container.streams.video[0]
     total = vstream.frames or 0
-    seams = load_seams(state_path, total if total else 1579)
+    # Matroska headers often report 0 frames; pass None so state.json stays
+    # authoritative instead of being overridden by the old 1579 fallback.
+    seams = load_seams(state_path, total if total > 0 else None)
 
     wanted = {}
     for i, s in enumerate(seams):
