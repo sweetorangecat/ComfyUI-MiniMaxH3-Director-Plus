@@ -101,7 +101,7 @@ SHOTS = [
      "Extreme wide low-angle vista, one very slow crane-up; the figure is tiny, the mountains immense.", 1),
 
     ("03", 2.4, "g", "warm",
-     "Several robed riders on horseback sweep together across a golden steppe at low sunset, dust-gold haze rising behind them, manes and cloak hems streaming; distant folded hills. A group of travellers, faces indistinct, no one fighting.",
+     "A tight formation of three robed riders on three separate horses sweeps across a golden steppe at low sunset, three distinct figures and three distinct horses each clearly countable and small in frame, dust-gold haze rising behind them, manes and cloak hems streaming, distant folded hills. Faces indistinct, no one fighting.",
      "Wide lateral tracking shot, camera glides parallel to the riders.", 2),
 
     ("04", 2.0, "s", "cold",
@@ -133,11 +133,11 @@ SHOTS = [
      "Wide shot, one very slow lateral drift.", 9),
 
     ("11", 2.6, "g", "cold",
-     "A group of riders reins in along a high cliff rim and looks down over a vast river valley filled with morning mist, horses' manes and cloak hems stirring; cold fog below, a warm rim of sunrise on the far ridge. Several figures, faces indistinct.",
+     "Three riders rein in along a high cliff rim and look down over a vast river valley filled with morning mist, three distinct figures on three separate horses each clearly countable and small in frame, horses' manes and cloak hems stirring, cold fog below, a warm rim of sunrise on the far ridge. Faces indistinct.",
      "Extreme wide high-angle vista, slow crane-down toward the valley.", 10),
 
     ("12", 2.2, "g", "warm",
-     "Weathered ancient city steps in late afternoon, a scatter of travellers in period robes ascending and descending at an unhurried pace, long shadows, warm ochre stone, dust in the slanted light; a lived-in jianghu, no one fighting.",
+     "Weathered ancient city steps in late afternoon, a group of four or five travellers in period robes ascending and descending at an unhurried pace, several distinct figures each clearly countable and small in frame, long shadows, warm ochre stone, dust in the slanted light, a lived-in jianghu, no one fighting.",
      "Wide shot, static with one very slow dolly-in.", 11),
 
     ("13", 1.6, "v", "cold",
