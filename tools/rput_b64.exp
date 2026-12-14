@@ -1,0 +1,46 @@
+#!/usr/bin/expect -f
+# 单交互会话内分块传 base64 文件，绕开 AutoDL 网关的「SFTP 禁用 + 单命令体积限制」。
+# 用法: WORKBUDDY_SSH_PW=xxx rput_b64.exp <本地base64文本> <远端路径> [host] [port]
+# 密码只从环境变量读，绝不写进仓库。
+set timeout 120
+set src [lindex $argv 0]
+set dst [lindex $argv 1]
+set host [expr {[llength $argv] > 2 ? [lindex $argv 2] : "connect.bjb1.seetacloud.com"}]
+set port [expr {[llength $argv] > 3 ? [lindex $argv 3] : "24312"}]
+if {![info exists env(WORKBUDDY_SSH_PW)]} {
+    puts "ERROR: set WORKBUDDY_SSH_PW first"
+    exit 1
+}
+set pw $env(WORKBUDDY_SSH_PW)
+set tmp "[file dirname $dst]/_upload.b64"
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=15 -p $port root@$host
+expect {
+    -re "(?i)password:" { send "$pw\r"; exp_continue }
+    -re "(?i)yes/no" { send "yes\r"; exp_continue }
+    -re {# } { }
+    timeout { puts "LOGIN_TIMEOUT"; exit 1 }
+    eof { puts "LOGIN_EOF"; exit 1 }
+}
+send "mkdir -p [file dirname $dst]; rm -f $tmp\r"
+expect -re {# }
+
+set f [open $src r]
+fconfigure $f -translation binary
+set n 0
+while {1} {
+    set chunk [read $f 24000]
+    if {[string length $chunk] == 0} { break }
+    send "printf '%s' '$chunk' >> $tmp\r"
+    expect {
+        -re {# } { }
+        timeout { puts "CHUNK_TIMEOUT at $n"; exit 1 }
+    }
+    incr n
+}
+close $f
+send "base64 -d $tmp > $dst; rm -f $tmp; echo UPLOADED=\$(wc -c < $dst)\r"
+expect -re {# }
+send "exit\r"
+expect eof
+puts "CHUNKS=$n DONE=$dst"

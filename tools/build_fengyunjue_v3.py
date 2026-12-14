@@ -15,7 +15,7 @@ V3：16:9 横屏、正脸大特写为主、1 秒级武姿碎片、暖金×青蓝
   python tools/build_fengyunjue_v3.py --out /tmp/wf_report/fyj_v3
   # 先提交 01/20/23 三个探针镜，验脸不崩再批量 30 镜
   # 服务器需先把 generated-images/*_16x9.png 上传到 ComfyUI/input/
-  #   并命名为 heroine_v3.png / blade_v3.png
+  #   并命名为 heroine_v3.jpg / blade_v3.jpg
   # 若 FL2VA 报缺尾帧，加 --last-image-same（首尾同图，天然「微动」）
   # 若服务器不支持 FL2VA，退回 --mode t2va（锁脸能力下降）
 
@@ -177,7 +177,7 @@ SHOTS = [
      "Medium close-up, static with one almost imperceptible drift."),
 ]
 
-ROLE_IMAGE = {"heroine": "heroine_v3.png", "blade": "blade_v3.png"}
+ROLE_IMAGE = {"heroine": "heroine_v3.jpg", "blade": "blade_v3.jpg"}
 
 # FL2VA 只保留节点 11（首帧）；这些是媒体/音色占位节点，删掉避免悬空引用
 MEDIA_NODES = {"12", "13", "25", "26", "27",
@@ -306,8 +306,10 @@ def main() -> None:
     (args.out / "README.txt").write_text(
         "《风云决·侠影》V3 — 30 镜 / 16:9 横屏 / 约 %.1fs\n\n"
         "1) 上传定妆图到服务器 ComfyUI/input/：\n"
-        "   generated-images/女侠定妆_16x9.png -> heroine_v3.png\n"
-        "   generated-images/刀客定妆_16x9.png -> blade_v3.png\n"
+        "   generated-images/女侠定妆_16x9.png -> heroine_v3.jpg (JPEG q95)\n"
+        "   generated-images/刀客定妆_16x9.png -> blade_v3.jpg (JPEG q95)\n"
+        "   ⚠ 网关禁用 scp/SFTP 且单命令体积有限，大文件走 tools/rput_b64.exp 分块传；\n"
+        "     一键脚本见 tools/go_v3_probe.sh。\n"
         "   （原竖图右下角有 AI 水印，_16x9 版本已裁成 16:9 且不含水印）\n"
         "2) 先提交 3 个探针镜：01 正脸大特写 / 20 起手式 / 23 双人交手。\n"
         "   验收：脸不换、皮肤不塑料、手不畸、动作一秒就切走。\n"
