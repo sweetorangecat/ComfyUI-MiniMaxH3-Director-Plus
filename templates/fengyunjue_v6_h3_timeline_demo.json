@@ -1,0 +1,48 @@
+{
+  "demos": [
+    {
+      "id": "T01",
+      "shots": [
+        "69",
+        "70",
+        "71",
+        "72"
+      ],
+      "duration": 5.5,
+      "cuts": [
+        0.0,
+        1.5,
+        3.0,
+        4.5
+      ],
+      "mode": "t2va",
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, 1990s Hong Kong Jin Yong wuxia television/film look, shot on 35mm film with subtle grain and gentle halation on highlights, photorealistic period costume with real fabric weight and visible embroidery, muted naturalistic film color grading, widescreen framing, location-shot with natural lens flare and slightly uneven framing.  The white-robed swordswoman raises a hand to catch a falling petal and the wind lifts it off her palm again, two maids and a receding stone stair behind. The camera pushes in with small amplitude at slow speed. [Shot 2] At 00:01.500, the camera cuts to a new composition. Fingers push aside a sword tassel again and the tassel swings a full arc through the air. The camera holds a static shot. [Shot 3] At 00:03.000, the camera cuts to a new composition. A vast crimson embroidered sleeve sweeps diagonally from upper right to lower left across the entire frame, wiping the image and revealing cold white snow. The camera holds a static shot. [Shot 4] At 00:04.500, the camera cuts to a new composition. An extreme close-up pairing one proud eye with a sword blade grazing past the edge of the pupil, a cold glint flashing. The camera holds a static shot. The frame keeps layered foreground, midground and background depth with legible shadow detail and at least one genuinely bright highlight source. No game CG, no anime, no ink-wash painting, no plastic AI skin, no oversaturated teal-orange grading, no symmetrical concept-art composition, no video-game CG architecture, no garish saturated reds, no text, no subtitle and no watermark anywhere in the frame.\n\noverall_soundscape: Firework sparks crackle and fabric brushes through blossom branches. Dry snow hisses across stone and pine branches under a steady low wind. Heavy silk sleeves snap as the fabric sweeps through the frame.\n\nnon_diegetic_music: A mid-tempo Mandarin rock arrangement drives a steady kick drum on every beat, with rapid plucked-string arpeggios and a sustained bowed string line above it. The drum accent lands on each cut and the final phrase thins out into a fade.",
+      "check": [
+        "H3 prompt check - mode: t2va, duration: 5.50s",
+        "PASSED - 0 error(s), 0 warning(s)"
+      ]
+    },
+    {
+      "id": "T02",
+      "shots": [
+        "73",
+        "74",
+        "75",
+        "76"
+      ],
+      "duration": 5.5,
+      "cuts": [
+        0.0,
+        1.5,
+        3.0,
+        4.5
+      ],
+      "mode": "t2va",
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, 1990s Hong Kong Jin Yong wuxia television/film look, shot on 35mm film with subtle grain and gentle halation on highlights, photorealistic period costume with real fabric weight and visible embroidery, muted naturalistic film color grading, widescreen framing, location-shot with natural lens flare and slightly uneven framing.  Two distant figures cross a third time on a vast snowfield, two crossing arcs of snow mist thrown up by sword sweeps. The camera holds a static shot. [Shot 2] At 00:01.500, the camera cuts to a new composition. A snow-laden branch bends a third time and a clump of snow falls, the crystals scattering visibly in a slightly closer frame. The camera holds a static shot. [Shot 3] At 00:03.000, the camera cuts to a new composition. A close extreme detail of the twin-bun heroine pouring wine a third time, the wine stream drawn longer, half a smiling eye flashing at the upper edge of frame. The camera pushes in with small amplitude at slow speed. [Shot 4] At 00:04.500, the camera cuts to a new composition. The twin-bun young heroine raises her eyes a third time and this time keeps the smile, candlelight flickering once in her pupils. The camera holds a static shot. The frame keeps layered foreground, midground and background depth with legible shadow detail and at least one genuinely bright highlight source. No game CG, no anime, no ink-wash painting, no plastic AI skin, no oversaturated teal-orange grading, no symmetrical concept-art composition, no video-game CG architecture, no garish saturated reds, no text, no subtitle and no watermark anywhere in the frame.\n\noverall_soundscape: Dry snow hisses across stone and pine branches under a steady low wind. A blade leaves its scabbard with a thin metallic ring and sleeves whip past. A bronze ewer pours with a thin liquid trickle and a cup clinks on wood.\n\nnon_diegetic_music: A mid-tempo Mandarin rock arrangement drives a steady kick drum on every beat, with rapid plucked-string arpeggios and a sustained bowed string line above it. The drum accent lands on each cut and the final phrase thins out into a fade.",
+      "check": [
+        "H3 prompt check - mode: t2va, duration: 5.50s",
+        "PASSED - 0 error(s), 0 warning(s)"
+      ]
+    }
+  ]
+}
