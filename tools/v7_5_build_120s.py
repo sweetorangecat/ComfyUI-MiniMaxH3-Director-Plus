@@ -59,10 +59,39 @@ def pseudo_link(s, prev):
 IDENTITY = ('The costume color block, hair ornament and weapon of this figure stay '
             'consistent with its previous appearance in the film.')
 
+# 用户验收反馈（2026-12-17）的动作层净化：四类病不许带进 120s 扩量
+#  1 有人直接跳/落进水里（无主体剑气击水被 H3 补成人体入水）
+#  2 反复转圈（spin / 醉步旋身母题）
+#  3 CG/3D 描边人、复制脸群像
+#  4 拿长枪做弯弓（自造兵器 bow-spear）
+PURITY_NEG = ('No person jumping into, falling into or standing in water, no figure inside '
+              'a water column or spray, no spinning or twirling of the whole body, no '
+              'pirouette, no repeated circular sleeve-swinging, no CG or 3D rendered figure, '
+              'no glowing rim outline on a face or costume, no duplicated identical faces in '
+              'a crowd, no mannequin-like extras, no spear or long pole held in a bow-drawing '
+              'pose, no mixing a bow with a spear, no invented hybrid weapon.')
+
+# 剧作层里明确会致病的 3 处，改写成可执行身体动作（其余镜只靠 PURITY_NEG 兜底）
+EN_FIX = {
+ '52': 'A visible thin sword-qi light blade streaks in from the left edge across an empty '
+       'bamboo path and slices off a whole row of bamboo leaves, the leaves hanging in the air '
+       'for one instant; deep stalks behind; cold white daylight through the gaps with '
+       'backlit leaf edges forming a line of highlights; static medium shot, foreground falling leaves',
+ '81': 'The wandering swordsman in blue-green robes takes one long stagger-step forward and '
+       'flips the sword tip up from lower left to upper right, knocking three hanging lanterns '
+       'upward at once, passers-by visibly stepping aside; night street lined with lantern rows '
+       'and alley depth; rows of lanterns as a broad warm highlight with cool blue night at '
+       'the far end',
+ '51': 'Seven or eight distinctly costumed wuxia figures cross a bamboo grove in different '
+       'directions at normal walking speed, sleeves brushing the leaves; deep layered stalks '
+       'behind; warm slanted light through the gaps as key against cool green shadow, '
+       'scattered highlights on robe edges and leaf gaps; group medium shot',
+}
+
 def compile_one(s, prev):
-    core = s['en_core'].strip().rstrip('.')
+    core = EN_FIX.get(s['id'], s['en_core']).strip().rstrip('.')
     style = p72.STYLE72.rstrip('.')
-    neg = p72.NEG
+    neg = p72.NEG + ' ' + PURITY_NEG
     if 'lantern' not in core.lower():
         neg = neg + ' ' + v71.NO_LANTERN_NEG
     if is_combat(s) and s['kind'] not in CLOSEUP:
