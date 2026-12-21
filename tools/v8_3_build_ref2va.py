@@ -199,10 +199,11 @@ T2_CORE = {
           'burst, droplets hang in the air, then the column falls back and rings spread '
           'outward across the water. No person, no figure and no shadow stands on or '
           'above the water.',
-    '11': 'A pure deep crimson field fills the whole frame as a colour curtain, evenly '
-          'lit with a faint warm glow at its centre and slightly darker edges, carrying '
-          'nothing else: no figure, no lantern, no candle, no pattern and no text. Only a '
-          'barely perceptible breathing shift of the red tone slides from left to right.',
+    '11': 'A pure deep crimson field fills the whole frame edge to edge as a colour '
+          'curtain, one flat saturated red with a faint warm glow at its centre and '
+          'slightly darker edges, empty from corner to corner. Only a barely perceptible '
+          'breathing shift of the red tone slides from left to right, and the fabric '
+          'surface holds nothing in front of it.',
     '14': 'A hawk glides from left to right past a single dark pagoda finial, wings held '
           'wide and still, one slow wingbeat in the middle of the pass, its small shadow '
           'sweeping across the finial. The sky behind it is almost entirely blown out to '
