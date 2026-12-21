@@ -1,5 +1,6 @@
 import json
 import copy
+from argparse import Namespace
 from pathlib import Path
 
 import pytest
@@ -969,3 +970,97 @@ def test_builder_forces_mp4_h264_output_for_u11():
     built = build_workflow(source)
     output = next(node for node in built["nodes"] if node["type"] == "MiniMaxH3StreamingVideoCombine")
     assert output["widgets_values"][1:3] == ["H.264", "MP4"]
+
+
+def _v8_ledger_module():
+    from tools import v8_build_ledger
+    return v8_build_ledger
+
+
+def _v8_first_shot():
+    ledger = _v8_ledger_module()
+    shots = json.loads(ledger.SHOTS.read_text(encoding="utf-8"))["shots"]
+    args = Namespace(seed_base=11000, prefix="TEST")
+    return ledger, shots[0], ledger.build_one(shots[0], args), args, shots
+
+
+def test_v8_ledger_contract_accepts_real_shots():
+    ledger, _, _, args, shots = _v8_first_shot()
+    seen = {}
+    problems = []
+    for shot in shots:
+        problems.extend(ledger.validate_shot_contract(shot, ledger.build_one(shot, args), seen))
+    assert problems == []
+    assert len(seen) == len(shots)
+
+
+def test_v8_ledger_contract_catches_picture_number_mismatch():
+    ledger, shot, graph, _, _ = _v8_first_shot()
+    broken = dict(shot)
+    broken["h3_prompt"] = shot["h3_prompt"].replace("<Picture 1>", "<Picture 7>")
+    problems = ledger.validate_shot_contract(broken, graph, {})
+    assert any("提示词 <Picture N> 编号" in item for item in problems)
+
+
+def test_v8_ledger_contract_catches_endpoint_residue_and_duplicate_seed():
+    ledger, shot, graph, _, _ = _v8_first_shot()
+    graph["10"]["inputs"]["first_image"] = ["11", 0]
+    seed = graph["10"]["inputs"]["seed"]
+    problems = ledger.validate_shot_contract(shot, graph, {seed: "99"})
+    assert any("首尾帧端点" in item for item in problems)
+    assert any("重复" in item for item in problems)
+
+
+def test_v8_ledger_contract_catches_disconnected_reference_slot():
+    ledger, shot, graph, _, _ = _v8_first_shot()
+    graph[ledger.REF_NODES[1]]["inputs"]["image"] = "wrong.jpg"
+    problems = ledger.validate_shot_contract(shot, graph, {})
+    assert any("未指向" in item for item in problems)
+
+
+def _v8_2_module():
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "tools" / "v8_2_build_ref2va.py"
+    spec = importlib.util.spec_from_file_location("v8_2_under_test", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_v8_2_camera_and_action_tables_cover_every_shot_without_static_fallback():
+    module = _v8_2_module()
+    shots = json.loads(module.SRC.read_text(encoding="utf-8"))["shots"]
+    ids = {shot["id"] for shot in shots}
+    assert len(shots) == 30
+    assert set(module.CAM) == ids
+    assert set(module.CORE_OVERRIDE) == ids
+    # 逐镜运镜不得退回 V8 的 "The camera holds a static shot." fallback
+    assert len(set(module.CAM.values())) == len(shots)
+    for sid, line in module.CAM.items():
+        assert line.startswith("The camera "), sid
+        assert "static shot" not in line.lower(), sid
+        assert "amplitude" in line or "jolts" in line or "sways" in line, sid
+
+
+def test_v8_2_prompts_embed_unique_per_shot_camera_and_action():
+    module = _v8_2_module()
+    shots = json.loads(module.SRC.read_text(encoding="utf-8"))["shots"]
+    for shot in shots:
+        prompt = module.build_prompt(shot)
+        dd = prompt.split("detailed_description:")[-1]
+        assert module.CAM[shot["id"]] in dd, shot["id"]
+        assert module.CORE_OVERRIDE[shot["id"]].rstrip(". ") in dd, shot["id"]
+        assert "static shot" not in dd.lower(), shot["id"]
+
+
+def test_v8_legacy_compiler_warns_instead_of_silently_falling_back_to_static():
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "tools" / "v8_build_ref2va.py"
+    spec = importlib.util.spec_from_file_location("v8_legacy_under_test", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    shots = json.loads(module.OUT.read_text(encoding="utf-8"))["shots"]
+    with pytest.warns(RuntimeWarning, match="运镜回落静态"):
+        prompt = module.build_prompt(shots[0], module.pics_for(shots[0]))
+    # 告警只做诊断，不改变生成行为，V8 基线仍可复现
+    assert "The camera holds a static shot." in prompt

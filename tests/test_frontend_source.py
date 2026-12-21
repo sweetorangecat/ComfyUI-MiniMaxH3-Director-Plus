@@ -448,6 +448,36 @@ def test_prompt_assistant_is_visible_and_writes_back_to_prompt_widget():
     assert "const mountedPrompt = root.querySelector" in text
 
 
+def test_ui_exposes_live_capability_status_inside_director_dom():
+    text = source()
+    for marker in (
+        "工作台状态",
+        "/h3-director-plus/status",
+        "function loadCapabilities",
+        "function capabilityRows",
+        "function capabilityWarnings",
+        "function renderCapabilityPanel",
+        "function toggleCapabilityPanel",
+        'dataset.h3pCapabilityToggle',
+        'dataset.h3pCapabilityPanel',
+        "h3p-capability-grid",
+        "h3p-capability-warning",
+        "api.fetchApi",
+        "capabilityPanelOpen",
+    ):
+        assert marker in text
+    # render() must never trigger a status fetch on every widget change.
+    assert "await api.fetchApi" not in text.split("function render()")[1].split("function install(")[0]
+
+
+def test_ui_status_strip_shows_real_reference_count_and_keeps_full_text_on_hover():
+    text = source()
+    assert "function countUploadedReferences(node)" in text
+    assert "REF2VA_IMAGE_SLOTS.filter" in text
+    assert "已上传 ${uploadedRefs} / 9 张参考图" in text
+    assert "item.title = `${label}" in text
+
+
 def test_ui_adds_seed_without_reordering_existing_sections():
     text = source()
     for label in ("噪音种子", "种子模式", "固定", "每次递增", "每次递减", "每次随机"):

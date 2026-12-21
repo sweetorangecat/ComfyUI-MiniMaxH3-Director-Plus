@@ -13,7 +13,7 @@
   python3 tools/v8_build_ledger.py                  # 30 镜全量
 """
 from __future__ import annotations
-import argparse, json
+import argparse, json, re
 from argparse import Namespace
 from pathlib import Path
 
@@ -80,6 +80,39 @@ def build_one(shot, args):
     return d
 
 
+def validate_shot_contract(shot, d, seen_seeds):
+    """生成前一致性校验：只诊断并阻止写出，不改任何生成参数或提示词。
+
+    对应前端「参考图已重新编号，请检查提示词中的 <Picture N> 引用」的提示，
+    在账本侧把提示词编号、LoadImage 接线、端点残留与每镜独立 seed 一次性核清。
+    """
+    problems = []
+    sid = shot['id']
+    n10 = d['10']['inputs']
+    refs = shot['flow']['reference_images']
+    expected = set(range(1, len(refs) + 1))
+    used = {int(m) for m in re.findall(r'<Picture\s+(\d+)>', shot['h3_prompt'])}
+    if used != expected:
+        problems.append(f'{sid}: 提示词 <Picture N> 编号 {sorted(used)} 与本镜参考图 {sorted(expected)} 不一致')
+    bound = {int(key.rsplit('_', 1)[1]) for key, value in n10.items()
+             if re.fullmatch(r'reference_image_\d+', key) and isinstance(value, list)}
+    if bound != expected:
+        problems.append(f'{sid}: reference_image_* 接线 {sorted(bound)} 与参考图 {sorted(expected)} 不一致')
+    if 'first_image' in n10 or 'last_image' in n10:
+        problems.append(f'{sid}: REF2VA 仍残留首尾帧端点输入')
+    if n10.get('mode') != 'REF2VA':
+        problems.append(f'{sid}: mode 不是 REF2VA')
+    seed = n10.get('seed')
+    if seed in seen_seeds:
+        problems.append(f'{sid}: seed {seed} 与镜 {seen_seeds[seed]} 重复；本链按每镜独立 seed 设计')
+    seen_seeds[seed] = sid
+    for i, ref in enumerate(refs, 1):
+        node = d.get(REF_NODES[i])
+        if not node or node['inputs'].get('image') != ref:
+            problems.append(f'{sid}: LoadImage {REF_NODES[i]} 未指向 {ref}')
+    return problems
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--shots-json', default=str(SHOTS))
@@ -103,8 +136,18 @@ def main():
                     mode='REF2VA', voice_mode='none',
                     aspect='16:9 / 1344x768 / 768p H3',
                     seed_base=args.seed_base, prefix=prefix, shots=[])
+    built = []
+    problems = []
+    seen_seeds = {}
     for s in shots:
         d = build_one(s, args)
+        built.append((s, d))
+        problems.extend(validate_shot_contract(s, d, seen_seeds))
+    if problems:
+        for problem in problems:
+            print('校验失败:', problem)
+        raise SystemExit(f'账本生成前校验失败 {len(problems)} 项，未写出任何文件')
+    for s, d in built:
         (out / f"{s['id']}.json").write_text(json.dumps(d, ensure_ascii=False, indent=2),
                                              encoding='utf-8')
         manifest['shots'].append(dict(

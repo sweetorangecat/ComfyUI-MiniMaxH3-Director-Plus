@@ -16,7 +16,7 @@ non_diegetic_music），并继承 V7.8 已验证的三条修法：风格宪法�
 产出： templates/fengyunjue_v8_39s_ref2va_shots.json
 """
 from __future__ import annotations
-import importlib.util, json, re, sys
+import importlib.util, json, re, sys, warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -208,8 +208,18 @@ def build_prompt(s, pics):
     core = core.rstrip('. ')
     ident = ', '.join(f'{lab} fixes the {CAST[p]["label"]}' for lab, p in zip(labels, pics))
     link = LINK_NOTE.get(s.get('link'), LINK_NOTE['face'])
+    # V8 镜头表不含 camera 字段（只有景别 kind），传 (kind, kind) 会让
+    # camera_natural 全部落到 fallback "The camera holds a static shot."，
+    # 30 镜退化成「会呼吸的定妆照」。生成行为保持不变，仅显式告警，
+    # 避免以后复用本编译器时再次静默踩坑；逐镜运镜见 v8_2_build_ref2va.py。
+    camera_line = v6c.camera_natural(s.get('kind'), s.get('kind'))
+    if 'static shot' in camera_line:
+        warnings.warn(
+            f'V8 镜 {s["id"]} 镜头表无 camera 字段，运镜回落静态；'
+            'V8.2 已用逐镜 CAM 表取代本编译器',
+            RuntimeWarning, stacklevel=2)
     dd = (f'{STYLE}\n[Shot 1] {ident}. {core}. {detail_for(s.get("kind"))} '
-          f'{link} {v6c.camera_natural(s.get("kind"), s.get("kind"))} {TAIL}')
+          f'{link} {camera_line} {TAIL}')
     sound = ('Lantern-lit night air with a low room tone, one distant blade ring, '
              'fabric and hair moving close to the microphone, and a soft swell of '
              'wind under the action.')

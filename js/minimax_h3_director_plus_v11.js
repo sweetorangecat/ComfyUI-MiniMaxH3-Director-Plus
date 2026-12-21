@@ -154,6 +154,162 @@ let nextControllerId = 0;
 const controllers = new Map();
 let documentControlsBound = false;
 
+// The Director keeps the "先看本机状态" check inside its own surface instead of
+// asking the user to open a separate status node or a raw HTTP endpoint.
+// Cached across renders: render() runs on every widget change, so it must never
+// fire a status request of its own.
+const capabilityState = {data: null, state: "idle", inflight: null, error: ""};
+let capabilityPanelOpen = false;
+
+async function loadCapabilities(force = false) {
+  if (capabilityState.inflight) return capabilityState.inflight;
+  if (capabilityState.data && !force) return capabilityState.data;
+  capabilityState.state = "loading";
+  capabilityState.inflight = (async () => {
+    try {
+      const response = await api.fetchApi("/h3-director-plus/status");
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      capabilityState.data = await response.json();
+      capabilityState.state = "ready";
+      capabilityState.error = "";
+    } catch (error) {
+      capabilityState.data = null;
+      capabilityState.state = "error";
+      capabilityState.error = String(error?.message || error);
+    } finally {
+      capabilityState.inflight = null;
+    }
+    return capabilityState.data;
+  })();
+  return capabilityState.inflight;
+}
+
+function capabilityRows(data) {
+  const models = data?.models || {};
+  const acc = data?.acceleration || {};
+  const post = data?.postprocess || {};
+  const fish = data?.fish_s2 || {};
+  const trained = acc.trained_latent_two_stage || {};
+  const balancedReady = Object.values(acc.balanced_8step || {}).some((entry) => entry?.available);
+  const pair = (first, second) => `${first ? "就绪" : "缺失"} / ${second ? "就绪" : "缺失"}`;
+  return [
+    ["H3 基础模型", `FL2VA / REF2VA · ${pair(models.fl2va, models.ref2va)}`, Boolean(models.fl2va || models.ref2va)],
+    ["视频 / 音频 VAE", pair(models.video_vae, models.audio_vae), Boolean(models.video_vae && models.audio_vae)],
+    ["文本编码器", models.text_encoder ? "就绪" : "缺失", Boolean(models.text_encoder)],
+    ["均衡高质 8 步 LoRA", balancedReady ? "至少一个后端已就绪" : "未安装", balancedReady],
+    ["训练型 3D latent 二采", `FL / Reference · ${pair(trained.fl?.ready, trained.reference?.ready)}`, Boolean(trained.fl?.ready || trained.reference?.ready)],
+    ["SageAttention / EasyCache", pair(acc.sage_attention, acc.easycache), Boolean(acc.sage_attention)],
+    ["RIFE / RTX VSR", pair(post.rife, post.rtx_vsr?.dependency_available), Boolean(post.rife || post.rtx_vsr?.dependency_available)],
+    ["Fish S2", fish.available ? "节点与模型已就绪" : fish.node_available ? "节点已装、模型未就绪" : "未安装", Boolean(fish.available)],
+  ];
+}
+
+function capabilityWarnings(data, voiceMode, preset, resolvedBackend) {
+  if (!data) return [];
+  const models = data.models || {};
+  const acc = data.acceleration || {};
+  const fish = data.fish_s2 || {};
+  const trained = acc.trained_latent_two_stage || {};
+  const out = [];
+  if (!models[resolvedBackend === "ref2va_model" ? "ref2va" : "fl2va"]) {
+    out.push(`当前后端 ${resolvedBackend} 的基础权重未检测到，请先补齐对应 H3 模型。`);
+  }
+  if (["质量优先二采样", "低显存二采"].includes(preset)) {
+    const route = resolvedBackend === "ref2va_model" ? "reference" : "fl";
+    if (!trained[route]?.ready) out.push("所选二采档位的训练型 3D latent 二采依赖未完整安装，会在采样前停止或回退。");
+  }
+  if (preset === "均衡高质（768p 8步）") {
+    const entry = (acc.balanced_8step || {})[resolvedBackend];
+    if (entry && !entry.available) out.push(`均衡高质缺少 768p 八步 LoRA：${entry.filename}。`);
+  }
+  if (preset === "质量优先加速" && !acc.sage_attention) {
+    out.push("质量优先加速未检测到 SageAttention，将保持原生 20 步运行。");
+  }
+  if (voiceMode === "fish_lock" && !fish.available) {
+    out.push("Fish S2 需要节点与 models/fishaudioS2/ 模型目录同时就绪，失败会明确报错。");
+  }
+  return out;
+}
+
+function capabilityBadgeText(warnings) {
+  if (capabilityState.state === "loading") return "工作台状态 · 检查中…";
+  if (capabilityState.state === "error") return "工作台状态 · 接口不可用";
+  if (capabilityState.state !== "ready") return "工作台状态 · 点击检查";
+  return warnings.length ? `工作台状态 · 需检查（${warnings.length}）` : "工作台状态 · 就绪";
+}
+
+function capabilityBadgeState(warnings) {
+  if (capabilityState.state === "error") return "error";
+  if (capabilityState.state !== "ready") return "idle";
+  return warnings.length ? "warn" : "ready";
+}
+
+function renderCapabilityPanel(panel, warnings) {
+  panel.replaceChildren();
+  const title = document.createElement("div");
+  title.className = "h3p-capability-title";
+  const heading = document.createElement("span");
+  heading.textContent = "本机能力状态";
+  const hint = document.createElement("span");
+  hint.className = "h3p-capability-hint";
+  hint.textContent = "数据来自 /h3-director-plus/status · 每次展开重新检查";
+  title.append(heading, hint);
+  panel.append(title);
+  if (capabilityState.state === "error") {
+    const note = document.createElement("div");
+    note.className = "h3p-capability-warning";
+    note.textContent = `能力状态接口不可用（${capabilityState.error}）。请确认插件路由已注册，或手动访问 /h3-director-plus/status。`;
+    panel.append(note);
+    return;
+  }
+  if (capabilityState.state !== "ready") {
+    const note = document.createElement("div");
+    note.className = "h3p-capability-hint";
+    note.textContent = "正在读取本机能力状态…";
+    panel.append(note);
+    return;
+  }
+  const grid = document.createElement("div");
+  grid.className = "h3p-capability-grid";
+  for (const [label, value, ready] of capabilityRows(capabilityState.data)) {
+    const item = document.createElement("div");
+    item.className = "h3p-capability-item";
+    item.dataset.state = ready ? "ready" : "missing";
+    const name = document.createElement("span");
+    name.className = "h3p-capability-label";
+    name.textContent = label;
+    const detail = document.createElement("span");
+    detail.className = "h3p-capability-value";
+    detail.textContent = value;
+    item.append(name, detail);
+    grid.append(item);
+  }
+  panel.append(grid);
+  if (warnings.length) {
+    const warningBox = document.createElement("div");
+    warningBox.className = "h3p-capability-warning";
+    warningBox.textContent = `当前选择需要注意：${warnings.join(" ")}`;
+    panel.append(warningBox);
+  }
+}
+
+function toggleCapabilityPanel(root, node) {
+  capabilityPanelOpen = !capabilityPanelOpen;
+  const controller = root?.dataset?.h3pController
+    ? controllers.get(root.dataset.h3pController)
+    : (node ? {node, render: null} : null);
+  if (capabilityPanelOpen) {
+    const badge = root?.querySelector("[data-h3p-capability-toggle]");
+    if (badge) {
+      badge.textContent = "工作台状态 · 检查中…";
+      badge.dataset.state = "idle";
+    }
+    loadCapabilities(true).then(() => controller?.render?.());
+    return;
+  }
+  controller?.render?.();
+}
+
 function installStyles() {
   if (stylesInstalled) return;
   stylesInstalled = true;
@@ -169,7 +325,9 @@ function installStyles() {
     .h3p-route{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;padding:7px;border:1px solid #344956;border-radius:4px;background:#111d24}.h3p-route strong{color:#8fd2f3}.h3p-route .warning{grid-column:1/-1;color:#e9c176;line-height:1.45}.h3p-route .ok{grid-column:1/-1;color:#93cda8;line-height:1.45}
     .h3p-voice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.h3p-audio-lane{margin-top:6px;padding:7px;border:1px dashed #4e7182;border-radius:4px;background:#101b21;color:#adc2ce;line-height:1.45}.h3p-audio-lane b{color:#dfeaf0}.h3p-audio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}.h3p-voice-slot{display:flex;flex-direction:column;gap:5px;min-width:0}.h3p-fish{margin-top:6px;border:1px solid #3b4a55;border-radius:4px;background:#111920}.h3p-fish summary{padding:7px;cursor:pointer;color:#d5dee4;font-weight:600}.h3p-fish-body{padding:0 7px 7px;color:#99aebc;line-height:1.5}
     .h3p-materials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.h3p-material{min-height:52px;padding:7px;border:1px solid #344956;border-radius:4px;background:#111a20}.h3p-material b{display:block;color:#e0e8ed;margin-bottom:3px}.h3p-material span{color:#8298a6;font-size:11px;line-height:1.35}.h3p-upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}.h3p-upload{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:7px;border:1px dashed #4e7182;border-radius:4px;background:#101b21;color:#adc2ce}.h3p-upload>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.h3p-upload input{display:none}.h3p-upload button{min-height:25px;padding:3px 8px}.h3p-upload.busy{opacity:.6;pointer-events:none}.h3p-upload.error{border-color:#d87979;color:#ffb1b1}.h3p-media-preview{grid-column:1/-1;min-width:0}.h3p-image-link{display:flex;width:100%;height:132px;border:1px solid #2f424e;border-radius:3px;overflow:hidden;background:#0b1116;align-items:center;justify-content:center}.h3p-image-preview{display:block;width:100%;height:100%;object-fit:contain}.h3p-audio-preview{display:block;width:100%;height:34px}.h3p-preview-status{display:block;color:#e9c176;font-size:11px;padding:4px 0}
-    @media(max-width:640px){.h3p-segments,.h3p-segments.preset{grid-template-columns:repeat(3,minmax(0,1fr))}.h3p-grid,.h3p-materials,.h3p-audio-grid{grid-template-columns:1fr}.h3p-voice{grid-template-columns:1fr}}
+    .h3p button.h3p-workbench-badge{cursor:pointer;font:inherit}.h3p button.h3p-workbench-badge:hover{filter:brightness(1.18)}.h3p-workbench-badge[data-state="ready"]{border-color:#4c806b;background:#18372f;color:#a8e0bd}.h3p-workbench-badge[data-state="warn"]{border-color:#9a7a42;background:#332a18;color:#ecc98a}.h3p-workbench-badge[data-state="error"]{border-color:#8d5050;background:#331c1c;color:#f0aaaa}
+    .h3p-capability{grid-column:1/-1;margin-top:2px;padding:8px;border:1px solid #344956;border-radius:4px;background:#101b21}.h3p-capability[hidden]{display:none}.h3p-capability-title{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;font-weight:650}.h3p-capability-hint{color:#8fa5b4;font-weight:400;font-size:11px;line-height:1.45}.h3p-capability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}.h3p-capability-item{padding:6px 7px;border:1px solid #344956;border-radius:4px;background:#0e181e}.h3p-capability-item[data-state="ready"]{border-color:#3d6e59}.h3p-capability-item[data-state="missing"]{border-color:#6a4b4b}.h3p-capability-label{display:block;color:#8298a6;font-size:10px;line-height:1.3}.h3p-capability-value{display:block;margin-top:2px;color:#e0e8ed;font-size:11px;line-height:1.4}.h3p-capability-item[data-state="ready"] .h3p-capability-value{color:#a8e0bd}.h3p-capability-item[data-state="missing"] .h3p-capability-value{color:#e9b0a0}.h3p-capability-warning{margin-top:7px;padding:6px 7px;border:1px solid #9a7a42;border-radius:4px;background:#2b2415;color:#ecc98a;font-size:11px;line-height:1.5}
+    @media(max-width:640px){.h3p-segments,.h3p-segments.preset{grid-template-columns:repeat(3,minmax(0,1fr))}.h3p-grid,.h3p-materials,.h3p-audio-grid{grid-template-columns:1fr}.h3p-voice{grid-template-columns:1fr}.h3p-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   `;
   document.head.appendChild(style);
 }
@@ -569,6 +727,9 @@ function material(title, description) {
 function statusItem(label, value) {
   const item = document.createElement("div");
   item.className = "h3p-status-item";
+  // Status values are ellipsised to keep the three cards on one row; keep the
+  // full text reachable instead of silently hiding the tail.
+  item.title = `${label}：${value}`;
   const name = document.createElement("span");
   name.className = "h3p-status-label";
   name.textContent = label;
@@ -577,6 +738,10 @@ function statusItem(label, value) {
   detail.textContent = value;
   item.append(name, detail);
   return item;
+}
+
+function countUploadedReferences(node) {
+  return REF2VA_IMAGE_SLOTS.filter(([, field]) => String(widget(node, field)?.value || "").trim()).length;
 }
 
 function mediaViewUrl(filename) {
@@ -754,6 +919,10 @@ function bindDomControls(element, node, render) {
     if (!button) return;
     event.preventDefault();
     event.stopPropagation();
+    if (button.dataset.h3pCapabilityToggle) {
+      toggleCapabilityPanel(element, node);
+      return;
+    }
     if (button.dataset.h3pRemoveFile) {
       removeUpload(node, button.dataset.h3pRemoveFile, render);
       return;
@@ -814,6 +983,12 @@ function bindDocumentControls() {
     const button = event.target.closest?.(".h3p button");
     const controller = controllerForTarget(button);
     if (!button || !controller) return;
+    if (button.dataset.h3pCapabilityToggle) {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleCapabilityPanel(button.closest(".h3p"), controller.node);
+      return;
+    }
     if (button.dataset.h3pRemoveFile) {
       event.preventDefault();
       event.stopPropagation();
@@ -1010,17 +1185,28 @@ function install(node) {
     workbenchHint.className = "h3p-workbench-hint";
     workbenchHint.textContent = "模式切换后自动匹配模型、加速路线与素材入口";
     workbenchCopy.append(kicker, workbenchName, workbenchHint);
-    const workbenchBadge = document.createElement("div");
+    const capWarnings = capabilityWarnings(capabilityState.data, voiceMode, preset, resolvedBackend);
+    const workbenchBadge = document.createElement("button");
+    workbenchBadge.type = "button";
     workbenchBadge.className = "h3p-workbench-badge";
-    workbenchBadge.textContent = "工作台状态";
+    workbenchBadge.dataset.h3pCapabilityToggle = "true";
+    workbenchBadge.dataset.state = capabilityBadgeState(capWarnings);
+    workbenchBadge.textContent = capabilityBadgeText(capWarnings);
+    workbenchBadge.title = "展开或收起本机能力状态；展开时重新检查";
     const statusStrip = document.createElement("div");
     statusStrip.className = "h3p-status-strip";
+    const uploadedRefs = mode === "REF2VA" ? countUploadedReferences(node) : 0;
     statusStrip.append(
       statusItem("模式 / 后端", `${mode} / ${resolvedBackend}`),
       statusItem("规格 / 时长", `${resolvedWidth} × ${resolvedHeight} · ${widget(node, "duration")?.value || 5} 秒`),
-      statusItem("素材 / 音色", `${mode === "T2VA" ? "纯提示词" : mode === "REF2VA" ? "最多 9 张参考图" : "首尾帧入口"} · ${VOICE_MODE_LABELS[voiceMode]}`),
+      statusItem("素材 / 音色", `${mode === "T2VA" ? "纯提示词" : mode === "REF2VA" ? `已上传 ${uploadedRefs} / 9 张参考图` : "首尾帧入口"} · ${VOICE_MODE_LABELS[voiceMode]}`),
     );
-    workbench.append(workbenchCopy, workbenchBadge, statusStrip);
+    const capabilityPanel = document.createElement("div");
+    capabilityPanel.className = "h3p-capability";
+    capabilityPanel.dataset.h3pCapabilityPanel = "true";
+    capabilityPanel.hidden = !capabilityPanelOpen;
+    renderCapabilityPanel(capabilityPanel, capWarnings);
+    workbench.append(workbenchCopy, workbenchBadge, statusStrip, capabilityPanel);
     root.append(workbench);
 
     const quick = document.createElement("section");
