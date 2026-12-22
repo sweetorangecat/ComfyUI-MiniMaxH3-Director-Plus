@@ -1,0 +1,66 @@
+{
+  "probe": "V8.5 前三秒钩子 / 情绪峰值 / 结尾留白 单变量 A/B (+01 光斑独立变体)",
+  "design": {
+    "A": "FYJ83_<id>_seed<11000+id>_*.mp4 (远端现存基线源片段)",
+    "B": "FYJ85H_01 / _29 / _30 (钩子补丁)",
+    "G": "FYJ85G_01 (01 镜光斑正向替代，独立第二 B 变体)",
+    "control": "seed_base 11000、参考图/造型锚/运镜幅度/景深句/声音段/固定尾句逐字不动；只做 [Shot 1] 内逐字最小替换；不带 large amplitude / handheld (V8.4 5 镜已证 2/3 无效)",
+    "submit": "15:43 提交 4 镜，ERR_COUNT=0；15:59 出齐；独立目录 /root/fyj_v85h/，不碰并行 V8.6 命名空间"
+  },
+  "metrics": [
+    {
+      "id": "01",
+      "variant": "HOOK",
+      "variable": "视线 to the lens -> toward someone off frame + one dark figure passes across the far street in the opening moment",
+      "A_MAD": 3.81,
+      "B_MAD": 4.6,
+      "delta": 0.79,
+      "pct": 21,
+      "A_early1_5s": 3.32,
+      "B_early1_5s": 3.96,
+      "visual": "人物眉眼/高髻/红衣黑披风与 A 一致；人影在 t=2.5s 与 3.5s 才于右后方出现，前 1.5s 未出现冲突源；红绸/披风在 2.5s 有明显一次飘动。钩子部分兑现，但「前 1.5s 内出现冲突源」未达成"
+    },
+    {
+      "id": "01",
+      "variant": "BG",
+      "variable": "灯笼虚化光斑正向替代 (lantern bokeh -> smooth warm haze; out-of-focus lantern rows -> smooth even wash of warm gold light)",
+      "A_MAD": 3.81,
+      "B_MAD": 4.22,
+      "delta": 0.41,
+      "pct": 11,
+      "visual": "灯笼排仍整条清晰存在，光斑并未消退；替代描述只带来轻微雾气/红绸变化。与 07/16 两镜结果相反 -> 01 的灯笼街是定场场景身份，不是文本召唤的虚化光斑"
+    },
+    {
+      "id": "29",
+      "variant": "HOOK",
+      "variable": "静态怒目 -> one clenched fist driving once toward the lens and stopping there + 衣袂/发丝同一次爆发后定住",
+      "A_MAD": 3.6,
+      "B_MAD": 4.06,
+      "delta": 0.46,
+      "pct": 13,
+      "A_early1_5s": 1.81,
+      "B_early1_5s": 2.76,
+      "visual": "t=1.5s 拳锋直指镜头、t=2.5s 拳头推近且发丝飞扬、t=3.5s 保持怒目定住；逐 0.5s 后段 5.9/5.5/5.3 明显高于 A。一次性爆发并定住完全兑现，早段运动 +53%，情绪峰值从静态明信片变为有动作的镜"
+    },
+    {
+      "id": "30",
+      "variant": "HOOK",
+      "variable": "手部闪切 -> both hands slide out of frame leaving warm gold light on empty air for the closing beat",
+      "A_MAD": 5.69,
+      "B_MAD": 8.23,
+      "delta": 2.54,
+      "pct": 45,
+      "A_early1_5s": 8.94,
+      "B_early1_5s": 7.34,
+      "visual": "t=3.5s 确为空镜（暖金光 + 横杆边缘，人物出画），给了字卡落点；但整镜语义从「黑衣双人持剑持笛」偏成「浅青衣单人挥长杆后出画」，cast_pictures=[black] 未锁住人物/服装，属兑现但改戏；且 0.2s -> 1.2s 的时长扩展属装配层，提示词改不了"
+    }
+  ],
+  "conclusions": [
+    "钩子假设成立，但有效变量是「一次性动作 / 冲突对象」这类语义增量，不是运镜幅度词：29 镜 +13%(早段 +53%) 完全兑现、01 镜 +21% 部分兑现、30 镜 +45% 但改戏。与 V8.4「large/handheld 2/3 无效」结论一致，本探针刻意不带幅度升级是对的",
+    "纠正上一轮建议：07/16 的光斑正向替代法不能无差别推广到 01。01 的灯笼街是开场定场场景身份（scene_head=古街牌坊 灯笼、soundscape 含 paper lantern shades rustle、定妆参考图语境），两处文字正向替代后灯笼仍整条存在；07/16 有效是因为那些是背景里可替换的虚化光斑簇",
+    "01 的人影在 2.5s 才出现，说明「前 1.5s 内出现冲突源」需要更强的时序措辞(V8.6 用 finishes in the first moment / crosses quickly and is gone)",
+    "30 镜靠在 REF2VA 里加「出画」会连带改掉人物与服装；更稳的机制是 V8.6 的 T2VA 空镜 + 装配层扩到 1.2s",
+    "与并行 V8.6 (15:49 提交 FYJ86 三镜) 的关系：V8.6 是修复版、本探针是同 seed 单变量前置证据，二者互补而非重复；本探针的三条不足正好被 V8.6 设计补上，无需再跑一轮探针"
+  ],
+  "boundary": "4 个 B 版单次非受控出片；源片段口径 320x180 灰度逐帧 MAD，与成片口径均值 9.76 不可互换；不承诺 30/90 镜同表现；30 镜时长扩展与字卡落位属后期装配层，本探针未验证"
+}
