@@ -1,0 +1,223 @@
+{
+  "video": "output/风云决-群侠-V8.3-39s验证片-预览640.mp4",
+  "fps": 24.0,
+  "frames": 937,
+  "duration": 39.042,
+  "mean_motion": 9.76,
+  "source_clip_mean": 7.71,
+  "mismatches": [
+    "29"
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "motion": 2.83,
+      "amplitude": "small",
+      "speed": "slow",
+      "camera": "The camera pushes in with small amplitude at slow speed, keeping her eyes in the upper third."
+    },
+    {
+      "id": "02",
+      "motion": 8.06,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera trucks right with medium amplitude at normal speed, following the shoulder turn as petals cross the lens."
+    },
+    {
+      "id": "03",
+      "motion": 9.83,
+      "amplitude": "medium",
+      "speed": "slow",
+      "camera": "The camera drifts left with medium amplitude at slow speed, letting the horse head slide out of frame."
+    },
+    {
+      "id": "04",
+      "motion": 12.0,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera trucks left with medium amplitude at normal speed, keeping pace with the wide sleeve as incense smoke streams past."
+    },
+    {
+      "id": "05",
+      "motion": 7.24,
+      "amplitude": "medium",
+      "speed": "slow",
+      "camera": "The camera tilts down at slow speed with medium amplitude, riding the slope of the cloud bank as far mist streams sideways across the frame."
+    },
+    {
+      "id": "06",
+      "motion": 5.57,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera jolts once at normal speed with medium amplitude on the impact, then steadied as the spray fills the midground."
+    },
+    {
+      "id": "07",
+      "motion": 7.04,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera pushes in with medium amplitude at normal speed toward his eyes."
+    },
+    {
+      "id": "08",
+      "motion": 22.35,
+      "amplitude": "medium",
+      "speed": "fast",
+      "camera": "The camera trucks right with medium amplitude at fast speed, running level with the dash as rails streak past."
+    },
+    {
+      "id": "09",
+      "motion": 5.4,
+      "amplitude": "small",
+      "speed": "slow",
+      "camera": "The camera pushes in with small amplitude at slow speed toward her cheek."
+    },
+    {
+      "id": "10",
+      "motion": 8.72,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera trucks right with medium amplitude at normal speed across the qin strings."
+    },
+    {
+      "id": "11",
+      "motion": 2.08,
+      "amplitude": "small",
+      "speed": "slow",
+      "camera": "The camera drifts right at slow speed with small amplitude across the flat red field."
+    },
+    {
+      "id": "12",
+      "motion": 7.92,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera pushes in with medium amplitude at normal speed toward the blade edge."
+    },
+    {
+      "id": "13",
+      "motion": 10.91,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera tilts up with medium amplitude at normal speed behind the archer as the bow bends."
+    },
+    {
+      "id": "14",
+      "motion": 5.49,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera pans right at normal speed with medium amplitude, tracking the bird across the white sky until the finial slides out of the left edge."
+    },
+    {
+      "id": "15",
+      "motion": 7.94,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera pushes in with medium amplitude at normal speed as the figure emerges."
+    },
+    {
+      "id": "16",
+      "motion": 6.0,
+      "amplitude": "small",
+      "speed": "slow",
+      "camera": "The camera pushes in with small amplitude at slow speed on the swaying tassels."
+    },
+    {
+      "id": "17",
+      "motion": 16.73,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera trucks left with medium amplitude at normal speed, following her look back."
+    },
+    {
+      "id": "18",
+      "motion": 8.92,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera tilts up with medium amplitude at normal speed with the rising sleeve."
+    },
+    {
+      "id": "19",
+      "motion": 12.69,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera tilts up with medium amplitude at normal speed following the raised hand."
+    },
+    {
+      "id": "20",
+      "motion": 19.07,
+      "amplitude": "medium",
+      "speed": "fast",
+      "camera": "The camera trucks right with medium amplitude at fast speed, keeping both runners in frame."
+    },
+    {
+      "id": "21",
+      "motion": 6.62,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera pushes in with medium amplitude at normal speed as the blade rises."
+    },
+    {
+      "id": "22",
+      "motion": 13.13,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera trucks left with medium amplitude at normal speed as the foreground shoulder clears."
+    },
+    {
+      "id": "23",
+      "motion": 15.31,
+      "amplitude": "medium",
+      "speed": "fast",
+      "camera": "The camera shakes with medium amplitude at fast speed on the kick impact."
+    },
+    {
+      "id": "24",
+      "motion": 7.35,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera pushes in with medium amplitude at normal speed toward the bell as it rocks."
+    },
+    {
+      "id": "25",
+      "motion": 15.06,
+      "amplitude": "medium",
+      "speed": "fast",
+      "camera": "The camera whips right with medium amplitude at fast speed, following the staff head."
+    },
+    {
+      "id": "26",
+      "motion": 8.18,
+      "amplitude": "medium",
+      "speed": "fast",
+      "camera": "The camera pushes in with medium amplitude at fast speed on the crossed staffs."
+    },
+    {
+      "id": "27",
+      "motion": 8.25,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera pushes in with medium amplitude at normal speed toward the sealed hands and the dust ring."
+    },
+    {
+      "id": "28",
+      "motion": 7.25,
+      "amplitude": "medium",
+      "speed": "slow",
+      "camera": "The camera trucks left with medium amplitude at slow speed across the qin."
+    },
+    {
+      "id": "29",
+      "motion": 2.89,
+      "amplitude": "medium",
+      "speed": "normal",
+      "camera": "The camera pushes in with medium amplitude at normal speed toward his glare."
+    },
+    {
+      "id": "30",
+      "motion": 21.94,
+      "amplitude": "medium",
+      "speed": "fast",
+      "camera": "The camera pushes in with medium amplitude at fast speed for the flash close-up."
+    }
+  ]
+}
