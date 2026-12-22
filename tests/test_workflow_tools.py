@@ -1,5 +1,6 @@
 import json
 import copy
+import re
 from argparse import Namespace
 from pathlib import Path
 
@@ -1064,3 +1065,93 @@ def test_v8_legacy_compiler_warns_instead_of_silently_falling_back_to_static():
         prompt = module.build_prompt(shots[0], module.pics_for(shots[0]))
     # 告警只做诊断，不改变生成行为，V8 基线仍可复现
     assert "The camera holds a static shot." in prompt
+
+
+# ---------------------------------------------------------------- V9 第2集
+def _v9_ep2_shots():
+    return json.loads((Path("templates") / "fengyunjue_v9_ep2_40s_shots.json").read_text(
+        encoding="utf-8"))
+
+
+def test_v9_ep2_shots_contract_and_mechanism_mix():
+    data = _v9_ep2_shots()
+    shots = data["shots"]
+    assert data["check_passed"] and data["shot_count"] == 30
+    assert abs(sum(s["dur"] for s in shots) - 40.0) < 1e-6
+    assert sum(1 for s in shots if s["h3_mode"] == "ref2va") == 18
+    assert sum(1 for s in shots if s["h3_mode"] == "t2va") == 12
+    assert len({s["flow"]["seed"] for s in shots}) == 30
+    for s in shots:
+        refs = s["flow"]["reference_images"]
+        used = {int(m) for m in re.findall(r"<Picture\s+(\d+)>", s["h3_prompt"])}
+        assert used == set(range(1, len(refs) + 1)), s["id"]
+        assert s["flow"]["seed"] == 12000 + int(s["id"])
+        dd = _v9_dd(s)
+        for banned in ("large amplitude", "handheld", "negative:", "cinematic",
+                       "lantern bokeh", "paper lantern"):
+            assert banned not in dd.lower(), (s["id"], banned)
+        assert re.search(r"one single|once|one clean movement|one slow breath|in the first "
+                         r"moment|in the first half|at the same moment|stands still|sits "
+                         r"motionless|one compact|one short single-handed", s["action"], re.I), \
+            s["id"]
+
+
+def _v9_dd(shot):
+    p = shot["h3_prompt"]
+    return p.split("detailed_description:")[-1].split("overall_soundscape:")[0] \
+        if "detailed_description:" in p else p.split("integrated_multimodal_description:")[-1]
+
+
+def test_v9_ep2_t2va_empty_shots_declare_no_person():
+    data = _v9_ep2_shots()
+    for s in data["shots"]:
+        if s["h3_mode"] == "t2va" and s["id"] not in {"31", "44", "59"}:
+            assert "no person, no face and no figure" in s["action"], s["id"]
+        if s["h3_mode"] == "ref2va":
+            assert re.search(r"turn or spin|neither turning|neither of them turns",
+                             s["action"]), s["id"]
+
+
+def test_v9_ep2_titles_config_aligns_with_script():
+    cfg = json.loads((Path("templates") / "fengyunjue_v9_ep2_titles_config.json").read_text(
+        encoding="utf-8"))
+    script = json.loads((Path("templates") / "fengyunjue_v9_120s_script.json").read_text(
+        encoding="utf-8"))
+    shots = {s["id"]: s for s in script["shots"] if s["episode"] == 2}
+    assert len(cfg["subtitles"]) == 30 and len(cfg["cards"]) == 3
+    for sub in cfg["subtitles"]:
+        s = shots[sub["id"]]
+        assert sub["text"] == s["subtitle"]
+        assert abs(sub["t0"] - (s["t_in"] - 40.0)) < 1e-6
+    assert "第八个人，是你" not in [c["text"] for c in cfg["cards"]]
+    end = next(c for c in cfg["cards"] if c["role"] == "ending_hook")
+    assert end["id"] == "60" and "不在八人之中" in end["text"]
+    assert "下一秒，红幕就要掀开" in end["text"]  # V9.1 集尾钩子升级
+    rel = json.loads((Path("templates") / "fengyunjue_v9_1_release.json").read_text(
+        encoding="utf-8"))
+    assert {c["text"] for c in cfg["cards"]} == {
+        c["text"] for c in rel["cards"] if c["id"] in shots}
+    assert len(cfg["suspense"]) == 4
+    assert {x["text"] for x in cfg["suspense"]} == {
+        x["text"] for x in rel["suspense"] if x["id"] in shots}
+    assert not ({c["id"] for c in cfg["cards"]} &
+                {x["id"] for x in cfg["suspense"]})  # 同区不并存
+
+
+def test_v9_ep2_ledger_contract_covers_both_modes():
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "tools" / "v9_build_ledger.py"
+    spec = importlib.util.spec_from_file_location("v9_ledger_under_test", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    data = _v9_ep2_shots()
+    seen = {}
+    for s in data["shots"]:
+        graph = m.build_one(s)
+        assert not m.validate_shot_contract(s, graph, seen), s["id"]
+        n10 = graph["10"]["inputs"]
+        assert n10["seed"] == graph["18"]["inputs"]["noise_seed"]
+        if s["h3_mode"] == "t2va":
+            assert n10["mode"] == "T2VA" and "31" not in graph
+        else:
+            assert n10["mode"] == "REF2VA" and "31" in graph
