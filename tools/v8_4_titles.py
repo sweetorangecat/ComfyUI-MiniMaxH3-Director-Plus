@@ -73,8 +73,9 @@ for c in cuts:
                     'white@0.88', ':box=1:boxcolor=black@0.38:boxborderw=8', t0, t1))
 
 vf = ','.join(F)
-out = '/root/ComfyUI/output/FYJ84_final_39s_titled.mp4'
-src = '/root/ComfyUI/output/FYJ83_final_39s.mp4'
+out = os.environ.get('V84_OUT', '/root/ComfyUI/output/FYJ84_final_39s_titled.mp4')
+# 默认挂到 V8.4 五镜定点重拼后的成片；传 V84_SRC 可回到 V8.3 底片做 A/B
+src = os.environ.get('V84_SRC', '/root/ComfyUI/output/FYJ84_final_39s.mp4')
 os.makedirs(W, exist_ok=True)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', vf,
                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',

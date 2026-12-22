@@ -44,8 +44,8 @@ CAST_EXT = {
                  'full face'),
     8: dict(file='linghuchong_v4.jpg', key='linghuchong', label='blue-green robed swordsman',
             desc='a lean young man with loosely tied hair and a carefree half smile in '
-                 'slate blue-green robes with an open collar, a long plain sword at his '
-                 'hip and a clear full face'),
+                 'slate blue-green robes with an open collar, a short jian sword with a '
+                 'visible crossguard in his hand and a clear full face'),
 }
 v8.CAST.update(CAST_EXT)
 
@@ -88,9 +88,13 @@ P.update({
     '19': 'The white-haired Taoist grandmaster in black-and-white wide robes raises one '
           'open palm toward the sky in a slow Taiji opening, the other sleeve following '
           'and then falling still, beard and hem settling after the lift.',
-    '21': 'The blue-green robed swordsman draws one long plain sword and makes a single '
-          'clean diagonal cut from upper left to lower right, then stops with the blade '
-          'held on a fixed slant, his body facing the same direction in every frame.',
+    '21': 'The blue-green robed swordsman holds one short single-handed jian sword close '
+          'to his chest and makes one compact diagonal flick from upper left to lower '
+          'right without ever lifting the weapon above his own head, the short '
+          'crossguard and wrapped hilt clearly in his right fist and the straight blade '
+          'tip stopping just above his shoulder, then stops with the blade held on a '
+          'fixed slant, his left hand empty and his body facing the same direction in '
+          'every frame.',
     '28': 'The fur-collared warrior brings one heavy palm down once onto a low wooden '
           'desk, a wine bowl jumping and a ring of dust lifting off the boards, then '
           'leaves the hand resting flat as the ripples settle.',
