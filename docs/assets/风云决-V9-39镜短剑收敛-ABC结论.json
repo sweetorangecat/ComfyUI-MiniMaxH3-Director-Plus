@@ -1,0 +1,106 @@
+{
+ "title": "风云决·群侠 V9 39 镜短剑残留同 seed A/B/C 机制对照",
+ "prefix": "FYJ9F",
+ "seed": 12039,
+ "duration": 4,
+ "source_shots": "templates/fengyunjue_v9_ep2_40s_shots.json",
+ "source_ledger": "output/v9_ep2_ledger/39.json",
+ "probe_compiler": "tools/v9_fix39_probe.py",
+ "variants": {
+  "A39": "原句复跑基线：贴胸 + 护格可辨 + 不举过肩 + 左手空（V8.4 21 镜 C 版口径）",
+  "B39": "单变量只换 CORE：贴身近景 + 刀尖入木 + 一臂可及的几何约束",
+  "C39": "换机制：T2VA 道具特写，不挂无兵器的 linghuchong_v4.jpg"
+ },
+ "variables": "seed / 参考图 / BG / CAM / 声音段 / TAIL 全不动；A/B 仅 CORE 一句替换",
+ "metrics": {
+  "A39": {
+   "file": "FYJ9F_A39_seed12039_00001_audio.mp4",
+   "n": 106,
+   "mean": 7.17,
+   "early1_5s": 7.29,
+   "first_half": 7.55,
+   "second_half": 6.86,
+   "half_sec": [
+    9.45,
+    5.96,
+    6.46,
+    8.32,
+    9.23,
+    8.49,
+    6.64,
+    5.25
+   ]
+  },
+  "B39": {
+   "file": "FYJ9F_B39_seed12039_00001_audio.mp4",
+   "n": 106,
+   "mean": 7.11,
+   "early1_5s": 8.92,
+   "first_half": 10.04,
+   "second_half": 4.67,
+   "half_sec": [
+    8.22,
+    7.54,
+    10.99,
+    13.42,
+    11.26,
+    5.7,
+    2.43,
+    1.64
+   ]
+  },
+  "C39": {
+   "file": "FYJ9F_C39_seed12039_00001_audio.mp4",
+   "n": 106,
+   "mean": 5.53,
+   "early1_5s": 6.87,
+   "first_half": 6.88,
+   "second_half": 4.42,
+   "half_sec": [
+    9.99,
+    5.08,
+    5.55,
+    6.92,
+    8.01,
+    7.57,
+    4.19,
+    1.09
+   ]
+  }
+ },
+ "contact_sheet": "docs/assets/风云决-V9-39镜短剑收敛-ABC-4帧接触表.jpg",
+ "zoom_sheet": "docs/assets/风云决-V9-39镜短剑收敛-ABC-逐镜放大核图.jpg",
+ "observations": {
+  "A39": {
+   "verdict": "❌ 基线复发，且复现完美",
+   "identity": "青衫散发、圆盘护格、左手空、不举过肩、不转圈全部锁住，令狐冲身份稳定",
+   "weapon": "短剑被拉成约一人长的长直剑，姿态为长剑斜指柱上帖，与上一轮 FYJ9E2_39 完全一致",
+   "motion": "mean 7.17 / early 7.29 / first_half 7.55 / second_half 6.86 / half_sec [9.45,5.96,6.46,8.32,9.23,8.49,6.64,5.25]，与上一轮逐字段完全相同",
+   "note": "同 seed 同 prompt 的完美复现证明环境无漂移，A/B 差异可干净归因于 CORE 一句替换；柱上帖有可读汉字，与 no text 宪法冲突但同旧版、属可接受道具内容"
+  },
+  "B39": {
+   "verdict": "✅ 采用版",
+   "mechanism": "贴身近景 + 刀尖入木 + within one forearm's reach 几何约束",
+   "weapon": "0.5s 一次性前刺后，1.5s 起画面只剩圆盘护格、缠柄与右拳，剑尖没入木柱/帖，长直剑完全消失；2.5/3.5s 同一极近景定住",
+   "identity": "令狐冲脸与青衫散发清晰、护格可辨、左手出画、不转圈，名牌语义保住",
+   "motion": "early 8.92 / first_half 10.04 → second_half 4.67 / 末段 1.64，前半动后半静，比 A 更贴合 V8.6「钩子要动、结尾要静」",
+   "note": "长度不是靠 short 形容词压住的，是靠构图裁切与「刀尖必须够得到柱子」的物理接触约束；左下背景有浅色杆状物，非手上兵器，属可接受噪音"
+  },
+  "C39": {
+   "verdict": "✅ 机制成立，但不采用为 39",
+   "weapon": "短刃最干净：雕花圆盘护格 + 短宽刃（约前臂长），3.5s 剑尖抵帖；观感偏匕首/短刀而非 jian",
+   "identity": "全程无人脸无第二人，只剩青衫袖；丢掉令狐冲身份与 39 镜名牌语义",
+   "motion": "mean 5.53 / early 6.87 / second_half 4.42 / 末段 1.09，整体运动量最低但结尾最静",
+   "note": "证明不挂无兵器定妆图、换 T2VA 道具特写可彻底解决长度先验，代价是丢身份；适合无名牌的道具特写镜（如第 3 集 88 落剑）"
+  }
+ },
+ "landed": {
+  "ep2_shots": "templates/fengyunjue_v9_ep2_40s_shots.json 的 39 镜 CORE 已替换为 B 版（逐字沿用已验证探针句）",
+  "ep2_ledger": "output/v9_ep2_ledger/39.json 已重编；其 detailed_description 段与 output/v9_fix39_probe/B.json 逐字一致",
+  "non_regression": "其余 29 镜账本 hash 不变（31.json 前后同为 22be7aa576a783de）；EP2 30/30 lint 与契约自检仍 0 失败",
+  "ep3_shot63": "templates/fengyunjue_v9_ep3_40s_shots.json 的 63 镜已按同一几何约束机制编写"
+ },
+ "winner": "B39",
+ "conclusion": "39 镜短剑残留由「构图 / 几何约束 / 冲突对象的物理接触」收敛，不加长度形容词、不加运镜幅度词。A 版完美复现旧病，B 版在保住令狐冲身份、护格、名牌语义与「前半动后半静」的同时把长直剑压成入木短兵，为采用版；C 版用换 T2VA 道具特写拿到最干净的短刃，但丢身份，只作为机制边界证据与后续道具特写镜的备选。同 seed 对照干净（A 的 MAD 与上一轮逐字段一致，A/B 仅 CORE 一句差异）。",
+ "boundary": "3 镜单次非受控出片，源片段口径；同 seed 仅能比较机制是否兑现，不能宣称统计显著提升。B 版把剑身藏进柱内/画外，属构图约束而非模型真正学会短剑形制，换回中远景仍可能复发。"
+}

@@ -247,11 +247,16 @@ SPEC = {
   sound='One soft rustle of cloth as she bends, a faint lift of paper, low market air and a '
         'distant blade ring.'),
  '39': dict(detail='mid', link=LINK_ACTION,
-  core='In a medium close shot the blue-green robed swordsman holds one short single-handed '
-       'jian sword close to his chest and makes one compact wrist flick that pins a hero-post '
-       'letter to a timber post, the short crossguard and wrapped hilt clearly in his right '
-       'fist, the blade never rising above his own shoulder and his left hand staying empty, '
-       'then the blade holds a fixed slant; he does not turn or spin his body',
+  # 收敛版：同 seed A/B/C 探针（FYJ9F）胜出的 B 版，逐字沿用已验证 CORE。
+  # 旧版「贴胸 + 护格 + 不举过肩」姿态法换场景后复发出一人长直剑；
+  # B 版改用贴身近景 + 刀尖入木 + 一臂可及的几何约束压住 H3 兵器长度先验。
+  # 见 docs/风云决-V9-第三集可生成档与39镜短剑收敛.md
+  core='In a tight close shot on the right fist and the timber post the blue-green '
+       'robed swordsman makes one short forward jab that drives the blade tip and the '
+       'hero-post letter into the wood, the round crossguard and wrapped hilt staying '
+       "against his chest and the tip stopping in the post within one forearm's reach, "
+       'his left hand out of frame, then the blade holds still against the wood; he '
+       'does not turn or spin his body',
   bg='A plain timber veranda with cool daylight and a far bank of mist, no lantern rows '
      'anywhere in the frame.',
   cam='The camera pushes in with small amplitude at normal speed toward the pinned letter.',
@@ -444,7 +449,8 @@ def main():
                 fails.append(f'{sid}: 详细正文出现禁用触发词 {banned}')
         if not re.search(r'one single|once|one clean movement|one slow breath|in the first '
                          r'moment|in the first half|at the same moment|stands still|sits '
-                         r'motionless|one compact|one short single-handed', spec['core'], re.I):
+                         r'motionless|one compact|one short single-handed|'
+                         r'one short forward jab|holds still', spec['core'], re.I):
             fails.append(f'{sid}: 缺一次性动作/时序语法（或有意静镜声明）')
         if t2 and spec['no_person'] and 'no person, no face and no figure' not in spec['core']:
             fails.append(f'{sid}: T2VA 空镜缺无人声明')

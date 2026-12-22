@@ -33,7 +33,7 @@ def validate_refs(d):
         raise SystemExit('悬空引用: ' + '; '.join(bad))
 
 
-def build_one(shot):
+def build_one(shot, prefix='FYJ9E2'):
     d = json.loads(BASE_API.read_text(encoding='utf-8'))
     n10 = d['10']['inputs']
     f = shot['flow']
@@ -79,12 +79,12 @@ def build_one(shot):
     if '27' not in d:
         d['16']['inputs'].pop('generated_voice_audio', None)
     d['18']['inputs']['noise_seed'] = seed
-    d['24']['inputs']['filename_prefix'] = f"FYJ9E2_{shot['id']}"
+    d['24']['inputs']['filename_prefix'] = f"{prefix}_{shot['id']}"
     validate_refs(d)
     return d
 
 
-def validate_shot_contract(shot, d, seen_seeds):
+def validate_shot_contract(shot, d, seen_seeds, prefix='FYJ9E2'):
     """生成前一致性校验：只诊断并阻止写出，不改任何生成参数或提示词。"""
     problems = []
     sid = shot['id']
@@ -115,7 +115,7 @@ def validate_shot_contract(shot, d, seen_seeds):
             problems.append(f'{sid}: LoadImage {REF_NODES[i]} 未指向 {ref}')
     if mode == 'T2VA' and any(n in d for n in MEDIA_NODES):
         problems.append(f'{sid}: T2VA 仍残留媒体/参考图节点')
-    if d['24']['inputs']['filename_prefix'] != f'FYJ9E2_{sid}':
+    if d['24']['inputs']['filename_prefix'] != f'{prefix}_{sid}':
         problems.append(f'{sid}: filename_prefix 不符')
     return problems
 
@@ -124,9 +124,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--probe', action='store_true', help='只出 probe_ids 五镜')
     ap.add_argument('--out', default='')
+    ap.add_argument('--shots', default='', help='可生成档路径（默认第2集）')
+    ap.add_argument('--prefix', default='FYJ9E2', help='出片 filename_prefix 前缀')
     a = ap.parse_args()
 
-    data = json.loads(SHOTS.read_text(encoding='utf-8'))
+    shots_path = Path(a.shots) if a.shots else SHOTS
+    data = json.loads(shots_path.read_text(encoding='utf-8'))
     assert data['check_passed'] and len(data['shots']) == 30
     shots = data['shots']
     if a.probe:
@@ -137,8 +140,8 @@ def main():
 
     built, problems, seen_seeds = [], [], {}
     for s in shots:
-        d = build_one(s)
-        problems += validate_shot_contract(s, d, seen_seeds)
+        d = build_one(s, a.prefix)
+        problems += validate_shot_contract(s, d, seen_seeds, a.prefix)
         built.append((s, d))
     if problems:
         for p in problems[:20]:
@@ -148,9 +151,10 @@ def main():
     for s, d in built:
         (out / f"{s['id']}.json").write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
     manifest = dict(
-        title='风云决·群侠 V9 第2集 五镜探针 / 30 镜账本',
-        source='templates/fengyunjue_v9_ep2_40s_shots.json',
-        prefix='FYJ9E2', seed_base=12000, duration=4,
+        title='风云决·群侠 V9 %s / 30 镜账本' % data['title'],
+        source=str(shots_path.relative_to(ROOT)) if shots_path.is_relative_to(ROOT)
+               else str(shots_path),
+        prefix=a.prefix, seed_base=12000, duration=4,
         aspect='16:9 / 1344x768 / 768p H3',
         mode_mix={'REF2VA': sum(1 for s, _ in built if s['flow']['mode'] == 'REF2VA'),
                   'T2VA': sum(1 for s, _ in built if s['flow']['mode'] == 'T2VA')},

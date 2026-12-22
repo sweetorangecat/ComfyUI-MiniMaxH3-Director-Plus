@@ -1081,6 +1081,10 @@ def test_v9_ep2_shots_contract_and_mechanism_mix():
     assert sum(1 for s in shots if s["h3_mode"] == "ref2va") == 18
     assert sum(1 for s in shots if s["h3_mode"] == "t2va") == 12
     assert len({s["flow"]["seed"] for s in shots}) == 30
+    # 39 镜已由 FYJ9F 同 seed A/B/C 探针收敛为 B 版几何约束（不再复用贴胸姿态法）
+    s39 = next(s for s in shots if s["id"] == "39")
+    assert "forearm's reach" in s39["action"] and "tight close shot" in s39["action"]
+    assert "never rising above his own shoulder" not in s39["action"]
     for s in shots:
         refs = s["flow"]["reference_images"]
         used = {int(m) for m in re.findall(r"<Picture\s+(\d+)>", s["h3_prompt"])}
@@ -1092,7 +1096,8 @@ def test_v9_ep2_shots_contract_and_mechanism_mix():
             assert banned not in dd.lower(), (s["id"], banned)
         assert re.search(r"one single|once|one clean movement|one slow breath|in the first "
                          r"moment|in the first half|at the same moment|stands still|sits "
-                         r"motionless|one compact|one short single-handed", s["action"], re.I), \
+                         r"motionless|one compact|one short single-handed|"
+                         r"one short forward jab|holds still", s["action"], re.I), \
             s["id"]
 
 
@@ -1155,3 +1160,189 @@ def test_v9_ep2_ledger_contract_covers_both_modes():
             assert n10["mode"] == "T2VA" and "31" not in graph
         else:
             assert n10["mode"] == "REF2VA" and "31" in graph
+
+
+# ---------------------------------------------------------------- V9 第3集
+def _v9_ep3_shots():
+    return json.loads((Path("templates") / "fengyunjue_v9_ep3_40s_shots.json").read_text(
+        encoding="utf-8"))
+
+
+def test_v9_ep3_shots_contract_and_mechanism_mix():
+    data = _v9_ep3_shots()
+    shots = data["shots"]
+    assert data["check_passed"] and data["shot_count"] == 30
+    assert abs(sum(s["dur"] for s in shots) - 40.0) < 1e-6
+    assert sum(1 for s in shots if s["h3_mode"] == "ref2va") == 19
+    assert sum(1 for s in shots if s["h3_mode"] == "t2va") == 11
+    assert len({s["flow"]["seed"] for s in shots}) == 30
+    ep2 = {s["flow"]["seed"] for s in _v9_ep2_shots()["shots"]}
+    assert not ({s["flow"]["seed"] for s in shots} & ep2)  # 与第2集 seed 不撞
+    for s in shots:
+        refs = s["flow"]["reference_images"]
+        used = {int(m) for m in re.findall(r"<Picture\s+(\d+)>", s["h3_prompt"])}
+        assert used == set(range(1, len(refs) + 1)), s["id"]
+        assert s["flow"]["seed"] == 12000 + int(s["id"])
+        dd = _v9_dd(s)
+        for banned in ("large amplitude", "handheld", "negative:", "cinematic",
+                       "lantern bokeh", "paper lantern"):
+            assert banned not in dd.lower(), (s["id"], banned)
+        assert re.search(r"one single|once|one clean movement|one slow breath|in the first "
+                         r"moment|in the first half|at the same moment|stands still|sits "
+                         r"motionless|one compact|one short single-handed|"
+                         r"one short forward jab|holds still", s["action"], re.I), \
+            s["id"]
+
+
+def test_v9_ep3_t2va_empty_shots_declare_no_person():
+    for s in _v9_ep3_shots()["shots"]:
+        if s["h3_mode"] == "t2va" and s["id"] not in {"84", "85"}:
+            assert "no person, no face and no figure" in s["action"], s["id"]
+        if s["h3_mode"] == "t2va" and s["id"] in {"84", "85"}:
+            assert "no close face and no front-facing portrait" in s["action"], s["id"]
+        if s["h3_mode"] == "ref2va":
+            assert re.search(r"turn or spin|neither turning|neither of them turns",
+                             s["action"]), s["id"]
+    # 63 不得复用 39 已复发的贴胸姿态法，改用几何约束
+    s63 = next(s for s in _v9_ep3_shots()["shots"] if s["id"] == "63")
+    assert "forearm's reach" in s63["action"] and "tight close shot" in s63["action"]
+
+
+def test_v9_ep3_titles_config_aligns_with_script():
+    cfg = json.loads((Path("templates") / "fengyunjue_v9_ep3_titles_config.json").read_text(
+        encoding="utf-8"))
+    script = json.loads((Path("templates") / "fengyunjue_v9_120s_script.json").read_text(
+        encoding="utf-8"))
+    shots = {s["id"]: s for s in script["shots"] if s["episode"] == 3}
+    assert len(cfg["subtitles"]) == 30 and len(cfg["cards"]) == 2
+    assert len(cfg["nameplates"]) == 5 and len(cfg["suspense"]) == 4
+    for sub in cfg["subtitles"]:
+        s = shots[sub["id"]]
+        assert sub["text"] == s["subtitle"]
+        assert abs(sub["t0"] - (s["t_in"] - 80.0)) < 1e-6
+    hook = next(c for c in cfg["cards"] if c["role"] == "episode_hook")
+    end = next(c for c in cfg["cards"] if c["role"] == "ending_hook")
+    assert hook["id"] == "61" and hook["text"] == "不是来赴约的" and hook["t0"] == 0.0
+    assert end["id"] == "90" and end["text"] == "第九个人，是你\n这张帖，是你发的"
+    assert "第八个人，是你" not in [c["text"] for c in cfg["cards"]]
+    rel = json.loads((Path("templates") / "fengyunjue_v9_1_release.json").read_text(
+        encoding="utf-8"))
+    assert {c["text"] for c in cfg["cards"]} == {
+        c["text"] for c in rel["cards"] if c["id"] in shots}
+    assert {x["text"] for x in cfg["suspense"]} == {
+        x["text"] for x in rel["suspense"] if x["id"] in shots}
+    assert not ({c["id"] for c in cfg["cards"]} & {x["id"] for x in cfg["suspense"]})
+    assert {d["id"] for d in cfg["diagnosis"]} == {"86", "88"}  # 立此存照的语义错位
+
+
+def test_v9_ep3_ledger_contract_covers_both_modes():
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "tools" / "v9_build_ledger.py"
+    spec = importlib.util.spec_from_file_location("v9_ledger_ep3_under_test", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    data = _v9_ep3_shots()
+    seen = {}
+    for s in data["shots"]:
+        graph = m.build_one(s, "FYJ9E3")
+        assert not m.validate_shot_contract(s, graph, seen, "FYJ9E3"), s["id"]
+        n10 = graph["10"]["inputs"]
+        assert n10["seed"] == graph["18"]["inputs"]["noise_seed"]
+        assert graph["24"]["inputs"]["filename_prefix"] == "FYJ9E3_" + s["id"]
+        if s["h3_mode"] == "t2va":
+            assert n10["mode"] == "T2VA" and "31" not in graph
+        else:
+            assert n10["mode"] == "REF2VA" and "31" in graph
+    # 默认参数仍复现第2集（参数化不得破坏旧基线）
+    assert m.build_one(data["shots"][0])["24"]["inputs"]["filename_prefix"] == \
+        "FYJ9E2_" + data["shots"][0]["id"]
+
+
+def test_v9_fix39_probe_single_variable():
+    """39 镜同 seed A/B/C 机制对照：A/B 只差 CORE 一行，C 换 T2VA 机制。"""
+    import importlib.util
+    probe = Path("output") / "v9_fix39_probe"
+    if not (probe / "manifest.json").exists():
+        return  # 探针账本属本地产物，未生成时跳过
+    manifest = json.loads((probe / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["check_passed"] and manifest["seed"] == 12039
+    graphs = {t: json.loads((probe / f"{t}.json").read_text(encoding="utf-8"))
+              for t in ("A", "B", "C")}
+    for t, g in graphs.items():
+        assert g["10"]["inputs"]["seed"] == 12039
+        assert g["18"]["inputs"]["noise_seed"] == 12039
+    assert graphs["A"]["24"]["inputs"]["filename_prefix"] == "FYJ9F_A39"
+    assert graphs["C"]["24"]["inputs"]["filename_prefix"] == "FYJ9F_C39"
+    assert graphs["A"]["10"]["inputs"]["mode"] == "REF2VA"
+    assert graphs["B"]["10"]["inputs"]["mode"] == "REF2VA"
+    assert graphs["C"]["10"]["inputs"]["mode"] == "T2VA"
+    assert graphs["A"]["31"]["inputs"]["image"] == "linghuchong_v4.jpg"
+    assert graphs["B"]["31"]["inputs"]["image"] == "linghuchong_v4.jpg"
+    assert "31" not in graphs["C"]
+    a, b = graphs["A"]["10"]["inputs"]["prompt"], graphs["B"]["10"]["inputs"]["prompt"]
+    # 逐字最小替换：除 CORE 一句外其余完全一致
+    diff = [x for x, y in zip(a.split("[Shot 1] ")[1].split(". "),
+                              b.split("[Shot 1] ")[1].split(". ")) if x != y]
+    assert len(diff) == 1, diff
+    assert "forearm's reach" in b and "tight close shot" in b
+    assert "large amplitude" not in b.lower() and "handheld" not in b.lower()
+
+
+def test_v9_ep1_titles_config_aligns_with_v91():
+    # EP1 权威配置为并行 V9.2 已渲染验证的成果，本轮不重复造基线
+    cfg = json.loads((Path("templates") / "fengyunjue_v9_2_ep1_titles_config.json").read_text(
+        encoding="utf-8"))
+    script = json.loads((Path("templates") / "fengyunjue_v9_120s_script.json").read_text(
+        encoding="utf-8"))
+    shots = {s["id"]: s for s in script["shots"] if s["episode"] == 1}
+    rel = json.loads((Path("templates") / "fengyunjue_v9_1_release.json").read_text(
+        encoding="utf-8"))
+    assert len(cfg["subtitles"]) == 30 and len(cfg["cards"]) == 4
+    assert len(cfg["nameplates"]) == 8 and len(cfg["suspense"]) == 4
+    assert cfg["source_video"].endswith("FYJ86_final_40s.mp4")  # 画面层复用无字版
+    for sub in cfg["subtitles"]:
+        s = shots[sub["id"]]
+        assert sub["text"] == s["subtitle"]
+        assert abs(sub["t0"] - s["t_in"]) < 1e-6
+    end = next(c for c in cfg["cards"] if c["role"] == "ending_hook")
+    assert end["id"] == "30"
+    assert end["text"] == "谁有资格让这八个人同时动身？\n下一秒，帖就到了"
+    assert "第八个人，是你" not in [c["text"] for c in cfg["cards"]]
+    hook = next(c for c in cfg["cards"] if c["role"] == "hook")
+    assert hook["text"] == "这江湖，有八个人惹不起"
+    assert {x["id"] for x in cfg["suspense"]} == {"05", "10", "22", "28"}
+    # V9.2 前 3 组 cards 无 id，按文本映射补齐后校验同镜不并存
+    rel_texts = {c["text"]: c["id"] for c in rel["cards"]}
+    rel_texts.update({x["text"]: x["id"] for x in rel["hooks"]["open"]})
+    card_ids = {c.get("id") or rel_texts[c["text"]] for c in cfg["cards"]}
+    assert not (card_ids & {x["id"] for x in cfg["suspense"]})
+    assert {c["text"] for c in cfg["cards"] if c["text"] !=
+            "这江湖，有八个人惹不起"} == {
+        c["text"] for c in rel["cards"] if c["id"] in shots}
+    # 04 镜是唯一对白台词，须标 line（V9.2 已按此渲染验证）
+    assert next(s for s in cfg["subtitles"] if s["id"] == "04")["kind"] == "line"
+
+
+def test_v9_titles_audit_passes_for_all_three_episodes():
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "tools" / "v9_titles_audit.py"
+    spec = importlib.util.spec_from_file_location("v9_titles_audit_under_test", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert m.main() == 0
+    doc = json.loads((Path("docs") / "assets" / "风云决-V9-三集字卡层一致性总检.json")
+                     .read_text(encoding="utf-8"))
+    assert doc["check_passed"] and not doc["problems"]
+    assert doc["counts"] == {"subtitles": 90, "cards": 9, "nameplates": 23,
+                             "suspense": 12, "shots": 90}
+    assert len(doc["known_issues"]) == 2
+
+
+def test_v9_titles_renderer_supports_suspense_layer():
+    # 三集统一执行器采用并行 V9.2 已渲染验证的 tools/v9_2_titles.py
+    src = (Path("tools") / "v9_2_titles.py").read_text(encoding="utf-8")
+    assert "for s in c.get('suspense', [])" in src
+    assert "y=h*0.42" in src  # V9.2 已验证字位，比 card 小一档
+    assert "V92_CFG" in src   # 配置路径参数化，可切三集
+    assert (Path("tools") / "v8_6_remote" / "titles.py").exists()  # 未删旧执行器
+    assert not (Path("tools") / "v9_titles_renderer.py").exists()  # 不造重复执行器
