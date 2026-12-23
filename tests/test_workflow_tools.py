@@ -1392,3 +1392,56 @@ def test_v9_120s_cuts_timeline_is_balanced():
         assert len(seg) == 30 and abs(sum(c["dur"] for c in seg) - 40.0) < 1e-6
         assert seg[0]["id"] == "%02d" % ((ep - 1) * 30 + 1)
         assert seg[-1]["id"] == "%02d" % (ep * 30)
+
+
+def test_v9_ep2_assemble_script_uses_validated_pipeline():
+    src = (Path("tools") / "v9_assemble_ep2.sh").read_text(encoding="utf-8")
+    assert "scale=1344:768,fps=24,format=yuv420p" in src
+    assert "eq=brightness=-0.06:contrast=0.95:saturation=1.08" in src
+    assert "-video_track_timescale" in src and "24000" in src
+    assert "apad=pad_dur=1.2" in src and "-t 40.0" in src
+    assert "V92_CFG" in src and "titles.py" in src
+    assert "_00002_" in src  # 取本轮全量版，避开 5 镜探针 _00001_
+    assert "test \"$(wc -l < \"$W/concat.txt\")\" -eq 30" in src
+    assert (Path("tools") / "v9_2_titles.py").exists()
+
+
+def test_v9_ep2_release_verifier_static_contract():
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "tools" / "v9_ep2_release_verify.py"
+    spec = importlib.util.spec_from_file_location("v9_ep2_verify_under_test", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert m.IDS == ["%02d" % i for i in range(31, 61)]
+    cuts = {c["id"]: c["dur"] for c in json.loads(
+        (Path("templates") / "fengyunjue_v9_120s_cuts.json").read_text(encoding="utf-8"))
+        if 31 <= int(c["id"]) <= 60}
+    cfg = json.loads((Path("templates") /
+                      "fengyunjue_v9_ep2_titles_config.json").read_text(encoding="utf-8"))
+    assert abs(sum(cuts.values()) - 40.0) < 1e-6
+    t0, acc = {}, 0.0
+    for sid in m.IDS:
+        t0[sid] = acc
+        acc += cuts[sid]
+    for kind in ("subtitles", "nameplates", "suspense"):
+        for x in cfg[kind]:
+            assert abs(x["t0"] - t0[x["id"]]) < 1e-6
+            assert abs(x["t1"] - (t0[x["id"]] + cuts[x["id"]])) < 1e-6
+
+
+def test_v9_ep2_release_verification_passed():
+    doc = json.loads((Path("docs") / "assets" /
+                      "风云决-V9-第二集40s成片验证.json").read_text(encoding="utf-8"))
+    assert doc["check_passed"] and not doc["problems"]
+    assert doc["cuts_total"] == 40.0 and len(doc["seg_sources"]) == 30
+    assert len(set(doc["seg_sources"].values())) == 30
+    assert abs(float(doc["ffprobe"]["duration"]) - 40.0) < 0.15
+    assert doc["ffprobe"]["size"] > 1_000_000
+    assert doc["titles_counts"] == {"subtitles": 30, "cards": 3,
+                                    "nameplates": 10, "suspense": 4}
+    src = (Path("tools") / "v9_assemble_ep2.sh").read_text(encoding="utf-8")
+    assert "segs_src" in src  # 事故后改读守护备份目录
+    for p in ("风云决-V9-第二集40s成片-时间线.jpg",
+              "风云决-V9-第二集40s成片-2fps接触表.jpg",
+              "风云决-V9-第二集成片-39镜AB版落地对照.jpg"):
+        assert (Path("docs") / "assets" / p).exists()
