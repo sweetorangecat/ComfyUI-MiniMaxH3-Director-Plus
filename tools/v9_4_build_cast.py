@@ -30,15 +30,25 @@ DST_TITLES = T / 'fengyunjue_v9_4_cast_titles.json'
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. 同源渲染口径：所有 8 张定妆图共用，根治「3D 人物 / 影视剧照 / 不同源」
-#    （正面清晰全脸 = H3 REF2VA 锁脸的前提；no 3D / no CG = 用户点名过的硬伤）
+#    （身体侧转、脸清晰可辨 = H3 REF2VA 锁脸的前提；no 3D / no CG = 用户点名过的硬伤）
+#    （v2 12-23 用户「人物更呆了」：旧口径写死 front-facing clear full face +
+#     looking at camera → 全员证件照式站桩。改为「动作进行中的一瞬 + 脸清晰可辨」，
+#     仍满足 H3 REF2VA 锁脸，但身体有方向、神情有戏）
 STYLE_ANCHOR = (
-    'AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, '
-    'warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear '
-    'full face, shallow depth of field with a softly blurred foreground, fine misted '
+    'AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, '
+    'high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, '
+    'face clearly lit and easy to recognise, off-centre natural framing, slight low '
+    'camera angle, shallow depth of field with a softly blurred foreground, fine misted '
     'dust haze, cinematic still photograph, one single subject only; '
     'no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, '
-    'no spinning or twirling pose, no extra weapons, no background figures'
+    'no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing '
+    'pose with both arms hanging straight down, no spinning or twirling pose, '
+    'no extra weapons, no background figures'
 )
+
+# 12-23 用户「人物更呆了」：静止句式是病灶，lint 禁止再出现
+STIFF_EN = ['looking at camera', 'front-facing', 'held perfectly still',
+            'held still', 'perfectly still', 'standing straight', 'not moving']
 
 # 正向描述里禁止出现的闯祸词（V8.x 血泪史：转圈 / 长枪 / 3D / 弯弓射雕 / 举过头顶）
 FORBIDDEN_EN = ['3d render', 'plastic', 'spin', 'spinning', 'twirl', 'rotate',
@@ -60,7 +70,7 @@ CAST = [
             '红衣、珠钗流苏、静止中显杀意的造型语汇',
         ],
         bone='掌一教之令，却从不亲自出手；她到场，就是全场最重的一句台词',
-        look='绛红宽袍配玄金暗纹，披风厚重垂落不动，鬓边珠钗与流苏一丝不晃，正面清晰全脸',
+        look='绛红宽袍配玄金暗纹，披风厚重垂落不动，鬓边珠钗与流苏一丝不晃，身体侧转、脸清晰可辨',
         props=['一枚细针', '一缕红线', '绛红披风'],
         forbidden_props=['长兵', '弓', '剑', '第二人物'],
         martial='引线穿烛',
@@ -70,11 +80,13 @@ CAST = [
         signature_line='烛火偏一寸，人就少一个',
         portrait_prompt=(
             'a composed young woman in deep crimson-red flowing robes with dark-gold '
-            'woven patterns and a heavy cape hanging perfectly still, hair ornaments '
-            'with pearl and tassel ends not moving, calm heavy-lidded eyes looking '
-            'straight at camera, one thin silver needle held between two fingers '
-            'close to her chest, a single red thread resting on a low table, '
-            'clear symmetrical full face,'
+            'woven patterns, body angled three-quarter to the viewer, her heavy cape '
+            'caught mid-swing by a draft, pearl-and-tassel hair ornaments just '
+            'beginning to sway, one thin silver needle pinched between two fingers '
+            'raised at shoulder height with a single red thread drawn taut toward the '
+            'edge of the frame, a cool amused smile at one corner of her mouth, '
+            'heavy-lidded eyes sliding sideways toward the viewer, chin slightly '
+            'lifted,'
         ),
     ),
     dict(
@@ -87,7 +99,7 @@ CAST = [
             '黑白宽袍、白须、拂尘、单掌起势的道门造型语汇',
         ],
         bone='八人里最不该来的一位，来了便没人敢问「谁发的帖」',
-        look='黑白两色宽袍，雪白长须与高束白发，拂尘搭在臂弯，正面清晰全脸',
+        look='黑白两色宽袍，雪白长须与高束白发，拂尘搭在臂弯，身体侧转、脸清晰可辨',
         props=['拂尘', '宽袖'],
         forbidden_props=['剑', '弓', '长杆', '转圈起势'],
         martial='单掌托天',
@@ -97,9 +109,11 @@ CAST = [
         signature_line='掌抬起来，风就慢了',
         portrait_prompt=(
             'an elderly Taoist grandmaster with white hair in a high topknot and a long '
-            'snow-white beard, wide black-and-white layered robes, a white horsetail '
-            'fly-whisk resting in the crook of one arm, one open palm raised halfway '
-            'and held perfectly still, calm clear full face looking at camera,'
+            'snow-white beard drifting to one side, wide black-and-white layered robes '
+            'with one sleeve falling outward mid-motion, a white horsetail fly-whisk '
+            'swung across the crook of his arm, the other open palm pushing upward at '
+            'chest height as his stance sinks into a slight forward lean, bright amused '
+            'eyes and a faint knowing smile as he turns his head toward the viewer,'
         ),
     ),
     dict(
@@ -112,7 +126,7 @@ CAST = [
             '黑衣散发、一侧空袖、沉默寡言的造型语汇',
         ],
         bone='右边袖子是空的，所以左手那柄剑从不多挥一寸',
-        look='玄黑粗布劲装，长发松散披肩，右侧袖管空垂束于腰侧，左手拄一柄无锋厚背重剑，正面清晰全脸',
+        look='玄黑粗布劲装，长发松散披肩，右侧袖管空垂束于腰侧，左手拄一柄无锋厚背重剑，身体侧转、脸清晰可辨',
         props=['无锋厚背重剑（单手持）', '右侧空袖'],
         forbidden_props=['背后剑鞘', '双剑', '长枪', '断臂特效'],
         martial='沉剑坠石',
@@ -121,17 +135,20 @@ CAST = [
         shot_role='02/20 双人动线、42 低身疾行、68 情感落点、第三集决裂主力',
         signature_line='袖是空的，剑不空',
         portrait_prompt=(
-            'a lean solitary swordsman in plain dark-black close-fitting robes, long '
-            'loose hair over the shoulders, his right arm is missing below the '
-            'shoulder: the empty right sleeve is folded and tied flat at the waist '
-            'with a cloth belt, the right shoulder and the whole right side of the '
-            'torso fully covered by black cloth, no bare shoulder, no exposed skin, '
-            'no amputation stump, no visible wound, on the viewer left side there is '
-            'only the empty sleeve, no hand and no forearm on that side at all; the '
-            'sword is held only in his left hand at his left side, onto the viewer '
-            'right, one blunt thick-backed heavy iron sword resting point-down close '
-            'to his body, quiet weary full face looking at camera, no scabbard on the '
-            'back,'
+            'a lean solitary swordsman with a weathered face in plain dark-black '
+            'close-fitting robes, long loose hair over the shoulders lifted by a '
+            'breeze, body angled three-quarter to the camera with his face turned '
+            'toward the viewer and both shoulders visible from the front, a quiet '
+            'defiant half-smile and steady narrowing eyes, his right arm is missing '
+            'below the shoulder: the empty right sleeve is folded and tied flat at the '
+            'waist with a cloth belt, the right shoulder and the whole right side of '
+            'the torso fully covered by black cloth, no bare shoulder, no exposed '
+            'skin, no amputation stump, no visible wound, on the viewer left side '
+            'there is only the empty sleeve, no hand and no forearm on that side at '
+            'all; the sword is held only in his left hand at his left side, onto the '
+            'viewer right, one blunt thick-backed heavy iron sword hanging point-down '
+            'and trailing a thin line of dust where its tip brushes the ground, '
+            'no scabbard on the back,'
         ),
     ),
     dict(
@@ -144,7 +161,7 @@ CAST = [
             '素白广袖、冷调柔光、不施粉黛的造型语汇',
         ],
         bone='她不答话，也不必答话；袖子收了，就是答案',
-        look='素白层叠广袖长衫，长发仅以一枚素簪束起，冷蓝柔光落在侧脸，正面清晰全脸',
+        look='素白层叠广袖长衫，长发仅以一枚素簪束起，冷蓝柔光落在侧脸，身体侧转、脸清晰可辨',
         props=['广袖', '一枚素簪', '腰间小玉铃'],
         forbidden_props=['弓', '箭', '剑', '长杆'],
         martial='广袖收风',
@@ -154,9 +171,12 @@ CAST = [
         signature_line='不说话，也算答了',
         portrait_prompt=(
             'a serene young woman in layered pure-white wide-sleeved robes, long hair '
-            'held by a single plain hairpin, a small jade bell at the waist, one wide '
-            'sleeve drawn inward once and held still, cool pale-blue soft light on her '
-            'cheek, calm clear full face looking at camera,'
+            'held by a single plain hairpin with the ends lifting gently in a breeze, a '
+            'small jade bell at the waist swinging one notch, one wide sleeve sweeping '
+            'inward across her chest mid-motion, her body angled three-quarter and '
+            'leaning slightly forward as if she has just stopped walking, face turned '
+            'toward the viewer with calm distant eyes and a faint unreadable smile, '
+            'cool pale-blue soft light on her cheek,'
         ),
     ),
     dict(
@@ -170,7 +190,7 @@ CAST = [
         ],
         bone='他拉弓从不为了射谁，是为了让身后的人不必抬头',
         look='赭褐粗织劲装外罩深褐短披肩、宽皮带束腰与皮护腕，高束发利落，浓眉朗目、鼻梁挺直、下颌方正，'
-             '神色沉稳而有锋（英挺正气的少年侠者，不是憨厚村夫），长弓斜背肩后不遮脸、弦不上箭，正面清晰全脸',
+             '神色沉稳而有锋（英挺正气的少年侠者，不是憨厚村夫），长弓斜背肩后不遮脸、弦不上箭，身体侧转、脸清晰可辨',
         props=['一张长弓（可作压帖道具）', '皮护腕'],
         forbidden_props=['放箭动作', '弯弓射雕式造型', '长枪', '女式发饰'],
         martial='满弓定风',
@@ -180,13 +200,15 @@ CAST = [
         signature_line='一弓所守，是身后万家',
         portrait_prompt=(
             'a young wuxia hero with thick dark brows, clear bright eyes, a straight '
-            'nose and a firm square jaw, calm resolute gaze straight at the camera, '
-            'upright heroic bearing, hair in a neat high topknot, wearing a well-cut '
-            'ochre-brown coarse-woven martial coat with a dark brown short shoulder '
-            'cape, wide leather belt and leather wrist guards, one unstrung long bow '
-            'slung behind his shoulder with the bowstring clearly slack, no arrow '
-            'nocked, centered hero half-body portrait from a slightly low angle, '
-            'square clear full face looking at camera,'
+            'nose and a firm square jaw, caught mid-stride and turned three-quarter '
+            'toward the viewer, wearing a well-cut ochre-brown coarse-woven martial '
+            'coat with a dark brown short shoulder cape, wide leather belt and leather '
+            'wrist guards, hair in a neat high topknot with a few loose strands '
+            'lifting in the wind, one hand gripping the leather strap at his chest '
+            'where an unstrung long bow is slung behind his shoulder with the '
+            'bowstring clearly slack, no arrow nocked, his short cape lifting in the '
+            'wind, brows slightly knit above a warm confident half-smile, chin lifted, '
+            'hero half-body shot from a slight low angle,'
         ),
     ),
     dict(
@@ -199,7 +221,7 @@ CAST = [
             '双辫、浅绿白衫、腰间玉佩、灵动侧眸的造型语汇（明确不是女童）',
         ],
         bone='别人看帖上写了什么，她先看帖角被谁折过',
-        look='浅绿与月白层叠衫裙，两条编辫垂于肩前，腰间一枚小玉佩，明净少女面容而非童颜，正面清晰全脸',
+        look='浅绿与月白层叠衫裙，两条编辫垂于肩前，腰间一枚小玉佩，明净少女面容而非童颜，身体侧转、脸清晰可辨',
         props=['腰间玉佩', '拾起的一张英雄帖'],
         forbidden_props=['弓', '箭', '长兵', '女童双丫髻'],
         martial='拾帖辨风',
@@ -210,9 +232,11 @@ CAST = [
         portrait_prompt=(
             'a bright-eyed young woman, clearly a young adult not a child, with two '
             'braided plaits over the shoulders in pale green and moon-white layered '
-            'robes, a small jade pendant at the waist, a lively sidelong smile, '
-            'one folded paper invitation held in one hand, clear full face looking '
-            'at camera,'
+            'robes, caught mid-step turning half around, one folded paper invitation '
+            'pinched between two fingers and raised near her cheek with its corner '
+            'fluttering, plaits and sleeve swinging partway, a mischievous lopsided '
+            'grin and one eyebrow arched, eyes darting sideways toward the viewer as if '
+            'she has just noticed something, a small jade pendant swinging at her waist,'
         ),
     ),
     dict(
@@ -225,7 +249,7 @@ CAST = [
             '青绿长衫、松系发带、开领、短剑护格可辨的造型语汇',
         ],
         bone='八人里唯一一个带着酒来的，也是唯一一个敢先笑的',
-        look='青绿长衫开领，发带松系，腰悬小酒葫芦，右手一柄短单手剑贴胸、护格与缠柄清晰可辨，正面清晰全脸',
+        look='青绿长衫开领，发带松系，腰悬小酒葫芦，右手一柄短单手剑贴胸、护格与缠柄清晰可辨，身体侧转、脸清晰可辨',
         props=['短单手剑（护格可辨）', '腰间小酒葫芦'],
         forbidden_props=['长剑', '长枪', '背后剑鞘', '第二根长杆'],
         martial='贴胸寸抖',
@@ -235,11 +259,12 @@ CAST = [
         signature_line='酒不问路，剑不问名',
         portrait_prompt=(
             'a lean carefree young man in slate blue-green robes with an open collar '
-            'and loosely tied hair ribbon, a small wine gourd at the waist, one short '
-            'single-handed jian sword held close to the chest with a clearly visible '
-            'crossguard and wrapped hilt in his right fist, blade tip stopping just '
-            'above his own shoulder, left hand empty, clear full face and a half '
-            'smile looking at camera, no scabbard on the back,'
+            'and loosely tied hair ribbon, body angled three-quarter mid-motion, head '
+            'tilted with a cocky lopsided grin and one eyebrow raised, a small wine '
+            'gourd swinging at the waist, one short single-handed jian sword held '
+            'close to the chest with a clearly visible crossguard and wrapped hilt in '
+            'his right fist, blade tip stopping just above his own shoulder, his left '
+            'hand empty and swung back behind him, no scabbard on the back,'
         ),
     ),
     dict(
@@ -252,7 +277,7 @@ CAST = [
             '厚重深色袍、毛领、阔肩、风霜面孔的北地造型语汇',
         ],
         bone='他讲道理只讲一句，第二句在案上',
-        look='深色厚重宽袍配厚毛领，阔肩，松束发，风霜面孔与浓眉，面前低木案上一只酒碗，正面清晰全脸',
+        look='深色厚重宽袍配厚毛领，阔肩，松束发，风霜面孔与浓眉，面前低木案上一只酒碗，身体侧转、脸清晰可辨',
         props=['一只酒碗', '低木案', '空掌'],
         forbidden_props=['琴', '弓', '长兵', '抡臂'],
         martial='一掌按案',
@@ -262,9 +287,11 @@ CAST = [
         signature_line='一掌落案，话就到头了',
         portrait_prompt=(
             'a broad-shouldered weathered man in heavy dark robes with a thick fur '
-            'collar, loosely bound hair, heavy brows and an open-air weathered face, '
-            'one empty palm resting flat on a low wooden desk beside a single wine '
-            'bowl, steady clear full face looking at camera,'
+            'collar, loosely bound hair with strands falling across his brow, heavy '
+            'brows drawn in and a broad crooked grin breaking through, head turned '
+            'slightly toward the viewer, leaning forward over a low wooden desk as one '
+            'empty palm presses down hard on its top, a single wine bowl beside it '
+            'rocking, a thin ring of dust lifting from the wood,'
         ),
     ),
 ]
@@ -361,6 +388,10 @@ def lint_cast():
         for w in FORBIDDEN_EN:
             if w in blob:
                 errs.append(f"{c['name']} 正向描述含闯祸词 EN:{w}")
+        # 12-23 用户「人物更呆了」：静止/证照式句式一律拒收
+        for w in STIFF_EN:
+            if w in c['portrait_prompt'].lower():
+                errs.append(f"{c['name']} 定妆提示词含僵硬句式: {w}")
         zh = ' '.join([c['action'], c['env_feedback'], c['look'], c['martial'],
                        ' '.join(c['borrowed_traits'])])
         # 「不旋身 / 禁转圈」是约束语而非闯祸词，先剥掉否定式再扫
@@ -393,6 +424,9 @@ def lint_cast():
                            'held only in his left hand'):
                 if phrase not in c['portrait_prompt']:
                     errs.append(f"萧断雁 正向提示词缺左右手交代: {phrase}")
+    for w in STIFF_EN:
+        if w in STYLE_ANCHOR.lower():
+            errs.append(f'STYLE_ANCHOR 含僵硬句式: {w}')
     return errs
 
 

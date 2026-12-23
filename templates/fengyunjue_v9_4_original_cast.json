@@ -49,55 +49,55 @@
   ],
   "cost": "零 GPU；剧本层别名替换 + 字卡层 8 条原创句；8 张定妆图 key 与 90 镜 cast_pictures 逐字不动"
  },
- "style_anchor": "AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures",
+ "style_anchor": "AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures",
  "portrait_prompts": [
   {
    "key": "red",
    "name": "苏绛衣",
    "file": "dongfang_v4.jpg",
-   "prompt": "a composed young woman in deep crimson-red flowing robes with dark-gold woven patterns and a heavy cape hanging perfectly still, hair ornaments with pearl and tassel ends not moving, calm heavy-lidded eyes looking straight at camera, one thin silver needle held between two fingers close to her chest, a single red thread resting on a low table, clear symmetrical full face, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "a composed young woman in deep crimson-red flowing robes with dark-gold woven patterns, body angled three-quarter to the viewer, her heavy cape caught mid-swing by a draft, pearl-and-tassel hair ornaments just beginning to sway, one thin silver needle pinched between two fingers raised at shoulder height with a single red thread drawn taut toward the edge of the frame, a cool amused smile at one corner of her mouth, heavy-lidded eyes sliding sideways toward the viewer, chin slightly lifted, AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures"
   },
   {
    "key": "taoist",
    "name": "云忘机",
    "file": "zhangsanfeng_v4.jpg",
-   "prompt": "an elderly Taoist grandmaster with white hair in a high topknot and a long snow-white beard, wide black-and-white layered robes, a white horsetail fly-whisk resting in the crook of one arm, one open palm raised halfway and held perfectly still, calm clear full face looking at camera, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "an elderly Taoist grandmaster with white hair in a high topknot and a long snow-white beard drifting to one side, wide black-and-white layered robes with one sleeve falling outward mid-motion, a white horsetail fly-whisk swung across the crook of his arm, the other open palm pushing upward at chest height as his stance sinks into a slight forward lean, bright amused eyes and a faint knowing smile as he turns his head toward the viewer, AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures"
   },
   {
    "key": "black",
    "name": "萧断雁",
    "file": "yangguo_v4.jpg",
-   "prompt": "a lean solitary swordsman in plain dark-black close-fitting robes, long loose hair over the shoulders, his right arm is missing below the shoulder: the empty right sleeve is folded and tied flat at the waist with a cloth belt, the right shoulder and the whole right side of the torso fully covered by black cloth, no bare shoulder, no exposed skin, no amputation stump, no visible wound, on the viewer left side there is only the empty sleeve, no hand and no forearm on that side at all; the sword is held only in his left hand at his left side, onto the viewer right, one blunt thick-backed heavy iron sword resting point-down close to his body, quiet weary full face looking at camera, no scabbard on the back, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "a lean solitary swordsman with a weathered face in plain dark-black close-fitting robes, long loose hair over the shoulders lifted by a breeze, body angled three-quarter to the camera with his face turned toward the viewer and both shoulders visible from the front, a quiet defiant half-smile and steady narrowing eyes, his right arm is missing below the shoulder: the empty right sleeve is folded and tied flat at the waist with a cloth belt, the right shoulder and the whole right side of the torso fully covered by black cloth, no bare shoulder, no exposed skin, no amputation stump, no visible wound, on the viewer left side there is only the empty sleeve, no hand and no forearm on that side at all; the sword is held only in his left hand at his left side, onto the viewer right, one blunt thick-backed heavy iron sword hanging point-down and trailing a thin line of dust where its tip brushes the ground, no scabbard on the back, AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures"
   },
   {
    "key": "white",
    "name": "白疏桐",
    "file": "xiaolongnv_v4.jpg",
-   "prompt": "a serene young woman in layered pure-white wide-sleeved robes, long hair held by a single plain hairpin, a small jade bell at the waist, one wide sleeve drawn inward once and held still, cool pale-blue soft light on her cheek, calm clear full face looking at camera, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "a serene young woman in layered pure-white wide-sleeved robes, long hair held by a single plain hairpin with the ends lifting gently in a breeze, a small jade bell at the waist swinging one notch, one wide sleeve sweeping inward across her chest mid-motion, her body angled three-quarter and leaning slightly forward as if she has just stopped walking, face turned toward the viewer with calm distant eyes and a faint unreadable smile, cool pale-blue soft light on her cheek, AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures"
   },
   {
    "key": "guojing",
    "name": "顾长弓",
    "file": "guojing_v4.jpg",
-   "prompt": "a young wuxia hero with thick dark brows, clear bright eyes, a straight nose and a firm square jaw, calm resolute gaze straight at the camera, upright heroic bearing, hair in a neat high topknot, wearing a well-cut ochre-brown coarse-woven martial coat with a dark brown short shoulder cape, wide leather belt and leather wrist guards, one unstrung long bow slung behind his shoulder with the bowstring clearly slack, no arrow nocked, centered hero half-body portrait from a slightly low angle, square clear full face looking at camera, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "a young wuxia hero with thick dark brows, clear bright eyes, a straight nose and a firm square jaw, caught mid-stride and turned three-quarter toward the viewer, wearing a well-cut ochre-brown coarse-woven martial coat with a dark brown short shoulder cape, wide leather belt and leather wrist guards, hair in a neat high topknot with a few loose strands lifting in the wind, one hand gripping the leather strap at his chest where an unstrung long bow is slung behind his shoulder with the bowstring clearly slack, no arrow nocked, his short cape lifting in the wind, brows slightly knit above a warm confident half-smile, chin lifted, hero half-body shot from a slight low angle, AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures"
   },
   {
    "key": "huangrong",
    "name": "叶灵绡",
    "file": "huangrong_v4.jpg",
-   "prompt": "a bright-eyed young woman, clearly a young adult not a child, with two braided plaits over the shoulders in pale green and moon-white layered robes, a small jade pendant at the waist, a lively sidelong smile, one folded paper invitation held in one hand, clear full face looking at camera, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "a bright-eyed young woman, clearly a young adult not a child, with two braided plaits over the shoulders in pale green and moon-white layered robes, caught mid-step turning half around, one folded paper invitation pinched between two fingers and raised near her cheek with its corner fluttering, plaits and sleeve swinging partway, a mischievous lopsided grin and one eyebrow arched, eyes darting sideways toward the viewer as if she has just noticed something, a small jade pendant swinging at her waist, AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures"
   },
   {
    "key": "linghuchong",
    "name": "谢行舟",
    "file": "linghuchong_v4.jpg",
-   "prompt": "a lean carefree young man in slate blue-green robes with an open collar and loosely tied hair ribbon, a small wine gourd at the waist, one short single-handed jian sword held close to the chest with a clearly visible crossguard and wrapped hilt in his right fist, blade tip stopping just above his own shoulder, left hand empty, clear full face and a half smile looking at camera, no scabbard on the back, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "a lean carefree young man in slate blue-green robes with an open collar and loosely tied hair ribbon, body angled three-quarter mid-motion, head tilted with a cocky lopsided grin and one eyebrow raised, a small wine gourd swinging at the waist, one short single-handed jian sword held close to the chest with a clearly visible crossguard and wrapped hilt in his right fist, blade tip stopping just above his own shoulder, his left hand empty and swung back behind him, no scabbard on the back, AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures"
   },
   {
    "key": "qiaofeng",
    "name": "雷破山",
    "file": "qiaofeng_v4.jpg",
-   "prompt": "a broad-shouldered weathered man in heavy dark robes with a thick fur collar, loosely bound hair, heavy brows and an open-air weathered face, one empty palm resting flat on a low wooden desk beside a single wine bowl, steady clear full face looking at camera, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "a broad-shouldered weathered man in heavy dark robes with a thick fur collar, loosely bound hair with strands falling across his brow, heavy brows drawn in and a broad crooked grin breaking through, head turned slightly toward the viewer, leaning forward over a low wooden desk as one empty palm presses down hard on its top, a single wine bowl beside it rocking, a thin ring of dust lifting from the wood, AI Chinese wuxia costume portrait, candid mid-action moment, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, face clearly lit and easy to recognise, off-centre natural framing, slight low camera angle, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no stiff posed mugshot, no deadpan blank stare, no symmetrical front-on standing pose with both arms hanging straight down, no spinning or twirling pose, no extra weapons, no background figures"
   }
  ],
  "cast": [
@@ -116,7 +116,7 @@
     "红衣、珠钗流苏、静止中显杀意的造型语汇"
    ],
    "bone": "掌一教之令，却从不亲自出手；她到场，就是全场最重的一句台词",
-   "look": "绛红宽袍配玄金暗纹，披风厚重垂落不动，鬓边珠钗与流苏一丝不晃，正面清晰全脸",
+   "look": "绛红宽袍配玄金暗纹，披风厚重垂落不动，鬓边珠钗与流苏一丝不晃，身体侧转、脸清晰可辨",
    "props": [
     "一枚细针",
     "一缕红线",
@@ -133,7 +133,7 @@
    "env_feedback": "烛焰侧偏一寸而不灭，帘幕下摆同向微扬一层，尘雾沿红线走向斜掠",
    "shot_role": "开场设问钩子（01）、压场与红衣复现（23/53）、正邪对线另一端",
    "signature_line": "烛火偏一寸，人就少一个",
-   "portrait_prompt": "a composed young woman in deep crimson-red flowing robes with dark-gold woven patterns and a heavy cape hanging perfectly still, hair ornaments with pearl and tassel ends not moving, calm heavy-lidded eyes looking straight at camera, one thin silver needle held between two fingers close to her chest, a single red thread resting on a low table, clear symmetrical full face,"
+   "portrait_prompt": "a composed young woman in deep crimson-red flowing robes with dark-gold woven patterns, body angled three-quarter to the viewer, her heavy cape caught mid-swing by a draft, pearl-and-tassel hair ornaments just beginning to sway, one thin silver needle pinched between two fingers raised at shoulder height with a single red thread drawn taut toward the edge of the frame, a cool amused smile at one corner of her mouth, heavy-lidded eyes sliding sideways toward the viewer, chin slightly lifted,"
   },
   {
    "key": "taoist",
@@ -150,7 +150,7 @@
     "黑白宽袍、白须、拂尘、单掌起势的道门造型语汇"
    ],
    "bone": "八人里最不该来的一位，来了便没人敢问「谁发的帖」",
-   "look": "黑白两色宽袍，雪白长须与高束白发，拂尘搭在臂弯，正面清晰全脸",
+   "look": "黑白两色宽袍，雪白长须与高束白发，拂尘搭在臂弯，身体侧转、脸清晰可辨",
    "props": [
     "拂尘",
     "宽袖"
@@ -166,7 +166,7 @@
    "env_feedback": "袖落带起一线低尘斜掠，身后灯笼光晕轻轻一稳，白须与袍角随后静止",
    "shot_role": "19 内家起势、24 隔镜留答、74 与外家掌的招式连镜答点",
    "signature_line": "掌抬起来，风就慢了",
-   "portrait_prompt": "an elderly Taoist grandmaster with white hair in a high topknot and a long snow-white beard, wide black-and-white layered robes, a white horsetail fly-whisk resting in the crook of one arm, one open palm raised halfway and held perfectly still, calm clear full face looking at camera,"
+   "portrait_prompt": "an elderly Taoist grandmaster with white hair in a high topknot and a long snow-white beard drifting to one side, wide black-and-white layered robes with one sleeve falling outward mid-motion, a white horsetail fly-whisk swung across the crook of his arm, the other open palm pushing upward at chest height as his stance sinks into a slight forward lean, bright amused eyes and a faint knowing smile as he turns his head toward the viewer,"
   },
   {
    "key": "black",
@@ -183,7 +183,7 @@
     "黑衣散发、一侧空袖、沉默寡言的造型语汇"
    ],
    "bone": "右边袖子是空的，所以左手那柄剑从不多挥一寸",
-   "look": "玄黑粗布劲装，长发松散披肩，右侧袖管空垂束于腰侧，左手拄一柄无锋厚背重剑，正面清晰全脸",
+   "look": "玄黑粗布劲装，长发松散披肩，右侧袖管空垂束于腰侧，左手拄一柄无锋厚背重剑，身体侧转、脸清晰可辨",
    "props": [
     "无锋厚背重剑（单手持）",
     "右侧空袖"
@@ -199,7 +199,7 @@
    "env_feedback": "石台浮尘被剑风压出一圈，衣袂与发梢同向扬起一次即落，地面细纹可见",
    "shot_role": "02/20 双人动线、42 低身疾行、68 情感落点、第三集决裂主力",
    "signature_line": "袖是空的，剑不空",
-   "portrait_prompt": "a lean solitary swordsman in plain dark-black close-fitting robes, long loose hair over the shoulders, his right arm is missing below the shoulder: the empty right sleeve is folded and tied flat at the waist with a cloth belt, the right shoulder and the whole right side of the torso fully covered by black cloth, no bare shoulder, no exposed skin, no amputation stump, no visible wound, on the viewer left side there is only the empty sleeve, no hand and no forearm on that side at all; the sword is held only in his left hand at his left side, onto the viewer right, one blunt thick-backed heavy iron sword resting point-down close to his body, quiet weary full face looking at camera, no scabbard on the back,"
+   "portrait_prompt": "a lean solitary swordsman with a weathered face in plain dark-black close-fitting robes, long loose hair over the shoulders lifted by a breeze, body angled three-quarter to the camera with his face turned toward the viewer and both shoulders visible from the front, a quiet defiant half-smile and steady narrowing eyes, his right arm is missing below the shoulder: the empty right sleeve is folded and tied flat at the waist with a cloth belt, the right shoulder and the whole right side of the torso fully covered by black cloth, no bare shoulder, no exposed skin, no amputation stump, no visible wound, on the viewer left side there is only the empty sleeve, no hand and no forearm on that side at all; the sword is held only in his left hand at his left side, onto the viewer right, one blunt thick-backed heavy iron sword hanging point-down and trailing a thin line of dust where its tip brushes the ground, no scabbard on the back,"
   },
   {
    "key": "white",
@@ -216,7 +216,7 @@
     "素白广袖、冷调柔光、不施粉黛的造型语汇"
    ],
    "bone": "她不答话，也不必答话；袖子收了，就是答案",
-   "look": "素白层叠广袖长衫，长发仅以一枚素簪束起，冷蓝柔光落在侧脸，正面清晰全脸",
+   "look": "素白层叠广袖长衫，长发仅以一枚素簪束起，冷蓝柔光落在侧脸，身体侧转、脸清晰可辨",
    "props": [
     "广袖",
     "一枚素簪",
@@ -233,7 +233,7 @@
    "env_feedback": "袖口带起一线薄尘，近处灯影随之微定，玉铃轻响一次即静",
    "shot_role": "05/37 气口、27 与萧断雁隔镜相对、62 过肩决裂",
    "signature_line": "不说话，也算答了",
-   "portrait_prompt": "a serene young woman in layered pure-white wide-sleeved robes, long hair held by a single plain hairpin, a small jade bell at the waist, one wide sleeve drawn inward once and held still, cool pale-blue soft light on her cheek, calm clear full face looking at camera,"
+   "portrait_prompt": "a serene young woman in layered pure-white wide-sleeved robes, long hair held by a single plain hairpin with the ends lifting gently in a breeze, a small jade bell at the waist swinging one notch, one wide sleeve sweeping inward across her chest mid-motion, her body angled three-quarter and leaning slightly forward as if she has just stopped walking, face turned toward the viewer with calm distant eyes and a faint unreadable smile, cool pale-blue soft light on her cheek,"
   },
   {
    "key": "guojing",
@@ -250,7 +250,7 @@
     "赭褐劲装、高束发、方阔面庞、长弓的造型语汇"
    ],
    "bone": "他拉弓从不为了射谁，是为了让身后的人不必抬头",
-   "look": "赭褐粗织劲装外罩深褐短披肩、宽皮带束腰与皮护腕，高束发利落，浓眉朗目、鼻梁挺直、下颌方正，神色沉稳而有锋（英挺正气的少年侠者，不是憨厚村夫），长弓斜背肩后不遮脸、弦不上箭，正面清晰全脸",
+   "look": "赭褐粗织劲装外罩深褐短披肩、宽皮带束腰与皮护腕，高束发利落，浓眉朗目、鼻梁挺直、下颌方正，神色沉稳而有锋（英挺正气的少年侠者，不是憨厚村夫），长弓斜背肩后不遮脸、弦不上箭，身体侧转、脸清晰可辨",
    "props": [
     "一张长弓（可作压帖道具）",
     "皮护腕"
@@ -266,7 +266,7 @@
    "env_feedback": "弓弦绷紧时旗幡与甲士盔缨同向一倾，地面低尘沿同一方向掠过，弓梢纹丝不颤",
    "shot_role": "13 首次满弓、49/50 战阵爆点、34 弓弦压帖、26 收弓回望",
    "signature_line": "一弓所守，是身后万家",
-   "portrait_prompt": "a young wuxia hero with thick dark brows, clear bright eyes, a straight nose and a firm square jaw, calm resolute gaze straight at the camera, upright heroic bearing, hair in a neat high topknot, wearing a well-cut ochre-brown coarse-woven martial coat with a dark brown short shoulder cape, wide leather belt and leather wrist guards, one unstrung long bow slung behind his shoulder with the bowstring clearly slack, no arrow nocked, centered hero half-body portrait from a slightly low angle, square clear full face looking at camera,"
+   "portrait_prompt": "a young wuxia hero with thick dark brows, clear bright eyes, a straight nose and a firm square jaw, caught mid-stride and turned three-quarter toward the viewer, wearing a well-cut ochre-brown coarse-woven martial coat with a dark brown short shoulder cape, wide leather belt and leather wrist guards, hair in a neat high topknot with a few loose strands lifting in the wind, one hand gripping the leather strap at his chest where an unstrung long bow is slung behind his shoulder with the bowstring clearly slack, no arrow nocked, his short cape lifting in the wind, brows slightly knit above a warm confident half-smile, chin lifted, hero half-body shot from a slight low angle,"
   },
   {
    "key": "huangrong",
@@ -283,7 +283,7 @@
     "双辫、浅绿白衫、腰间玉佩、灵动侧眸的造型语汇（明确不是女童）"
    ],
    "bone": "别人看帖上写了什么，她先看帖角被谁折过",
-   "look": "浅绿与月白层叠衫裙，两条编辫垂于肩前，腰间一枚小玉佩，明净少女面容而非童颜，正面清晰全脸",
+   "look": "浅绿与月白层叠衫裙，两条编辫垂于肩前，腰间一枚小玉佩，明净少女面容而非童颜，身体侧转、脸清晰可辨",
    "props": [
     "腰间玉佩",
     "拾起的一张英雄帖"
@@ -299,7 +299,7 @@
    "env_feedback": "同一阵风把身后市集灯笼与辫梢同向掀起一层，帖角被风翻起一角后落定",
    "shot_role": "17 双辫回眸、37 拾帖、55 送别虐点、26 与顾长弓对线",
    "signature_line": "先看帖角，再看人心",
-   "portrait_prompt": "a bright-eyed young woman, clearly a young adult not a child, with two braided plaits over the shoulders in pale green and moon-white layered robes, a small jade pendant at the waist, a lively sidelong smile, one folded paper invitation held in one hand, clear full face looking at camera,"
+   "portrait_prompt": "a bright-eyed young woman, clearly a young adult not a child, with two braided plaits over the shoulders in pale green and moon-white layered robes, caught mid-step turning half around, one folded paper invitation pinched between two fingers and raised near her cheek with its corner fluttering, plaits and sleeve swinging partway, a mischievous lopsided grin and one eyebrow arched, eyes darting sideways toward the viewer as if she has just noticed something, a small jade pendant swinging at her waist,"
   },
   {
    "key": "linghuchong",
@@ -316,7 +316,7 @@
     "青绿长衫、松系发带、开领、短剑护格可辨的造型语汇"
    ],
    "bone": "八人里唯一一个带着酒来的，也是唯一一个敢先笑的",
-   "look": "青绿长衫开领，发带松系，腰悬小酒葫芦，右手一柄短单手剑贴胸、护格与缠柄清晰可辨，正面清晰全脸",
+   "look": "青绿长衫开领，发带松系，腰悬小酒葫芦，右手一柄短单手剑贴胸、护格与缠柄清晰可辨，身体侧转、脸清晰可辨",
    "props": [
     "短单手剑（护格可辨）",
     "腰间小酒葫芦"
@@ -332,7 +332,7 @@
    "env_feedback": "剑风把近处一线尘雾斜切开，酒葫芦穗子轻摆一次即止，袖口定在同一角度",
    "shot_role": "21 短剑 C 版口径、39 短剑钉帖、61 集首对线、63 招式连镜",
    "signature_line": "酒不问路，剑不问名",
-   "portrait_prompt": "a lean carefree young man in slate blue-green robes with an open collar and loosely tied hair ribbon, a small wine gourd at the waist, one short single-handed jian sword held close to the chest with a clearly visible crossguard and wrapped hilt in his right fist, blade tip stopping just above his own shoulder, left hand empty, clear full face and a half smile looking at camera, no scabbard on the back,"
+   "portrait_prompt": "a lean carefree young man in slate blue-green robes with an open collar and loosely tied hair ribbon, body angled three-quarter mid-motion, head tilted with a cocky lopsided grin and one eyebrow raised, a small wine gourd swinging at the waist, one short single-handed jian sword held close to the chest with a clearly visible crossguard and wrapped hilt in his right fist, blade tip stopping just above his own shoulder, his left hand empty and swung back behind him, no scabbard on the back,"
   },
   {
    "key": "qiaofeng",
@@ -349,7 +349,7 @@
     "厚重深色袍、毛领、阔肩、风霜面孔的北地造型语汇"
    ],
    "bone": "他讲道理只讲一句，第二句在案上",
-   "look": "深色厚重宽袍配厚毛领，阔肩，松束发，风霜面孔与浓眉，面前低木案上一只酒碗，正面清晰全脸",
+   "look": "深色厚重宽袍配厚毛领，阔肩，松束发，风霜面孔与浓眉，面前低木案上一只酒碗，身体侧转、脸清晰可辨",
    "props": [
     "一只酒碗",
     "低木案",
@@ -366,7 +366,7 @@
    "env_feedback": "酒碗跳起半寸、一圈尘从案板浮起再落定，案上帖纸未动",
    "shot_role": "28 拍案、34 接帖伏笔、74 与云忘机招式连镜作答",
    "signature_line": "一掌落案，话就到头了",
-   "portrait_prompt": "a broad-shouldered weathered man in heavy dark robes with a thick fur collar, loosely bound hair, heavy brows and an open-air weathered face, one empty palm resting flat on a low wooden desk beside a single wine bowl, steady clear full face looking at camera,"
+   "portrait_prompt": "a broad-shouldered weathered man in heavy dark robes with a thick fur collar, loosely bound hair with strands falling across his brow, heavy brows drawn in and a broad crooked grin breaking through, head turned slightly toward the viewer, leaning forward over a low wooden desk as one empty palm presses down hard on its top, a single wine bowl beside it rocking, a thin ring of dust lifting from the wood,"
   }
  ],
  "alias_map": {

@@ -60,6 +60,9 @@ SEEDS = {
 
 FORBIDDEN = ['3d render', 'plastic', 'spin', 'twirl', 'rotate', 'spear',
              'long pole', 'halberd', 'raise a bow', 'above his head', 'above her head']
+# 12-23 用户「人物更呆了」：证件照式静止句式一律拒收
+STIFF = ['looking at camera', 'front-facing', 'held perfectly still',
+         'held still', 'perfectly still', 'standing straight', 'not moving']
 
 # 12-23 复核：TextEncodeQwenImage21 的 resolution 只影响参考图缩放，其第三路
 # LATENT 恒为方形（1024x1024）。要出 REF2VA 所需的 1344x768 横图，
@@ -71,18 +74,19 @@ LANDSCAPE_W, LANDSCAPE_H = 1344, 768
 # 更具体的画面描述重试（句式参考本地 B 版成功经验）。
 SLEEVE_OVERRIDE = {
     'black': (
-        'a solitary wuxia swordsman whose RIGHT ARM HAS BEEN AMPUTATED: the empty '
-        'black right sleeve is pinned flat and tied to his waist belt with a cloth '
-        'wrap, clearly visible on the viewer left side, absolutely no right hand and '
-        'no right forearm anywhere in frame, on the viewer left side there is only '
-        'the empty sleeve, only one arm exists, the right shoulder and the whole '
-        'right side of the torso fully covered by black cloth, no bare shoulder, no '
-        'exposed skin, no amputation stump, no visible wound; he wears plain '
-        'dark-black close-fitting robes and long loose hair over the shoulders, and '
-        'his LEFT side carries the sword: the sword is held only in his left hand, '
-        'at his left side onto the viewer right, one blunt thick-backed heavy iron '
-        'sword resting point-down close to his body, quiet weary full face looking '
-        'at camera, no scabbard on the back, no horizontal rod behind his back'
+        'a lean solitary swordsman in plain dark-black close-fitting robes, long '
+        'loose hair over the shoulders lifted by a breeze, body turned in '
+        'three-quarter mid-stride with his head turning toward the viewer, a quiet '
+        'defiant half-smile and steady narrowing eyes, his RIGHT ARM IS MISSING: the '
+        'empty right sleeve is folded and tied flat at the waist with a cloth belt, '
+        'the right shoulder and the whole right side of the torso fully covered by '
+        'black cloth, no bare shoulder, no exposed skin, no amputation stump, no '
+        'visible wound, on the viewer left side there is only the empty sleeve, no '
+        'hand and no forearm on that side at all; the sword is held only in his left '
+        'hand at his left side, onto the viewer right, one blunt thick-backed heavy '
+        'iron sword hanging point-down and trailing a thin line of dust where its '
+        'tip brushes the ground, no scabbard on the back, no horizontal rod behind '
+        'his back'
     ),
 }
 
@@ -146,6 +150,9 @@ def lint(payloads: dict, bible: dict, landscape: bool = False) -> list[str]:
         for w in FORBIDDEN:
             if w in pr:
                 errs.append(f'{key} 正向提示词含闯祸词 {w}')
+        for w in STIFF:
+            if w in pr:
+                errs.append(f'{key} 正向提示词含僵硬句式 {w}')
         if 'one single subject only' not in pr:
             errs.append(f'{key} 缺单人约束')
         if base_key(key) == 'black':
