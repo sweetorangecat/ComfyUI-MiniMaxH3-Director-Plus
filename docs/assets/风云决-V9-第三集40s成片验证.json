@@ -59,7 +59,7 @@
   "90": "FYJ9E3_90_seed12090_00001_audio.mp4"
  },
  "ffprobe": {
-  "duration": "40.042000",
+  "duration": 40.042,
   "size": 20443046
  },
  "titles_counts": {

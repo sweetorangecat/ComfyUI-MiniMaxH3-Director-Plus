@@ -1486,6 +1486,31 @@ def test_v9_ep3_release_verifier_static_contract():
         [30, 2, 5, 4]
 
 
+def test_v9_release_verifiers_preserve_passed_evidence():
+    """默认模式不得覆盖已交付的 PASS 证据；并兼容 ffprobe 原始嵌套 JSON。"""
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parent.parent
+    pairs = (
+        ("v9_ep2_release_verify.py", "风云决-V9-第二集40s成片验证.json"),
+        ("v9_ep3_release_verify.py", "风云决-V9-第三集40s成片验证.json"),
+    )
+    for tool, evidence in pairs:
+        src = (root / "tools" / tool).read_text(encoding="utf-8")
+        assert "only_missing_evidence" in src
+        assert "prior.get('check_passed')" in src
+        assert "保留既有 PASS 证据" in src
+        assert "probe['format']" in src
+        assert "{'duration': float(dur), 'size': int(probe['size'])}" in src
+        p = root / "docs" / "assets" / evidence
+        before = p.read_bytes()
+        r = subprocess.run([sys.executable, str(root / "tools" / tool)],
+                           cwd=str(root), capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert "保留既有 PASS 证据" in r.stdout
+        assert p.read_bytes() == before  # 证据逐字节未被触碰
+
+
 def test_v9_ep3_titles_v93_alignment_and_number_rule():
     cfg = json.loads((Path("templates") /
                       "fengyunjue_v9_ep3_titles_config.json").read_text(encoding="utf-8"))

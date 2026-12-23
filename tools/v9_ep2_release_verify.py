@@ -80,11 +80,17 @@ def main():
     probe = {}
     if a.probe:
         probe = json.loads(Path(a.probe).read_text(encoding='utf-8'))
+        # 兼容 ffprobe -show_entries format=... -of json 的原始嵌套格式
+        if isinstance(probe.get('format'), dict):
+            probe = probe['format']
         dur = probe.get('duration')
         if dur is None or abs(float(dur) - 40.0) > 0.15:
             problems.append(f'成片时长非 40.0s: {dur}')
         if not probe.get('size'):
             problems.append('成片 size 为空')
+        # 证据归一化：无论传入扁平还是 ffprobe 原始 JSON，落盘都用数值型
+        if dur is not None and probe.get('size'):
+            probe = {'duration': float(dur), 'size': int(probe['size'])}
     else:
         problems.append('NO_FFPROBE: 成片尚未产出')
 
@@ -106,6 +112,20 @@ def main():
         'boundary': '数据契约与成片规格校验；不涉及画面质量主观评价或 GPU 生成。',
     }
     out = A / '风云决-V9-第二集40s成片验证.json'
+    # 默认模式只做数据契约检查；仅当显式给出 --seg-sources/--probe 才是一次完整
+    # 发布验证。证据未提供时不得覆盖已交付的 PASS 证据（防止"跑一次验证弄坏证据"）。
+    only_missing_evidence = problems and all(
+        p.startswith(('NO_SEG_SOURCES:', 'NO_FFPROBE:')) for p in problems)
+    if only_missing_evidence and out.exists():
+        try:
+            prior = json.loads(out.read_text(encoding='utf-8'))
+        except (ValueError, OSError):
+            prior = {}
+        if prior.get('check_passed'):
+            print('V9_EP2_RELEASE_VERIFY PENDING (证据未提供，保留既有 PASS 证据)',
+                  'cuts=%.1f' % doc['cuts_total'])
+            print('OUT', out)
+            return 0
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8')
     print('V9_EP2_RELEASE_VERIFY', 'PASS' if not problems else 'PENDING/FAIL',
           'cuts=%.1f segs=%d probe=%s' % (doc['cuts_total'], len(used), bool(probe)))
