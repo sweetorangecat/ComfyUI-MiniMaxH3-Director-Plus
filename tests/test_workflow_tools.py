@@ -1445,3 +1445,57 @@ def test_v9_ep2_release_verification_passed():
               "风云决-V9-第二集40s成片-2fps接触表.jpg",
               "风云决-V9-第二集成片-39镜AB版落地对照.jpg"):
         assert (Path("docs") / "assets" / p).exists()
+
+
+def test_v9_ep3_assemble_script_uses_validated_pipeline():
+    src = (Path("tools") / "v9_assemble_ep3.sh").read_text(encoding="utf-8")
+    assert "scale=1344:768,fps=24,format=yuv420p" in src
+    assert "eq=brightness=-0.06:contrast=0.95:saturation=1.08" in src
+    assert "-video_track_timescale" in src and "24000" in src
+    assert "apad=pad_dur=1.2" in src and "-t 40.0" in src
+    assert "V92_CFG" in src and "titles.py" in src
+    assert "FYJ9E3" in src and "61 <= int(c['id']) <= 90" in src
+    assert "/root/fyj_v9e3_full" in src  # 与 5 镜探针目录隔离
+    assert "segs_src" in src
+    assert "test \"$(wc -l < \"$W/concat.txt\")\" -eq 30" in src
+
+
+def test_v9_ep3_release_verifier_static_contract():
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "tools" / "v9_ep3_release_verify.py"
+    spec = importlib.util.spec_from_file_location("v9_ep3_verify_under_test", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert m.IDS == ["%02d" % i for i in range(61, 91)]
+    assert m.PROBE_IDS == ["61", "63", "85", "88", "90"]
+    cuts = {c["id"]: c["dur"] for c in json.loads(
+        (Path("templates") / "fengyunjue_v9_120s_cuts.json").read_text(encoding="utf-8"))
+        if 61 <= int(c["id"]) <= 90}
+    cfg = json.loads((Path("templates") /
+                      "fengyunjue_v9_ep3_titles_config.json").read_text(encoding="utf-8"))
+    assert abs(sum(cuts.values()) - 40.0) < 1e-6
+    t0, acc = {}, 0.0
+    for sid in m.IDS:
+        t0[sid] = acc
+        acc += cuts[sid]
+    for kind in ("subtitles", "nameplates", "suspense"):
+        for x in cfg[kind]:
+            assert abs(x["t0"] - t0[x["id"]]) < 1e-6
+            assert abs(x["t1"] - (t0[x["id"]] + cuts[x["id"]])) < 1e-6
+    assert [len(cfg[k]) for k in ("subtitles", "cards", "nameplates", "suspense")] == \
+        [30, 2, 5, 4]
+
+
+def test_v9_ep3_titles_v93_alignment_and_number_rule():
+    cfg = json.loads((Path("templates") /
+                      "fengyunjue_v9_ep3_titles_config.json").read_text(encoding="utf-8"))
+    sus = {x["id"]: x["text"] for x in cfg["suspense"]}
+    resolved = {d["id"]: d for d in cfg["resolved"]}
+    assert set(resolved) == {"86", "88"}
+    assert sus["86"] == "灯影定了，帖还在" == resolved["86"]["suspense_text"]
+    assert sus["88"] == "剑落在石台上，没人拾" == resolved["88"]["suspense_text"]
+    cards = {c["role"]: c for c in cfg["cards"]}
+    assert cards["episode_hook"]["text"] == "不是来赴约的"
+    end = cards["ending_hook"]["text"]
+    assert "第九个人，是你" in end and "这张帖，是你发的" in end
+    assert "第八个人，是你" not in end
