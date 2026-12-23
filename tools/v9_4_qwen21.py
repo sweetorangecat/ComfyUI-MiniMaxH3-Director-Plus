@@ -45,7 +45,11 @@ NEGATIVE = (
 # negative_prompt 几乎不生效（蒸馏模型无有效无条件分支），所以防裸露必须
 # 同时写进正向提示词，并用 lint 强制。
 COVER_PHRASES = ('fully covered by black cloth', 'no bare shoulder',
-                 'no exposed skin', 'no amputation stump')
+                 'no exposed skin', 'no amputation stump',
+                 # 12-23 用户「确定好杨过被砍的手臂」：原著断的是右臂，
+                 # 画面必须交代空袖在哪侧、剑在哪只手，否则手和空袖同侧会读反
+                 'on the viewer left side there is only the empty sleeve',
+                 'held only in his left hand')
 
 # 每位一个固定 seed，保证同源重制可复现；与 H3 镜头的 seed 体系互不干扰
 SEEDS = {
@@ -70,13 +74,15 @@ SLEEVE_OVERRIDE = {
         'a solitary wuxia swordsman whose RIGHT ARM HAS BEEN AMPUTATED: the empty '
         'black right sleeve is pinned flat and tied to his waist belt with a cloth '
         'wrap, clearly visible on the viewer left side, absolutely no right hand and '
-        'no right forearm anywhere in frame, only one arm exists, the right shoulder '
-        'and the whole right side of the torso fully covered by black cloth, no bare '
-        'shoulder, no exposed skin, no amputation stump, no visible wound; he wears '
-        'plain dark-black close-fitting robes and long loose hair over the shoulders, '
-        'and his LEFT hand holds one blunt thick-backed heavy iron sword resting '
-        'point-down at a fixed slant close to his body, quiet weary full face '
-        'looking at camera, no scabbard on the back, no horizontal rod behind his back'
+        'no right forearm anywhere in frame, on the viewer left side there is only '
+        'the empty sleeve, only one arm exists, the right shoulder and the whole '
+        'right side of the torso fully covered by black cloth, no bare shoulder, no '
+        'exposed skin, no amputation stump, no visible wound; he wears plain '
+        'dark-black close-fitting robes and long loose hair over the shoulders, and '
+        'his LEFT side carries the sword: the sword is held only in his left hand, '
+        'at his left side onto the viewer right, one blunt thick-backed heavy iron '
+        'sword resting point-down close to his body, quiet weary full face looking '
+        'at camera, no scabbard on the back, no horizontal rod behind his back'
     ),
 }
 

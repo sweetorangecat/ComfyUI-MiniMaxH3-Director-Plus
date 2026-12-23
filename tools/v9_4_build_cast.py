@@ -122,11 +122,14 @@ CAST = [
         signature_line='袖是空的，剑不空',
         portrait_prompt=(
             'a lean solitary swordsman in plain dark-black close-fitting robes, long '
-            'loose hair over the shoulders, the right sleeve empty and tied flat at '
-            'the waist with a cloth belt, the right shoulder and the whole right side '
-            'of the torso fully covered by black cloth, no bare shoulder, no exposed '
-            'skin, no amputation stump, no visible wound, left hand holding one blunt '
-            'thick-backed heavy iron sword resting point-down at a fixed slant close '
+            'loose hair over the shoulders, his right arm is missing below the '
+            'shoulder: the empty right sleeve is folded and tied flat at the waist '
+            'with a cloth belt, the right shoulder and the whole right side of the '
+            'torso fully covered by black cloth, no bare shoulder, no exposed skin, '
+            'no amputation stump, no visible wound, on the viewer left side there is '
+            'only the empty sleeve, no hand and no forearm on that side at all; the '
+            'sword is held only in his left hand at his left side, onto the viewer '
+            'right, one blunt thick-backed heavy iron sword resting point-down close '
             'to his body, quiet weary full face looking at camera, no scabbard on the '
             'back,'
         ),
@@ -166,7 +169,8 @@ CAST = [
             '赭褐劲装、高束发、方阔面庞、长弓的造型语汇',
         ],
         bone='他拉弓从不为了射谁，是为了让身后的人不必抬头',
-        look='赭褐粗织劲装与皮护腕，高束发，方阔诚厚的面孔与风晒肤色，长弓斜背、弦不上箭，正面清晰全脸',
+        look='赭褐粗织劲装外罩深褐短披肩、宽皮带束腰与皮护腕，高束发利落，浓眉朗目、鼻梁挺直、下颌方正，'
+             '神色沉稳而有锋（英挺正气的少年侠者，不是憨厚村夫），长弓斜背肩后不遮脸、弦不上箭，正面清晰全脸',
         props=['一张长弓（可作压帖道具）', '皮护腕'],
         forbidden_props=['放箭动作', '弯弓射雕式造型', '长枪', '女式发饰'],
         martial='满弓定风',
@@ -175,11 +179,14 @@ CAST = [
         shot_role='13 首次满弓、49/50 战阵爆点、34 弓弦压帖、26 收弓回望',
         signature_line='一弓所守，是身后万家',
         portrait_prompt=(
-            'a broad-faced honest young man in coarse ochre-brown close-fitting wuxia '
-            'attire with leather wrist guards, hair in a high bound topknot, '
-            'weathered open-air complexion and steady eyes, one unstrung long bow '
-            'held diagonally across the chest with the bowstring clearly slack, '
-            'square clear full face looking at camera, no arrow nocked,'
+            'a young wuxia hero with thick dark brows, clear bright eyes, a straight '
+            'nose and a firm square jaw, calm resolute gaze straight at the camera, '
+            'upright heroic bearing, hair in a neat high topknot, wearing a well-cut '
+            'ochre-brown coarse-woven martial coat with a dark brown short shoulder '
+            'cape, wide leather belt and leather wrist guards, one unstrung long bow '
+            'slung behind his shoulder with the bowstring clearly slack, no arrow '
+            'nocked, centered hero half-body portrait from a slightly low angle, '
+            'square clear full face looking at camera,'
         ),
     ),
     dict(
@@ -379,6 +386,13 @@ def lint_cast():
                            'no exposed skin', 'no amputation stump'):
                 if phrase not in c['portrait_prompt']:
                     errs.append(f"萧断雁 正向提示词缺防裸露约束: {phrase}")
+            # 12-23 用户「确定好杨过被砍的手臂」：原著杨过被郭芙砍断右臂，
+            # 画面必须交代「画面左＝空袖无手、剑只在左手＝画面右」，
+            # 否则手和空袖落在同一侧，会被读成右手握剑。
+            for phrase in ('on the viewer left side there is only the empty sleeve',
+                           'held only in his left hand'):
+                if phrase not in c['portrait_prompt']:
+                    errs.append(f"萧断雁 正向提示词缺左右手交代: {phrase}")
     return errs
 
 
