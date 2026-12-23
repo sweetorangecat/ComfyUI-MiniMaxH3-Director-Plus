@@ -10,8 +10,10 @@
   * 90 主题层反转采用 V9.1 统一后的「第九个人，是你 / 这张帖，是你发的」，
     **不采用 90 镜剧本档里旧的「第八个人，是你」**。
 
-已知待确认项（立此存照，不擅自改总表）：V9.1 suspense 的 86/88 文案与 V9 剧本
-第 3 集画面内容存在对调式错位，详见本脚本 `DIAGNOSE` 与复核文档。
+V9.3（12-23）已裁定 86/88 对调：权威源 `fengyunjue_v9_1_release.json` 的
+`suspense_fix` 与 `tools/v9_1_build_release.py` 的 `SUSPENSE_ALIGN` 把 88 改回
+「剑落在石台上，没人拾」、86 精确改「灯影定了，帖还在」。本脚本不再挂
+diagnosis 待确认项，改为 `resolved` 记录并加语义对齐断言。
 
 用法： python3 tools/v9_ep3_titles.py
 产出： templates/fengyunjue_v9_ep3_titles_config.json
@@ -34,11 +36,12 @@ CARDS = {
 REL_CARDS = {c['id']: c for c in RELEASE['cards']}
 REL_SUSPENSE = {x['id']: x for x in RELEASE['suspense']}
 
-# V9.1 字幕链与 V9 剧本画面内容的语义错位（只诊断、不改数据）
-DIAGNOSE = {
-    '86': ('剑落在石台上，没人拾', '灯影渐定'),
-    '88': ('灯灭了，帖还在', '落剑'),
+# V9.3 裁定后的字幕 ↔ 画面语义对齐（权威源：release.json 的 suspense_fix）
+ALIGN = {
+    '86': ('灯影定了，帖还在', '灯笼渐定 / 光静成一汪'),
+    '88': ('剑落在石台上，没人拾', '短剑落石台、无人拾'),
 }
+OLD_TEXT = {'86': '剑落在石台上，没人拾', '88': '灯灭了，帖还在'}
 
 
 def main():
@@ -67,9 +70,9 @@ def main():
         out_video='/root/ComfyUI/output/FYJ9E3_final_40s_storyboard.mp4',
         preview='/root/fyj_v9e3/preview_storyboard_640.mp4',
         font=FONT, subtitles=subs, cards=cards, nameplates=names, suspense=suspense,
-        diagnosis=[dict(id=k, suspense_text=v[0], shot_beat=v[1],
-                        note='V9.1 字幕链与本集画面语义疑似对调，装配前需确认')
-                   for k, v in DIAGNOSE.items()],
+        resolved=[dict(id=k, suspense_text=v[0], shot_beat=v[1], status='V9.3 已裁定',
+                       note='字幕与本镜画面语义一致，装配前无需再确认')
+                  for k, v in ALIGN.items()],
     )
     # ---- 自检：与剧本档逐镜对齐、与 V9.1 字卡总表一致
     assert len(subs) == 30 and len(cards) == 2 and len(names) == 5 and len(suspense) == 4
@@ -88,6 +91,12 @@ def main():
         assert c['text'] == REL_CARDS[c['id']]['text']
     for x in suspense:
         assert x['text'] == REL_SUSPENSE[x['id']]['text']
+    # V9.3 86/88 语义对齐：字幕文本须等于裁定文本、等于权威源、且不再是旧句
+    sus_by = {x['id']: x['text'] for x in suspense}
+    for sid, (text, _beat) in ALIGN.items():
+        assert sus_by[sid] == text == REL_SUSPENSE[sid]['text'], ('裁定未落地', sid)
+        assert sus_by[sid] != OLD_TEXT[sid]
+        assert len(text) <= 16
     hook = [c for c in cards if c['role'] == 'episode_hook'][0]
     end = [c for c in cards if c['role'] == 'ending_hook'][0]
     assert hook['text'] == '不是来赴约的' and hook['t0'] == 0.0
@@ -105,8 +114,8 @@ def main():
                                             c['text'].replace('\n', ' / ')))
     for x in suspense:
         print('  SUSP %s %.1f-%.1f %s' % (x['id'], x['t0'], x['t1'], x['text']))
-    for d in cfg['diagnosis']:
-        print('  DIAG %s 字幕「%s」 vs 画面「%s」' % (d['id'], d['suspense_text'], d['shot_beat']))
+    for d in cfg['resolved']:
+        print('  ALIGN %s 字幕「%s」 = 画面「%s」' % (d['id'], d['suspense_text'], d['shot_beat']))
     return 0
 
 

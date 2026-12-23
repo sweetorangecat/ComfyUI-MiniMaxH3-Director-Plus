@@ -67,10 +67,21 @@ SUSPENSE = [
     {'id': '51', 'text': '他们都在赶同一日', 'function': '惊'},
     {'id': '58', 'text': '九张帖，只发出八张', 'function': '悟（铺垫第九人）'},
     {'id': '75', 'text': '话没说完，人先走了', 'function': '问'},
-    {'id': '86', 'text': '剑落在石台上，没人拾', 'function': '疑（虐点）'},
-    {'id': '88', 'text': '灯灭了，帖还在', 'function': '惊（虐点）'},
+    # V9.3 裁定（12-23）：原 86/88 两句与第 3 集画面整体对调——
+    # 86 镜 CORE 是「灯笼渐定」，88 镜 CORE 才是「短剑落石台、无人拾」。
+    # 88 改回画面原句；86 精确改为「灯影定了，帖还在」，避免与 90 镜灯灭意象重复。
+    {'id': '86', 'text': '灯影定了，帖还在', 'function': '疑（虐点）'},
+    {'id': '88', 'text': '剑落在石台上，没人拾', 'function': '惊（虐点）'},
     {'id': '89', 'text': '只剩一个空位', 'function': '悟（虐点，让位 90 反转）'},
 ]
+
+# 字幕 ↔ 画面语义对齐裁定（V9.3 落地，权威源在此，派生配置不得自行改文本）
+SUSPENSE_ALIGN = {
+    '86': dict(text='灯影定了，帖还在', shot_beat='灯笼渐定 / 光静成一汪',
+               old_text='剑落在石台上，没人拾'),
+    '88': dict(text='剑落在石台上，没人拾', shot_beat='短剑落石台、无人拾',
+               old_text='灯灭了，帖还在'),
+}
 
 # ── 4. 集首 / 集尾钩子（集尾升级为「下一秒」式） ────────────────────────
 HOOKS = {
@@ -112,8 +123,9 @@ CARDS = [
 CRUELTY = {
     'shots': ['86', '87', '88', '89'],
     'v9': '收束气口，情绪性质为「静」',
-    'v9_1': '离散的代价，情绪性质为「虐」：落剑无人拾 / 灯笼熄 / 空石台 / 夜云，'
-            '用字幕链给出代价，把 @90 从「高点续高点」变成「低点反转」',
+    'v9_1': '离散的代价，情绪性质为「虐」：按镜号 86 灯影渐定 / 87 水雾落回 / '
+            '88 落剑无人拾 / 89 空石台，用字幕链给出代价，'
+            '把 @90 从「高点续高点」变成「低点反转」',
     'cost': '纯字卡层，画面逐字不动',
     'evidence': 'V9 情绪曲线 86–89 = 6/5/6/5，是全剧最低谷，此前只当气口用，未兑现情绪价值',
 }
@@ -223,6 +235,15 @@ OUT = {
     'number_rule': NUMBER_RULE,
     'eyes': EYES,
     'suspense': SUSPENSE,
+    'suspense_fix': {
+        'version': 'V9.3（2026-12-23）',
+        'finding': '86 镜画面「灯笼渐定」与 88 镜画面「短剑落石台、无人拾」，'
+                   '原 suspense 两句整体对调',
+        'ruling': '88 用画面原句「剑落在石台上，没人拾」；'
+                  '86 精确改「灯影定了，帖还在」，避开 90 镜灯灭意象',
+        'alignment': SUSPENSE_ALIGN,
+        'cost': '纯字卡层，零 GPU',
+    },
     'hooks': HOOKS,
     'cards': CARDS,
     'cruelty': CRUELTY,
@@ -259,6 +280,12 @@ def check():
         assert sid in ids, ('悬念链镜号越界', sid)
         assert sid not in card_ids, ('同镜并存 card 与 suspense', sid)
         assert len([s for s in SUSPENSE if s['id'] == sid][0]['text']) <= 16
+    # V9.3 字幕 ↔ 画面语义对齐裁定（86/88 对调已修）
+    by_susp = {s['id']: s for s in SUSPENSE}
+    for sid, a in SUSPENSE_ALIGN.items():
+        assert by_susp[sid]['text'] == a['text'], ('86/88 裁定未落地', sid)
+        assert by_susp[sid]['text'] != a['old_text']
+        assert len(a['text']) <= 16
     # 钩子 / 字卡
     assert [h['id'] for h in HOOKS['open']] == ['01', '31', '61']
     assert [h['id'] for h in HOOKS['close']] == ['30', '60', '90']

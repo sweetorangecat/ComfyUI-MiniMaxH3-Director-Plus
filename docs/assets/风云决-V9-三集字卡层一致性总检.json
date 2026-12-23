@@ -20,21 +20,21 @@
    "cards": 4,
    "nameplates": 8,
    "suspense": 4,
-   "diagnosis": 0
+   "resolved": 0
   },
   "2": {
    "subtitles": 30,
    "cards": 3,
    "nameplates": 10,
    "suspense": 4,
-   "diagnosis": 0
+   "resolved": 0
   },
   "3": {
    "subtitles": 30,
    "cards": 2,
    "nameplates": 5,
    "suspense": 4,
-   "diagnosis": 2
+   "resolved": 2
   }
  },
  "layout": {
@@ -45,14 +45,15 @@
   "renderer": "tools/v9_2_titles.py",
   "note": "suspense 字位沿用 V9.2 已渲染验证口径（y=h*0.42，比 card 小一档）；因字卡与悬念字幕同镜不并存，同位不冲突"
  },
- "known_issues": [
+ "known_issues": [],
+ "resolved_issues": [
   {
    "id": "86",
-   "note": "V9.1 字幕「剑落在石台上，没人拾」与画面「灯影渐定」疑似对调"
+   "note": "V9.3 裁定：字幕改「灯影定了，帖还在」，与画面「灯笼渐定」一致"
   },
   {
    "id": "88",
-   "note": "V9.1 字幕「灯灭了，帖还在」与画面「落剑」疑似对调"
+   "note": "V9.3 裁定：字幕改「剑落在石台上，没人拾」，与画面「落剑无人拾」一致"
   }
  ],
  "problems": [],

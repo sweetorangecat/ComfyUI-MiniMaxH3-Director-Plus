@@ -1,0 +1,315 @@
+{
+ "title": "风云决·群侠 V9.3 世界设定册与人物归位档",
+ "trigger": "用户 2026-12-23：郭靖/杨过/黄蓉都很奇怪，而且和张三丰、东方不败也不是一个时期的人",
+ "verdict": "不删人、不推翻 8 张定妆图与 90 镜；补跨时代召集的世界设定，把时代错位变成设定与卖点；3 张不同源定妆图列入 P0 同源重制",
+ "chronology": {
+  "entries": [
+   {
+    "cast": "乔峰",
+    "work": "天龙八部",
+    "dynasty": "北宋",
+    "year": 1090,
+    "year_end": 1094,
+    "note": "大宋元丰六年（宋神宗），八人中故事年代最早"
+   },
+   {
+    "cast": "郭靖",
+    "work": "射雕英雄传",
+    "dynasty": "南宋",
+    "year": 1204,
+    "year_end": 1227,
+    "note": "郭靖杨康之名寓靖康之耻；与黄蓉同书"
+   },
+   {
+    "cast": "黄蓉",
+    "work": "射雕英雄传",
+    "dynasty": "南宋",
+    "year": 1204,
+    "year_end": 1227,
+    "note": "与郭靖同书同代"
+   },
+   {
+    "cast": "杨过",
+    "work": "神雕侠侣",
+    "dynasty": "南宋末",
+    "year": 1236,
+    "year_end": 1260,
+    "note": "杨康之子，衔接射雕；与小龙女同书"
+   },
+   {
+    "cast": "小龙女",
+    "work": "神雕侠侣",
+    "dynasty": "南宋末",
+    "year": 1236,
+    "year_end": 1260,
+    "note": "与杨过同书同代"
+   },
+   {
+    "cast": "张三丰",
+    "work": "倚天屠龙记",
+    "dynasty": "元末",
+    "year": 1337,
+    "year_end": 1359,
+    "note": "张真人；活跃期约 1300 后，倚天结束时仍健在"
+   },
+   {
+    "cast": "令狐冲",
+    "work": "笑傲江湖",
+    "dynasty": "明中期",
+    "year": 1509,
+    "year_end": 1509,
+    "note": "无明确朝代，据武当/张三丰与《鹿鼎记》「前朝令狐冲大侠」推断为明；《剑桥简明金庸武侠史》定 1509 前后"
+   },
+   {
+    "cast": "东方不败",
+    "work": "笑傲江湖",
+    "dynasty": "明中期",
+    "year": 1509,
+    "year_end": 1509,
+    "note": "与令狐冲同书同代"
+   }
+  ],
+  "span_years": 419,
+  "works": 5,
+  "earliest": "乔峰 1090 北宋",
+  "latest": "东方不败/令狐冲 约 1509 明中期",
+  "sources": [
+   "澎湃新闻《金庸武侠小说历史朝代考》",
+   "百度百科《金庸武侠大全之门派与武功》年代排序",
+   "新垣平《剑桥简明金庸武侠史》书摘（新京报）"
+  ]
+ },
+ "world_rule": {
+  "genre": "不是历史正剧，是「梦的江湖」——跨作品群侠同框的类型片",
+  "premise": "世人皆有武侠梦：不同朝代的侠客，被同一张英雄帖召进同一个梦、同一日、同一处",
+  "rules": [
+   {
+    "id": "R1",
+    "name": "帖无朝代",
+    "text": "英雄帖是跨时代的召集令，不写年号、不问出处；八位只认帖不认彼此的年代",
+    "anchor": "31 英雄帖拍案 / 58「九张帖，只发出八张」/ 60「发帖的人，不在八人之中」"
+   },
+   {
+    "id": "R2",
+    "name": "梦无古今",
+    "text": "同框发生在梦里，故北宋的乔峰可与明中期的东方不败同赴一战，观众不作史学考据",
+    "anchor": "11 章节卡「世人皆有武侠梦 / 可江湖从不问你愿不愿意」是全剧世界观的明示"
+   },
+   {
+    "id": "R3",
+    "name": "第九人是观众",
+    "text": "做梦的人不在任何朝代：观众是第九人、也是发帖人，梦与帖都不受朝代限制",
+    "anchor": "90「第九个人，是你 / 这张帖，是你发的」把观众拉进因果起点"
+   }
+  ],
+  "why_not_delete": [
+   "用户明确要「金庸群侠 + 名句」群像，参考的抖音原片本身就是跨作品群侠混剪",
+   "删到同一时期等于推翻 8 张定妆图、90 镜、V8.6/V9.2 已交付 40s 成片与 REF2VA 机制",
+   "跨时代恰是「武侠梦」类型魅力所在，补设定比删人物收益高得多"
+  ],
+  "forbidden_in_script": [
+   "同一朝代",
+   "同一时期",
+   "同时代的人",
+   "同一年间的江湖"
+  ],
+  "cost": "纯剧本层 + 可选 2 条零 GPU 字卡；画面层逐字不动"
+ },
+ "visual_bible": {
+  "canonical_style": {
+   "source": "以东方不败 dongfang_v4.jpg / 张三丰 zhangsanfeng_v4.jpg 为准",
+   "look": "AI 国风渲染定妆：35mm 胶片细颗粒、高调柔光、暖灯笼散景、青金/红金调、正面清晰全脸、浅景深虚化前景、雾化烟尘",
+   "why": "V7.8 起确立的 4 色块造型锚与 H3 REF2VA 锁脸机制均按此口径校准"
+  },
+  "diagnosis": [
+   {
+    "cast": "东方不败",
+    "file": "dongfang_v4.jpg",
+    "source_type": "ai_render",
+    "status": "基准",
+    "problem": null
+   },
+   {
+    "cast": "张三丰",
+    "file": "zhangsanfeng_v4.jpg",
+    "source_type": "ai_render",
+    "status": "基准",
+    "problem": null
+   },
+   {
+    "cast": "郭靖",
+    "file": "guojing_v4.jpg",
+    "source_type": "live_action_still",
+    "status": "需重制",
+    "problem": "写实影视剧照质感、棕粗布交领束发的通用古装男主；缺郭靖的质朴厚重与大漠/弓的辨识符号"
+   },
+   {
+    "cast": "杨过",
+    "file": "yangguo_v4.jpg",
+    "source_type": "live_action_still",
+    "status": "需重制",
+    "problem": "中年浪子脸、灰绿衣，非黑衣散发少年/中年杨过；背后自带黑剑鞘（V8.6 29 镜「背后细剑鞘」即由此而来）；缺断臂空袖与玄铁重剑"
+   },
+   {
+    "cast": "黄蓉",
+    "file": "huangrong_v4.jpg",
+    "source_type": "live_action_still",
+    "status": "需重制",
+    "problem": "古装女童双丫髻、童颜白衣，非《射雕》少女黄蓉；与郭靖同框像父女，正是「很奇怪」的最强来源"
+   },
+   {
+    "cast": "小龙女",
+    "file": "xiaolongnv_v4.jpg",
+    "source_type": "ai_render",
+    "status": "待校验",
+    "problem": "需确认是否与两张基准同口径"
+   },
+   {
+    "cast": "令狐冲",
+    "file": "linghuchong_v4.jpg",
+    "source_type": "ai_render",
+    "status": "待校验",
+    "problem": "需确认是否与两张基准同口径；短剑护格须入图"
+   },
+   {
+    "cast": "乔峰",
+    "file": "qiaofeng_v4.jpg",
+    "source_type": "ai_render",
+    "status": "待校验",
+    "problem": "需确认是否与两张基准同口径；毛领粗袍须入图"
+   }
+  ],
+  "root_cause": "「整体画风不一致 / 猜不出谁是谁」的根因之一在参考图层：8 张定妆图不是同一渲染口径，LUT、切点、运镜都修不掉。",
+  "note": "本轮只出诊断与重制提示词，不生成图片、不替换已交付成片的参考图。"
+ },
+ "cast_fix": {
+  "郭靖": {
+   "symbol": "赭褐劲装、高束发、质朴方脸、腰间弯弓与箭囊",
+   "weapon": "弓（弯弓射雕，13/50 镜）；弓只作压帖道具时不得放箭（34 镜）",
+   "one_shot_action": "一眼顺箭杆眯起，拉满后定住，不转身不旋身",
+   "one_line": "拙、正、重：侠之大者，为国为民",
+   "current_gap": "定妆图无弓、无大漠质感、脸偏偶像剧",
+   "image_prompt": "AI 国风渲染定妆，正面清晰全脸，35mm 胶片细颗粒高调柔光、暖灯笼散景、青金调；赭褐色粗布劲装、高束发、质朴厚重方脸，左侧腰间一张弯弓与箭囊清晰可辨，浅景深虚化前景，雾化烟尘，与红衣东方不败同一渲染口径",
+   "priority": "P0"
+  },
+  "杨过": {
+   "symbol": "黑衣散发、右侧空袖（断臂）、玄铁重剑（阔身无锋钝剑）",
+   "weapon": "玄铁重剑；严禁 staff / 长棍 / 长枪 / 背后剑鞘",
+   "one_shot_action": "一次性抬眼、拳锋捣向镜头后定住；重剑只做一次性劈/格挡",
+   "one_line": "孤、烈、执：赴这一日，惧再离散",
+   "current_gap": "定妆图为中年浪子脸、灰绿衣、背后自带黑剑鞘；25/26 镜正文写 staff 却挂杨过，即由此误配",
+   "image_prompt": "AI 国风渲染定妆，正面清晰全脸，35mm 胶片细颗粒高调柔光、暖灯笼散景、青金调；黑色粗布长袍、长发披散、右侧衣袖空荡掖在腰带（断臂），左手拄一柄阔身无锋的玄铁重剑且剑尖点地，无剑鞘、无长杆、无第二件兵器，浅景深虚化前景，雾化烟尘，与红衣东方不败同一渲染口径",
+   "priority": "P0"
+  },
+  "黄蓉": {
+   "symbol": "少女双辫、浅绿白衫、灵动慧黠（非女童、非双丫髻）",
+   "weapon": "无兵器；用拾帖、回眸、俯身等小动作立人设",
+   "one_shot_action": "俯身拾帖、一次性回眸浅笑，不语、不转身不旋身",
+   "one_line": "慧、柔、藏：欲他平安回来，惧说出口的送别",
+   "current_gap": "定妆图为古装女童双丫髻童颜，与郭靖同框像父女；V9 人物设定册 2.0 写「双辫、浅绿白衫」与图不符",
+   "image_prompt": "AI 国风渲染定妆，正面清晰全脸，35mm 胶片细颗粒高调柔光、暖灯笼散景、青金调；十七八岁少女，两条细辫垂肩，浅绿内衫外罩素白窄袖襦衣，眼神灵动慧黠带一点狡黠笑意，无珠钗、无双丫髻、无童颜，浅景深虚化前景，雾化烟尘，与红衣东方不败同一渲染口径",
+   "priority": "P0"
+  }
+ },
+ "world_cards": {
+  "cards": [
+   {
+    "id": "03",
+    "text": "这江湖，没有朝代",
+    "function": "问（世界设定宣告）",
+    "why": "03 赴约动线建立镜，e7 气口，未被 12 suspense / 9 cards / hooks 占用"
+   },
+   {
+    "id": "14",
+    "text": "不在同一个朝代，却在同一日",
+    "function": "惊（点破设定）",
+    "why": "14 亮度峰值气口，e7，字幕仅「人心」，中部字位可容纳"
+   }
+  ],
+  "status": "可选零 GPU 增量；装配 120s 时并入字卡层，不回改 V9.1 权威 suspense 链、不动 V9.2 已交付 40s 验证片"
+ },
+ "eyes_shots": {
+  "shots": [
+   {
+    "near_shot": "32",
+    "cast": "执帖人",
+    "kind": "空镜",
+    "h3_mode": "t2va",
+    "core": "A straw-hatted figure seen only from behind passes once across a quiet notice stall holding one unsealed letter, no face and no front view anywhere in the frame, the single pass finishing in the first moment.",
+    "note": "只露背影/斗笠，不挂人物参考图；落在 32 接帖连切附近"
+   },
+   {
+    "near_shot": "43",
+    "cast": "执帖人",
+    "kind": "道具特写",
+    "h3_mode": "t2va",
+    "core": "One hand presses a letter flat onto a wet stone railing while a mooring rope sways once and stops, no face and no figure appears anywhere in the frame.",
+    "note": "一只手 + 缆绳，避开换脸与兵器先验"
+   },
+   {
+    "near_shot": "58",
+    "cast": "执帖人",
+    "kind": "道具特写",
+    "h3_mode": "t2va",
+    "core": "Eight letters lie stacked in one pile with a ninth letter resting on top, a corner lifting once in the night air and settling, no person and no face in the frame.",
+    "note": "与 58 镜「九张帖，只发出八张」悬念字幕同镜语义呼应，但 suspense 在中部字位、画面为道具特写，不冲突"
+   },
+   {
+    "near_shot": "89",
+    "cast": "执帖人",
+    "kind": "空镜",
+    "h3_mode": "t2va",
+    "core": "On an empty stone terrace one letter lies on the bare slab with a single corner turned up by the night wind and holding still, no person, no face and no figure appears anywhere in the frame.",
+    "note": "给 90「这张帖，是你发的」递道具；不进 90 镜硬清单"
+   }
+  ],
+  "status": "optional_add，不进 90 镜硬清单；需 GPU 才兑现代入感"
+ },
+ "suspense_fix_86_88": {
+  "finding": "86 镜画面为「灯笼渐定」，却配「剑落在石台上，没人拾」；88 镜画面正是「短剑落石台、无人拾」，却配「灯灭了，帖还在」。两句整体对调。",
+  "ruling": "88 改用「剑落在石台上，没人拾」（与 CORE 逐字对应）；86 精确改为「灯影定了，帖还在」（与灯笼渐定对应，且避免与 90 镜「single hanging lantern goes dim」的灯灭意象重复）。",
+  "function_unchanged": {
+   "86": "疑（虐点）",
+   "88": "惊（虐点）"
+  },
+  "status": "本轮在权威源 tools/v9_1_build_release.py 修定并重编派生配置"
+ },
+ "audit_delta": {
+  "items": [
+   {
+    "item": "情节逻辑自洽",
+    "before": 2,
+    "after": 7,
+    "reason": "数字矛盾已由 V9.1 统一；本轮补跨时代世界设定与 86/88 字幕裁定。但不同源定妆图仍在画面层，未满分"
+   },
+   {
+    "item": "代入感优先",
+    "before": 3,
+    "after": 5,
+    "reason": "执帖人 4 镜可生成档就绪（T2VA、无新定妆图），但尚未生成画面，仅机制与文案层成立"
+   },
+   {
+    "item": "情绪过山车 / 爽虐交替",
+    "before": 5,
+    "after": 7,
+    "reason": "86–89 虐点字幕落位，且 86/88 与画面对齐后「离散的代价」视听一致"
+   },
+   {
+    "item": "每集一个反转",
+    "before": 4,
+    "after": 4,
+    "reason": "@22 仍只是字卡层反转，画面层未兑现，不涨分"
+   },
+   {
+    "item": "平台适配与算法优化",
+    "before": 5,
+    "after": 9,
+    "reason": "V9.1 已补齐 4 平台物料与「1 主片 + 3 切片」形态；本轮只做可执行性确认，非 V9.3 新增功劳"
+   }
+  ],
+  "score_before": 68,
+  "score_estimate_after": 78,
+  "note": "V9.3 定案状态相对 V9 审核基线（68 分）的重估，含 V9.1 已兑现但当时未计入的 4 分平台物料；仅按有据可依的 5 项变动估算，其余 8 项未重估，因画面/资产层未兑现，不虚涨分数"
+ },
+ "boundary": "剧本层 + 资产层诊断；零 GPU、零出图、不改 V8.6/V9.2 已交付成片、不改 V9 90 镜机器档与 V9.1 权威 suspense 链。"
+}

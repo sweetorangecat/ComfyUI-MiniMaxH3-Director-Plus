@@ -126,7 +126,7 @@ def main():
             str(ep): dict(subtitles=len(cfg[ep]['subtitles']), cards=len(cfg[ep]['cards']),
                           nameplates=len(cfg[ep]['nameplates']),
                           suspense=len(cfg[ep]['suspense']),
-                          diagnosis=len(cfg[ep].get('diagnosis', [])))
+                          resolved=len(cfg[ep].get('resolved', [])))
             for ep in (1, 2, 3)
         },
         'layout': {
@@ -136,8 +136,11 @@ def main():
             'note': 'suspense 字位沿用 V9.2 已渲染验证口径（y=h*0.42，比 card 小一档）；'
                     '因字卡与悬念字幕同镜不并存，同位不冲突',
         },
-        'known_issues': [dict(id='86', note='V9.1 字幕「剑落在石台上，没人拾」与画面「灯影渐定」疑似对调'),
-                         dict(id='88', note='V9.1 字幕「灯灭了，帖还在」与画面「落剑」疑似对调')],
+        'known_issues': [],
+        'resolved_issues': [
+            dict(id='86', note='V9.3 裁定：字幕改「灯影定了，帖还在」，与画面「灯笼渐定」一致'),
+            dict(id='88', note='V9.3 裁定：字幕改「剑落在石台上，没人拾」，与画面「落剑无人拾」一致'),
+        ],
         'problems': problems,
         'check_passed': not problems,
         'boundary': '仅字卡/字幕/名牌数据层校验，不涉及任何画面生成或 ffmpeg 执行。',
