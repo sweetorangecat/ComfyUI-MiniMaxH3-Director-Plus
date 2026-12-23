@@ -123,9 +123,12 @@ CAST = [
         portrait_prompt=(
             'a lean solitary swordsman in plain dark-black close-fitting robes, long '
             'loose hair over the shoulders, the right sleeve empty and tied flat at '
-            'the waist, left hand holding one blunt thick-backed heavy iron sword '
-            'resting point-down at a fixed slant close to his body, quiet weary full '
-            'face looking at camera, no scabbard on the back,'
+            'the waist with a cloth belt, the right shoulder and the whole right side '
+            'of the torso fully covered by black cloth, no bare shoulder, no exposed '
+            'skin, no amputation stump, no visible wound, left hand holding one blunt '
+            'thick-backed heavy iron sword resting point-down at a fixed slant close '
+            'to his body, quiet weary full face looking at camera, no scabbard on the '
+            'back,'
         ),
     ),
     dict(
@@ -368,6 +371,14 @@ def lint_cast():
             errs.append(f"{c['name']} 不该持弓/箭/剑")
         if c['key'] == 'linghuchong' and '短单手剑' not in ' '.join(c['props']):
             errs.append('谢行舟 缺短单手剑')
+        # 12-23 用户点名「断臂还漏出来有点过分了」：Qwen 把 empty sleeve
+        # 理解成截肢裸肩，必须把「衣料完全覆盖、不露皮肉/残端」写进正向提示词
+        # （cfg=1.0 时 negative_prompt 基本不生效，不能只靠负面侧）。
+        if c['key'] == 'black':
+            for phrase in ('fully covered by black cloth', 'no bare shoulder',
+                           'no exposed skin', 'no amputation stump'):
+                if phrase not in c['portrait_prompt']:
+                    errs.append(f"萧断雁 正向提示词缺防裸露约束: {phrase}")
     return errs
 
 

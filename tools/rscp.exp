@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+# V9.4 · scp 双向传输（比 base64 分块可靠，1.9MB 图片约 0.3s）
+# 用法:
+#   WORKBUDDY_SSH_PW=xxx expect tools/rscp.exp <local> root@connect.bjb1.seetacloud.com:<remote>
+#   WORKBUDDY_SSH_PW=xxx expect tools/rscp.exp 'root@connect.bjb1.seetacloud.com:/path/*.png' <localdir>
+# 12-23 复核结论: 早期用 rput_b64/rget_large 分块是因为 scp 曾被判不可用，
+#       实测 -P 24312 直连完全可用；大文件回传优先走这里，别再走 expect 缓冲。
+set timeout 300
+set pw $env(WORKBUDDY_SSH_PW)
+set args [lrange $argv 0 end]
+spawn scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -P 24312 {*}$args
+expect {
+  -re "(?i)password:" { send "$pw\r"; exp_continue }
+  -re "(?i)yes/no" { send "yes\r"; exp_continue }
+  eof { }
+  timeout { puts "SCP_TIMEOUT"; exit 1 }
+}

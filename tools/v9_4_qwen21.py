@@ -37,9 +37,15 @@ VAE = 'qwen_image_2.1_vae_bf16.safetensors'
 NEGATIVE = (
     '3D render, CG render, plastic skin, wax figure, live-action TV drama screenshot, '
     'spinning or twirling pose, extra weapons, long polearm, scabbard on the back, '
+    'bare shoulder, exposed skin, amputation stump, visible wound, '
     'background figures, second person, child face, low resolution, blurry face, '
     'deformed limbs, extra fingers, oversaturated, text, watermark'
 )
+# 用户 12-23：「你这个断臂还漏出来有点过分了」。Qwen 在 cfg=1.0 时
+# negative_prompt 几乎不生效（蒸馏模型无有效无条件分支），所以防裸露必须
+# 同时写进正向提示词，并用 lint 强制。
+COVER_PHRASES = ('fully covered by black cloth', 'no bare shoulder',
+                 'no exposed skin', 'no amputation stump')
 
 # 每位一个固定 seed，保证同源重制可复现；与 H3 镜头的 seed 体系互不干扰
 SEEDS = {
@@ -51,14 +57,43 @@ SEEDS = {
 FORBIDDEN = ['3d render', 'plastic', 'spin', 'twirl', 'rotate', 'spear',
              'long pole', 'halberd', 'raise a bow', 'above his head', 'above her head']
 
+# 12-23 复核：TextEncodeQwenImage21 的 resolution 只影响参考图缩放，其第三路
+# LATENT 恒为方形（1024x1024）。要出 REF2VA 所需的 1344x768 横图，
+# 必须用 EmptySD3LatentImage 覆盖 KSampler.latent_image。
+LANDSCAPE_W, LANDSCAPE_H = 1344, 768
+
+# 12-23 复核：Qwen-Image 2.1 与本地 ImageGen 一样，对「缺失肢体」理解弱，
+# 首轮 black（萧断雁）生成了两臂齐全、右手持剑。把断袖提到首位并换成
+# 更具体的画面描述重试（句式参考本地 B 版成功经验）。
+SLEEVE_OVERRIDE = {
+    'black': (
+        'a solitary wuxia swordsman whose RIGHT ARM HAS BEEN AMPUTATED: the empty '
+        'black right sleeve is pinned flat and tied to his waist belt with a cloth '
+        'wrap, clearly visible on the viewer left side, absolutely no right hand and '
+        'no right forearm anywhere in frame, only one arm exists, the right shoulder '
+        'and the whole right side of the torso fully covered by black cloth, no bare '
+        'shoulder, no exposed skin, no amputation stump, no visible wound; he wears '
+        'plain dark-black close-fitting robes and long loose hair over the shoulders, '
+        'and his LEFT hand holds one blunt thick-backed heavy iron sword resting '
+        'point-down at a fixed slant close to his body, quiet weary full face '
+        'looking at camera, no scabbard on the back, no horizontal rod behind his back'
+    ),
+}
+
+
+def base_key(key: str) -> str:
+    """变体 key 形如 black__zh，用 __ 后缀区分同角色多轮重试。"""
+    return key.split('__', 1)[0]
+
 
 def build(key: str, prompt: str, style_anchor: str, turbo: bool = False,
-          steps: int = 30, prefix: str | None = None) -> dict:
+          steps: int = 30, prefix: str | None = None, landscape: bool = False,
+          seed_shift: int = 0) -> dict:
     pos_style = style_anchor.split('; no 3D render', 1)[0]
     pos_style = pos_style.split('one single subject only')[0].strip().rstrip(',')
     core = prompt.split('AI Chinese wuxia costume portrait')[0].strip().rstrip(',')
     full_prompt = core + ', ' + pos_style + ', one single subject only'
-    return {
+    p = {
         '1': {'class_type': 'UNETLoader',
               'inputs': {'unet_name': UNET_TURBO if turbo else UNET,
                          'weight_dtype': 'default'},
@@ -72,7 +107,8 @@ def build(key: str, prompt: str, style_anchor: str, turbo: bool = False,
                          'negative_prompt': NEGATIVE, 'resolution': 1024,
                          'vae': ['3', 0]}},
         '5': {'class_type': 'KSampler',
-              'inputs': {'model': ['1', 0], 'seed': SEEDS[key], 'steps': steps,
+              'inputs': {'model': ['1', 0], 'seed': SEEDS[base_key(key)] + seed_shift,
+                         'steps': steps,
                          'cfg': 1.0, 'sampler_name': 'euler', 'scheduler': 'simple',
                          'positive': ['4', 0], 'negative': ['4', 1],
                          'latent_image': ['4', 2], 'denoise': 1.0}},
@@ -81,15 +117,24 @@ def build(key: str, prompt: str, style_anchor: str, turbo: bool = False,
               'inputs': {'images': ['6', 0],
                          'filename_prefix': prefix or ('V94QW21/' + key)}},
     }
+    if landscape:
+        p['8'] = {'class_type': 'EmptySD3LatentImage',
+                  'inputs': {'width': LANDSCAPE_W, 'height': LANDSCAPE_H,
+                             'batch_size': 1}}
+        p['5']['inputs']['latent_image'] = ['8', 0]
+    return p
 
 
-def lint(payloads: dict, bible: dict) -> list[str]:
+def lint(payloads: dict, bible: dict, landscape: bool = False) -> list[str]:
     errs = []
     allowed = {p['key'] for p in bible['portrait_prompts']}
     for key, p in payloads.items():
-        if key not in allowed:
+        if base_key(key) not in allowed:
             errs.append(f'{key} 不在设定册 portrait_prompts')
-        if set(p) != {'1', '2', '3', '4', '5', '6', '7'}:
+        expect_nodes = {'1', '2', '3', '4', '5', '6', '7'}
+        if landscape:
+            expect_nodes.add('8')
+        if set(p) != expect_nodes:
             errs.append(f'{key} 节点数不对')
         pr = p['4']['inputs']['prompt'].lower()
         for w in FORBIDDEN:
@@ -97,8 +142,15 @@ def lint(payloads: dict, bible: dict) -> list[str]:
                 errs.append(f'{key} 正向提示词含闯祸词 {w}')
         if 'one single subject only' not in pr:
             errs.append(f'{key} 缺单人约束')
-        if p['5']['inputs']['latent_image'] != ['4', 2]:
-            errs.append(f'{key} latent_image 未接 TextEncodeQwenImage21 第三路')
+        if base_key(key) == 'black':
+            for phrase in COVER_PHRASES:
+                if phrase not in pr:
+                    errs.append(f'{key} 断袖正向提示词缺防裸露约束 {phrase}')
+        want_latent = ['8', 0] if landscape else ['4', 2]
+        if p['5']['inputs']['latent_image'] != want_latent:
+            errs.append(f'{key} latent_image 接线不符合 landscape={landscape}')
+        if landscape and (p['8']['inputs']['width'], p['8']['inputs']['height']) != (LANDSCAPE_W, LANDSCAPE_H):
+            errs.append(f'{key} 横图尺寸不是 {LANDSCAPE_W}x{LANDSCAPE_H}')
         if p['6']['inputs']['samples'] != ['5', 0]:
             errs.append(f'{key} VAEDecode 未接 KSampler')
         if p['7']['inputs']['images'] != ['6', 0]:
@@ -115,15 +167,28 @@ def main():
     ap.add_argument('--out', default='/tmp/qwen21_payloads.json')
     ap.add_argument('--turbo', action='store_true', help='改用 turbo 4 步模型')
     ap.add_argument('--steps', type=int, default=30)
+    ap.add_argument('--landscape', action='store_true',
+                    help=f'用 EmptySD3LatentImage 出 {LANDSCAPE_W}x{LANDSCAPE_H} 横图（REF2VA 参考图口径）')
+    ap.add_argument('--sleeve', action='store_true',
+                    help='black 启用断袖强化提示词（首轮两臂齐全的返工）')
+    ap.add_argument('--seed-shift', type=int, default=0, help='整体 seed 偏移，用于重试')
+    ap.add_argument('--prompt-file', default=None,
+                    help='JSON 字典 {key: prompt} 覆盖提示词；key 可带 __变体 后缀')
     args = ap.parse_args()
 
     bible = json.loads(BIBLE.read_text(encoding='utf-8'))
     prompts = {p['key']: p['prompt'] for p in bible['portrait_prompts']}
+    if args.sleeve:
+        prompts.update(SLEEVE_OVERRIDE)
+    if args.prompt_file:
+        prompts.update(json.loads(Path(args.prompt_file).read_text(encoding='utf-8')))
     anchor = bible['style_anchor']
     keys = [k.strip() for k in args.keys.split(',') if k.strip()]
     steps = 4 if args.turbo else args.steps
-    payloads = {k: build(k, prompts[k], anchor, args.turbo, steps) for k in keys}
-    errs = lint(payloads, bible)
+    payloads = {k: build(k, prompts[k], anchor, args.turbo, steps,
+                         landscape=args.landscape, seed_shift=args.seed_shift)
+                for k in keys}
+    errs = lint(payloads, bible, args.landscape)
     if errs:
         for e in errs:
             print('FAIL', e)
@@ -133,9 +198,12 @@ def main():
     print('PASS', len(payloads), '条载荷 /', 'turbo' if args.turbo else 'int8',
           f'/ {steps} steps / seed 固定 / 负面约束齐全')
     print('模型:', UNET_TURBO if args.turbo else UNET)
+    print('构图:', f'{LANDSCAPE_W}x{LANDSCAPE_H} 横图' if args.landscape else '1024x1024 方图')
+    print('变体:', 'sleeve 强化' if args.sleeve else '设定册原提示词',
+          f'/ seed_shift={args.seed_shift}')
     print('keys:', ', '.join(keys))
     print('产出:', out)
-    print('下一步: base64 后 expect tools/rput_b64.exp 上传，服务端 POST http://127.0.0.1:6006/prompt')
+    print('下一步: scp 或 base64 上传，服务端 POST http://127.0.0.1:6006/prompt')
 
 
 if __name__ == '__main__':

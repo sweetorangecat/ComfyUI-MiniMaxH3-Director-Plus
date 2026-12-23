@@ -67,7 +67,7 @@
    "key": "black",
    "name": "萧断雁",
    "file": "yangguo_v4.jpg",
-   "prompt": "a lean solitary swordsman in plain dark-black close-fitting robes, long loose hair over the shoulders, the right sleeve empty and tied flat at the waist, left hand holding one blunt thick-backed heavy iron sword resting point-down at a fixed slant close to his body, quiet weary full face looking at camera, no scabbard on the back, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
+   "prompt": "a lean solitary swordsman in plain dark-black close-fitting robes, long loose hair over the shoulders, the right sleeve empty and tied flat at the waist with a cloth belt, the right shoulder and the whole right side of the torso fully covered by black cloth, no bare shoulder, no exposed skin, no amputation stump, no visible wound, left hand holding one blunt thick-backed heavy iron sword resting point-down at a fixed slant close to his body, quiet weary full face looking at camera, no scabbard on the back, AI Chinese wuxia costume portrait, 35mm film fine grain, high-key soft light, warm lantern bokeh behind, teal-gold and red-gold palette, front-facing clear full face, shallow depth of field with a softly blurred foreground, fine misted dust haze, cinematic still photograph, one single subject only; no 3D render, no CG or plastic skin, no live-action TV drama screenshot look, no spinning or twirling pose, no extra weapons, no background figures"
   },
   {
    "key": "white",
@@ -199,7 +199,7 @@
    "env_feedback": "石台浮尘被剑风压出一圈，衣袂与发梢同向扬起一次即落，地面细纹可见",
    "shot_role": "02/20 双人动线、42 低身疾行、68 情感落点、第三集决裂主力",
    "signature_line": "袖是空的，剑不空",
-   "portrait_prompt": "a lean solitary swordsman in plain dark-black close-fitting robes, long loose hair over the shoulders, the right sleeve empty and tied flat at the waist, left hand holding one blunt thick-backed heavy iron sword resting point-down at a fixed slant close to his body, quiet weary full face looking at camera, no scabbard on the back,"
+   "portrait_prompt": "a lean solitary swordsman in plain dark-black close-fitting robes, long loose hair over the shoulders, the right sleeve empty and tied flat at the waist with a cloth belt, the right shoulder and the whole right side of the torso fully covered by black cloth, no bare shoulder, no exposed skin, no amputation stump, no visible wound, left hand holding one blunt thick-backed heavy iron sword resting point-down at a fixed slant close to his body, quiet weary full face looking at camera, no scabbard on the back,"
   },
   {
    "key": "white",

@@ -1,0 +1,24 @@
+#!/usr/bin/expect -f
+# V9.4 · 远程命令执行（ComfyUI 6006 探查 / 提交 / 队列监控通用）
+# 用法: WORKBUDDY_SSH_PW=xxx expect tools/rssh.exp '<shell command>'
+# 注意: send 的命令会被终端回显，回显里的 MARKER_DONE 被第一次 expect 当作
+#       起点，第二次 expect 捕获真实输出到提示符 —— 不要删掉第二个 expect。
+set timeout 180
+log_user 0
+set pw $env(WORKBUDDY_SSH_PW)
+set cmd [lindex $argv 0]
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=15 -p 24312 root@connect.bjb1.seetacloud.com
+expect {
+  -re "(?i)password:" { send "$pw\r"; exp_continue }
+  -re "(?i)yes/no" { send "yes\r"; exp_continue }
+  -re {# } { }
+  timeout { puts "LOGIN_TIMEOUT"; exit 1 }
+  eof { puts "LOGIN_EOF"; exit 1 }
+}
+send "$cmd ; echo MARKER_DONE\r"
+expect {
+  -re "MARKER_DONE" { }
+  timeout { puts "CMD_TIMEOUT"; exit 1 }
+}
+expect -re {# }
+puts $expect_out(buffer)
