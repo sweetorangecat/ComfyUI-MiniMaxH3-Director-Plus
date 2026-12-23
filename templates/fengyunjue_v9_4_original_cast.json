@@ -471,23 +471,61 @@
     "key": "guojing",
     "name": "顾长弓",
     "file": "guojing_v4.jpg",
-    "replaces": "郭靖"
+    "replaces": "郭靖",
+    "priority": "P0"
    },
    {
     "key": "black",
     "name": "萧断雁",
     "file": "yangguo_v4.jpg",
-    "replaces": "杨过"
+    "replaces": "杨过",
+    "priority": "P0"
    },
    {
     "key": "huangrong",
     "name": "叶灵绡",
     "file": "huangrong_v4.jpg",
-    "replaces": "黄蓉"
+    "replaces": "黄蓉",
+    "priority": "P0"
+   },
+   {
+    "key": "red",
+    "name": "苏绛衣",
+    "file": "dongfang_v4.jpg",
+    "replaces": "东方不败",
+    "priority": "P1"
+   },
+   {
+    "key": "taoist",
+    "name": "云忘机",
+    "file": "zhangsanfeng_v4.jpg",
+    "replaces": "张三丰",
+    "priority": "P1"
+   },
+   {
+    "key": "white",
+    "name": "白疏桐",
+    "file": "xiaolongnv_v4.jpg",
+    "replaces": "小龙女",
+    "priority": "P1"
+   },
+   {
+    "key": "linghuchong",
+    "name": "谢行舟",
+    "file": "linghuchong_v4.jpg",
+    "replaces": "令狐冲",
+    "priority": "P1"
+   },
+   {
+    "key": "qiaofeng",
+    "name": "雷破山",
+    "file": "qiaofeng_v4.jpg",
+    "replaces": "乔峰",
+    "priority": "P1"
    }
   ],
-  "review": "docs/assets/风云决-V9.4-三张P0定妆图同源复核.json",
-  "status": "3 张 P0 同源重制已出；其余 5 张仍为 V4 旧图，待同批重制",
+  "review": "docs/assets/风云决-V9.4-八张定妆图同源复核.json",
+  "status": "8 张全部同源重制完成（3 P0 + 5 P1），同为 Qwen-Image 2.1 --real 真实电影截帧口径",
   "not_deployed": "本轮未替换服务器 /root/ComfyUI/input/，未重跑任何 REF2VA 镜头"
  },
  "coverage_audit": {
@@ -785,8 +823,8 @@
   "templates/fengyunjue_v9_4_original_cast.json",
   "templates/fengyunjue_v9_4_120s_script.json",
   "templates/fengyunjue_v9_4_cast_titles.json",
-  "docs/assets/V9.4原创群侠定妆/*.jpg（3 张 P0 同源定妆图）",
-  "docs/assets/风云决-V9.4-三张P0定妆图同源复核.json",
+  "docs/assets/V9.4原创群侠定妆/*.jpg（8 张同源定妆图）",
+  "docs/assets/风云决-V9.4-八张定妆图同源复核.json",
   "docs/风云决-V9.4-原创群侠人物设定与原型借鉴.md"
  ]
 }

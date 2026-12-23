@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V9.4 · 三张 P0 定妆图同源重制复核（零 GPU，不覆盖服务器 input/ 与历史档）。
+"""V9.4 · 八张定妆图同源重制复核（3 张 P0 + 5 张 P1；零 GPU，不覆盖服务器 input/ 与历史档）。
 
 用户 12-23 点名「郭靖杨过黄蓉都很奇怪」，V9.3 诊断为三张定妆图与
 东方不败 / 张三丰两张基准「不同源」。V9.4 换原创人物后共走了四轮：
@@ -21,14 +21,17 @@
   第六轮 用户「这哥这么老？」「郭靖也没必要一直拿着弓吧」→ 萧断雁年轻化（v4B）、
          顾长弓去掉手里的弓（v4）。
 
-当前三张全部为 Qwen-Image 2.1 同源横图，且全部为 v3 真实电影截帧口径。
+  第七轮 用户「继续」→ 把剩余 5 张（red/taoist/white/linghuchong/qiaofeng）按同一
+         --real 锚点补齐（V94QW28/29，编号 278–283），8 张全部同源同口径。
+
+当前八张全部为 Qwen-Image 2.1 同源横图，且全部为 v3 真实电影截帧口径。
 
 本编译器只做资产复核与机器可读记录：
   * 校验 3 张交付图的存在、尺寸（1344x768，与 V4 群侠定妆逐张一致）、key 映射；
   * 记录逐项目视复核结论、与旧图对照、弃用候选、遗留待修正项；
   * 明确「本轮不替换服务器 input/」——并行会话正装配 EP3 / 120s，动参考图会搅乱队列。
 
-产出： docs/assets/风云决-V9.4-三张P0定妆图同源复核.json
+产出： docs/assets/风云决-V9.4-八张定妆图同源复核.json
 用法： python3 tools/v9_4_portrait_review.py
 """
 from __future__ import annotations
@@ -40,7 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSET_DIR = ROOT / 'docs' / 'assets' / 'V9.4原创群侠定妆'
 OLD_DIR = ROOT / 'docs' / 'assets' / 'V4群侠定妆'
 CAST = ROOT / 'templates' / 'fengyunjue_v9_4_original_cast.json'
-OUT = ROOT / 'docs' / 'assets' / '风云决-V9.4-三张P0定妆图同源复核.json'
+OUT = ROOT / 'docs' / 'assets' / '风云决-V9.4-八张定妆图同源复核.json'
 EXPECTED = (1344, 768)
 
 PORTRAITS = [
@@ -156,10 +159,110 @@ PORTRAITS = [
             'Qwen v3B：脸与神气对了，但手里的英雄帖变成空白白条，弃用；同轮定案 v3C（帖面写满墨字）',
         ],
     ),
+
+    dict(
+        key='red', name='苏绛衣', title='绛衣令主', file='dongfang_v4.jpg',
+        replaces='东方不败', priority='P1',
+        generation='服务端 Qwen-Image 2.1 真实电影截帧版 red__v4_00001_.png'
+                   '（1344x768 横图，--real 口径，seed_shift=51）→ JPG q95；原稿「cool amused smile + '
+                   '珠钗流苏」等好看词去掉，改「深红粗丝宽袍袖口暗金纹磨旧、绛红厚披风、下摆沾尘；'
+                   '鬓边两支素银簪；两指捏细银针、一缕红线牵向画外；抿唇、下巴微抬、目光斜挑」',
+        checks={
+            '面部清晰可辨': 'PASS：二十七八岁侧脸、眉锋上挑、目光冷、素颜带薄尘；不是磨皮教主脸',
+            '同源光色': 'PASS：硬阴天侧光、旧街木构与暗红灯笼失焦、低饱和、35mm 颗粒',
+            '色块与造型': 'PASS：绛红粗丝宽袍（袖口暗金纹磨旧）、绛红厚披风、鬓边素银簪',
+            '兵刃一致': 'PASS：右手两指捏一枚细银针，红线自针尾绷直牵向画外；不持剑/弓/长兵',
+            '动态与神情': 'PASS：侧身、下巴微抬、目光斜挑、抿唇不笑，袖口微动带轻糊',
+            '禁用项': 'PASS：无 3D/CG 塑料感、无第二人、无长兵、无磨皮',
+        },
+        old_problem='旧 dongfang_v4.jpg 为 V4 群侠定妆的暖灯国风渲染、磨皮对称脸；本轮设定为「绛衣令主」，'
+                    '旧图没有「细针 + 红线 + 绛红披风」的动作语汇',
+        verdict='采用（Qwen 2.1 真实电影截帧版 v4）',
+        rejected_candidates=['red__v4 一次通过，无弃用候选'],
+    ),
+    dict(
+        key='taoist', name='云忘机', title='白首道尊', file='zhangsanfeng_v4.jpg',
+        replaces='张三丰', priority='P1',
+        generation='服务端 Qwen-Image 2.1 真实电影截帧版 taoist__v4B_00001_.png'
+                   '（1344x768 横图，--real 口径，seed_shift=57）→ JPG q95；原稿「bright amused eyes + '
+                   'knowing smile」去掉，改「六十多岁、白髻白须、风霜深纹、抿唇、单掌上托、一袖外抛」；'
+                   'v4 首轮被渲成灰褐袍，v4B 重写「stark black outer over chalk-white inner」',
+        checks={
+            '面部清晰可辨': 'PASS：六十多岁、白发高髻、长白须飘向一侧、皱纹深而不垮，眼尾有笑纹但不摆笑',
+            '同源光色': 'PASS：硬阴天侧光、旧街木构与红灯笼失焦、低饱和、35mm 颗粒',
+            '色块与造型': 'PASS：纯黑外袍 + 素白交领内袍（黑白两色；首轮灰褐袍已弃用）、下摆磨旧',
+            '兵刃一致': 'PASS：白穗拂尘搭在臂弯（柄缠布、穗丝可见），不持剑/弓/长杆',
+            '动态与神情': 'PASS：一袖外抛、单掌上托、沉身微前倾，眼尾藏笑而不咧',
+            '禁用项': 'PASS：无 3D/CG 塑料感、无第二人、无剑、无转圈起势',
+        },
+        old_problem='旧 zhangsanfeng_v4.jpg 为 V4 暖灯国风渲染；Qwen v4 首轮把黑白袍画成灰褐、人显颓，v4B 重写后通过',
+        verdict='采用（Qwen 2.1 真实电影截帧版 v4B）',
+        rejected_candidates=[
+            'Qwen v4：袍色跑成灰褐（设定是黑白两色宽袍）、人偏衰，弃用',
+            'Qwen v4B：black outer / chalk-white inner 通过，采用',
+        ],
+    ),
+    dict(
+        key='white', name='白疏桐', title='素衣', file='xiaolongnv_v4.jpg',
+        replaces='小龙女', priority='P1',
+        generation='服务端 Qwen-Image 2.1 真实电影截帧版 white__v4_00001_.png'
+                   '（1344x768 横图，--real 口径，seed_shift=51）→ JPG q95；原稿「serene + faint '
+                   'unreadable smile + cool pale-blue soft light」去好看化：改「素白层叠广袖旧衫下摆沾尘、'
+                   '袖肘起皱；唯一木素簪、鬓发散落；腰间青玉小铃；素颜、雀斑、下唇干裂、抿唇不笑」',
+        checks={
+            '面部清晰可辨': 'PASS：二十五六岁素颜、面颊薄尘、下唇干裂，眼神平静略冷、不笑',
+            '同源光色': 'PASS：硬阴天侧光、旧街木构与红灯笼失焦、低饱和灰调、35mm 颗粒（无旧稿冷蓝柔光）',
+            '色块与造型': 'PASS：素白层叠广袖长衫（下摆沾尘、肘部起皱）、一枚木素簪、腰间青玉小铃',
+            '兵刃一致': 'PASS：不持任何兵器，只有广袖、素簪、玉铃',
+            '动态与神情': 'PASS：一袖横掠胸前、身微前倾、发丝被风扬起、像刚停步；抿唇不笑',
+            '禁用项': 'PASS：无 3D/CG 塑料感、无第二人、无剑弓长杆',
+        },
+        old_problem='旧 xiaolongnv_v4.jpg 为 V4 暖灯国风渲染、冷蓝柔光仙气脸；本轮按 v3 真实口径重制',
+        verdict='采用（Qwen 2.1 真实电影截帧版 v4）',
+        rejected_candidates=['white__v4 一次通过，无弃用候选'],
+    ),
+    dict(
+        key='linghuchong', name='谢行舟', title='青衫酒客', file='linghuchong_v4.jpg',
+        replaces='令狐冲', priority='P1',
+        generation='服务端 Qwen-Image 2.1 真实电影截帧版 linghuchong__v4_00001_.png'
+                   '（1344x768 横图，--real 口径，seed_shift=51）→ JPG q95；原稿「cocky lopsided grin」'
+                   '去笑改「二十几岁瘦削风尘脸、三天胡茬、颊上有灰、嘴角旧疤；青灰蓝开领长衫、松系发带、'
+                   '碎发遮眼；右手短剑贴胸、护格与缠柄清楚、剑尖止于肩侧、左手空甩后；腰间酒葫芦」',
+        checks={
+            '面部清晰可辨': 'PASS：瘦削下颌、胡茬、颊上灰、嘴角旧疤，歪头挑眉、唇半张不看笑',
+            '同源光色': 'PASS：硬阴天侧光、旧街木构与红灯笼失焦、低饱和、35mm 颗粒',
+            '色块与造型': 'PASS：青灰蓝长衫开领、发带松系、腰间小酒葫芦、手腕缠布',
+            '兵刃一致': 'PASS：右手短单手剑贴胸，护格与缠柄清晰、剑尖止于肩侧不上头；左手空着甩后；背后无鞘',
+            '动态与神情': 'PASS：侧身迈步、歪头挑眉、发丝贴脸、衣摆顺风',
+            '禁用项': 'PASS：无 3D/CG 塑料感、无第二人、无长剑长枪、无背后剑鞘',
+        },
+        old_problem='旧 linghuchong_v4.jpg 为 V4 暖灯国风渲染、痞笑摆拍；本轮按 v3 真实口径重制',
+        verdict='采用（Qwen 2.1 真实电影截帧版 v4）',
+        rejected_candidates=['linghuchong__v4 一次通过，无弃用候选'],
+    ),
+    dict(
+        key='qiaofeng', name='雷破山', title='裂掌', file='qiaofeng_v4.jpg',
+        replaces='乔峰', priority='P1',
+        generation='服务端 Qwen-Image 2.1 真实电影截帧版 qiaofeng__v4_00001_.png'
+                   '（1344x768 横图，--real 口径，seed_shift=51）→ JPG q95；原稿「broad crooked grin」'
+                   '去笑改「三十大几、阔肩、厚毛领磨旧沾灰、松束发碎发垂额、浓眉短须；一掌按低木案、'
+                   '旁一只粗陶酒碗微晃、案面浮尘圈；抿唇不笑、目光直压」',
+        checks={
+            '面部清晰可辨': 'PASS：宽脸浓眉、短须、颈纹里带灰、目光沉压、不笑',
+            '同源光色': 'PASS：硬阴天侧光、旧街木构与红灯笼失焦、低饱和、35mm 颗粒',
+            '色块与造型': 'PASS：深褐厚袍、厚毛领磨旧起毡、松束发、手背指节粗',
+            '兵刃一致': 'PASS：一只粗陶酒碗、一张低木案，空掌按案；无琴无弓无长兵',
+            '动态与神情': 'PASS：上身前倾压向木案、掌下浮尘圈、碗沿将倾未倾',
+            '禁用项': 'PASS：无 3D/CG 塑料感、无第二人、无抡臂、无长兵',
+        },
+        old_problem='旧 qiaofeng_v4.jpg 为 V4 暖灯国风渲染、咧嘴笑摆拍；本轮按 v3 真实口径重制',
+        verdict='采用（Qwen 2.1 真实电影截帧版 v4）',
+        rejected_candidates=['qiaofeng__v4 一次通过，无弃用候选'],
+    ),
 ]
 
 STYLE_NOTE = (
-    '三张共用 v3 真实电影截帧锚点 REAL_V3_ANCHOR（tools/v9_4_qwen21.py，--real 口径）：'
+    '八张共用 v3 真实电影截帧锚点 REAL_V3_ANCHOR（tools/v9_4_qwen21.py，--real 口径）：'
     '1990s 港产武侠片 35mm 原片截帧、硬阴天单侧光半脸入影、旧木铺面与暗红灯笼远失焦、'
     '可见胶片颗粒与轻微光晕、低饱和土色、真实皮肤毛孔与不均肤色、no beauty retouching / '
     'no studio lighting、胸口高度略斜的抓拍构图、浅焦点。'
@@ -171,7 +274,7 @@ STYLE_NOTE = (
 
 BASELINE = {
     'reference_files': ['dongfang_v4.jpg', 'zhangsanfeng_v4.jpg'],
-    'conclusion': '三张全部为服务端 Qwen-Image 2.1 同模型、同锚点、同 1344x768 横图尺寸的 v3 真实电影截帧版'
+    'conclusion': '八张全部为服务端 Qwen-Image 2.1 同模型、同锚点、同 1344x768 横图尺寸的 v3 真实电影截帧版'
                   '（v4 / v4B / v3C）；相对两张历史基准（暖灯笼散景 + 青金调 + 雾化烟尘的 AI 国风渲染），'
                   '三张主动降饱和、去棚光、上灰土与胡茬，镜头语气已从「证件照站桩」（v1）→'
                   '「动作瞬间摆拍」（v2）→「片场抓下来的一帧」（v3）。',
@@ -229,11 +332,6 @@ OPEN_ITEMS = [
               '但不如裸肩版直白；若镜头里仍看不出断袖，在镜头层补一次「空袖束腰」特写，'
               '不得靠裸露残端强化',
          owner='画面层'),
-    dict(id='I2', level='P1',
-         text='其余 5 张（red/taoist/white/linghuchong/qiaofeng）仍是 V4 旧图（正面站桩 + 旧渲染口径）；'
-              '若要 8 张全同源且同语气，需按 v3 真实电影截帧口径重写这 5 条提示词（去掉好看词、'
-              '补道具可验特征），用同一 Qwen 2.1 横图 --real 通道同批出图',
-         owner='资产层'),
     dict(id='I3', level='P0',
          text='本轮未替换服务器 /root/ComfyUI/input/ 的 3 个同名文件，也未重跑任何 REF2VA 镜头；'
               '并行会话正装配 EP3 与 120s，替换参考图会改变已排队任务的锁脸输入',
@@ -248,9 +346,9 @@ OPEN_ITEMS = [
               '13/17/21/28/34/49/50/55 等镜头里人脸是否稳定可认，若漂移则退回一版正面度更高的补充参考',
          owner='画面层'),
     dict(id='I6', level='P1',
-         text='v3 主动降饱和、去掉暖灯笼亮斑，色调偏灰褐，与两张历史基准 dongfang_v4 / zhangsanfeng_v4'
-              '的「青金 + 暖灯」明显不同；若 8 张要并排使用，剩余 5 张需走同一 --real 锚点，'
-              '否则新旧混用会出现「两张电影截帧 + 两张国风海报」的割裂',
+         text='P1 五张（red/taoist/white/linghuchong/qiaofeng）是本轮新写的 --real 提示词，未经用户逐张过目：'
+              '云忘机 v4B 的拂尘造型偏「白穗搭臂」、谢行舟短剑剑尖贴近肩侧、雷破山毛领厚到略夸张，'
+              '都可能被判「不像」；用户若点名，按同样「改一句重摇 seed」的节奏返修',
          owner='资产层'),
     dict(id='I7', level='P1',
          text='顾长弓定妆图按用户要求去弓后，参考图里没有任何兵器，「长弓」形状完全靠 H3 镜头提示词自己画，'
@@ -294,7 +392,7 @@ def lint():
             errs.append(f"{p['name']} 目视复核含 FAIL")
         if '动态与神情' not in p['checks']:
             errs.append(f"{p['name']} 复核记录缺「动态与神情」项（v2 口径）")
-    if len(PORTRAITS) != 3 or len({p['key'] for p in PORTRAITS}) != 3:
+    if len(PORTRAITS) != 8 or len({p['key'] for p in PORTRAITS}) != 8:
         errs.append('P0 数量或 key 不唯一')
     leftovers = [f.name for f in ASSET_DIR.iterdir() if f.suffix.lower() == '.png']
     if leftovers:
@@ -328,7 +426,7 @@ def main():
             print('FAIL', e)
         raise SystemExit(1)
     doc = {
-        'title': '风云决·群侠 V9.4 三张 P0 定妆图同源重制复核',
+        'title': '风云决·群侠 V9.4 八张定妆图同源重制复核（3 P0 + 5 P1）',
         'trigger': '用户 12-23「郭靖杨过 黄蓉都很奇怪」→ V9.3 不同源诊断 → '
                    'V9.4 原创人物 P0 重制 → 用户「断臂还漏出来有点过分了」→ 空袖不裸露定案 → '
                    '用户「确定好杨过被砍的手臂 / 郭靖不像主角」→ 原著核实为右臂、'
@@ -336,7 +434,9 @@ def main():
                    '用户「人物更呆了」→ 改「动作进行中的一瞬」动态口径（第四轮），'
                    '三张全部换成动态版并全部回到 Qwen 2.1 同源通道 → 用户「太假了」→ '
                    'v3 真实电影截帧口径（第五轮，--real 锚点 + 去好看词 lint），'
-                   '三批 8 张后定案 v3C / v3B / v3C',
+                   '三批 8 张后定案 v3C / v3B / v3C → 用户「这哥这么老？」「没必要一直拿着弓」→ '
+                   'v4 萧断雁年轻化 v4B、顾长弓去弓 v4 → 用户「继续」→ 剩余 5 张按同一 --real 锚点补齐，'
+                   '八张全同源',
         'asset_dir': 'docs/assets/V9.4原创群侠定妆/',
         'format': '1344x768 JPG q95，与 docs/assets/V4群侠定妆/ 逐张同尺寸同格式，'
                   '文件名按 REF2VA key 可直接替换',
@@ -353,14 +453,15 @@ def main():
                        'no_exposed_stump': True,
                        'dynamic_v2': True,
                        'real_v3': True,
-                       'no_bow_in_portrait': True},
+                       'no_bow_in_portrait': True,
+                       'eight_same_source': True},
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print('PASS 三张 P0 复核：', ', '.join(f"{p['name']}({p['key']})" for p in PORTRAITS))
+    print('PASS 八张定妆图复核：', ', '.join(f"{p['name']}({p['key']})" for p in PORTRAITS))
     print('PASS 尺寸 1344x768 / key 映射 / 设定册一致 / 弃用版已清出目录')
-    print('PASS 三张全部 Qwen 2.1 同源横图 v3 真实电影截帧版（v4 / v4B / v3C）')
+    print('PASS 八张全部 Qwen 2.1 同源横图 v3 真实电影截帧版（P0: v4/v4B/v3C；P1: v4/v4B/v4/v4/v4）')
     print('PASS 萧断雁空袖在画面左、左手持剑在画面右（原著杨过断右臂口径），无裸肩无残端')
-    print('边界：未替换服务器 input/，未重跑镜头；剩余 5 张同源列 P1')
+    print('边界：未替换服务器 input/，未重跑镜头；8 张仅在本地资产目录就绪')
     print('产出：', OUT.relative_to(ROOT))
 
 
