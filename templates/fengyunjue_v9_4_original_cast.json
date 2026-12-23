@@ -463,6 +463,33 @@
    "archetype": "草莽出身／外家刚猛、义气千云的帮主型豪雄"
   }
  ],
+ "portrait_assets": {
+  "dir": "docs/assets/V9.4原创群侠定妆/",
+  "format": "1344x768 JPG，文件名按 REF2VA key，可直接替换服务器 input/ 同名图",
+  "delivered": [
+   {
+    "key": "guojing",
+    "name": "顾长弓",
+    "file": "guojing_v4.jpg",
+    "replaces": "郭靖"
+   },
+   {
+    "key": "black",
+    "name": "萧断雁",
+    "file": "yangguo_v4.jpg",
+    "replaces": "杨过"
+   },
+   {
+    "key": "huangrong",
+    "name": "叶灵绡",
+    "file": "huangrong_v4.jpg",
+    "replaces": "黄蓉"
+   }
+  ],
+  "review": "docs/assets/风云决-V9.4-三张P0定妆图同源复核.json",
+  "status": "3 张 P0 同源重制已出；其余 5 张仍为 V4 旧图，待同批重制",
+  "not_deployed": "本轮未替换服务器 /root/ComfyUI/input/，未重跑任何 REF2VA 镜头"
+ },
  "coverage_audit": {
   "scope": "templates/fengyunjue_*.json 历史档旧名出现次数（排除本轮 V9.4 自产档；只报告，不实际应用）",
   "files_with_old_names": 18,
@@ -758,6 +785,8 @@
   "templates/fengyunjue_v9_4_original_cast.json",
   "templates/fengyunjue_v9_4_120s_script.json",
   "templates/fengyunjue_v9_4_cast_titles.json",
+  "docs/assets/V9.4原创群侠定妆/*.jpg（3 张 P0 同源定妆图）",
+  "docs/assets/风云决-V9.4-三张P0定妆图同源复核.json",
   "docs/风云决-V9.4-原创群侠人物设定与原型借鉴.md"
  ]
 }
