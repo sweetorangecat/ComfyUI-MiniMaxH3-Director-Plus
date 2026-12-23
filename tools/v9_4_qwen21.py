@@ -69,6 +69,24 @@ STIFF = ['looking at camera', 'front-facing', 'held perfectly still',
 # 必须用 EmptySD3LatentImage 覆盖 KSampler.latent_image。
 LANDSCAPE_W, LANDSCAPE_H = 1344, 768
 
+# 12-23 用户「太假了」：v2 三张的问题不在构图而在质感——
+# 皮肤无毛孔、high-key 棚拍柔光、人人挂笑摆拍、衣料崭新、道具结构崩。
+# cfg=1.0 蒸馏模型下 negative 仍无效，所以「不要什么」也必须写成正向句子：
+# 真实感锚点把「film frame / 硬阴天侧光 / 半脸阴影 / 毛孔 / 灰土汗 / 旧衣」
+# 直接放进正向，并去掉 high-key soft light、face clearly lit、easy to recognise。
+REAL_V3_ANCHOR = (
+    'a raw frame from a 1990s Hong Kong wuxia film shot on 35mm Kodak color negative, '
+    'harsh overcast daylight from one side leaving deep shadow across half the face, '
+    'dusty hazy background of old wooden shopfronts and dim red paper lanterns far out '
+    'of focus, visible film grain and slight halation, muted desaturated earthy palette, '
+    'real skin texture with pores and uneven tone, no beauty retouching, no studio '
+    'lighting, candid off-centre framing at chest height with a slightly tilted camera, '
+    'shallow focus, one single subject only'
+)
+# v2 的「好看」词表：在 --real 口径下出现即判失败（它们会把脸拉回偶像剧磨皮）
+BEAUTY = ['half-smile', 'grin', 'bright-eyed', 'high-key', 'soft light',
+          'clearly lit', 'easy to recognise', 'sparkling', 'idol', 'porcelain']
+
 # 12-23 复核：Qwen-Image 2.1 与本地 ImageGen 一样，对「缺失肢体」理解弱，
 # 首轮 black（萧断雁）生成了两臂齐全、右手持剑。把断袖提到首位并换成
 # 更具体的画面描述重试（句式参考本地 B 版成功经验）。
@@ -135,7 +153,8 @@ def build(key: str, prompt: str, style_anchor: str, turbo: bool = False,
     return p
 
 
-def lint(payloads: dict, bible: dict, landscape: bool = False) -> list[str]:
+def lint(payloads: dict, bible: dict, landscape: bool = False,
+         real: bool = False) -> list[str]:
     errs = []
     allowed = {p['key'] for p in bible['portrait_prompts']}
     for key, p in payloads.items():
@@ -155,6 +174,12 @@ def lint(payloads: dict, bible: dict, landscape: bool = False) -> list[str]:
                 errs.append(f'{key} 正向提示词含僵硬句式 {w}')
         if 'one single subject only' not in pr:
             errs.append(f'{key} 缺单人约束')
+        if real:
+            for w in BEAUTY:
+                if w in pr:
+                    errs.append(f'{key} --real 口径仍含「好看」词 {w}')
+            if 'film grain' not in pr and 'pores' not in pr:
+                errs.append(f'{key} --real 口径缺真实质感约束（film grain / pores）')
         if base_key(key) == 'black':
             for phrase in COVER_PHRASES:
                 if phrase not in pr:
@@ -187,6 +212,10 @@ def main():
     ap.add_argument('--seed-shift', type=int, default=0, help='整体 seed 偏移，用于重试')
     ap.add_argument('--prompt-file', default=None,
                     help='JSON 字典 {key: prompt} 覆盖提示词；key 可带 __变体 后缀')
+    ap.add_argument('--real', action='store_true',
+                    help='v3「真实电影截帧」口径：换 REAL_V3_ANCHOR 并 lint 拒绝好看词')
+    ap.add_argument('--prefix-dir', default=None,
+                    help='SaveImage 输出子目录，默认 V94QW21')
     args = ap.parse_args()
 
     bible = json.loads(BIBLE.read_text(encoding='utf-8'))
@@ -195,13 +224,14 @@ def main():
         prompts.update(SLEEVE_OVERRIDE)
     if args.prompt_file:
         prompts.update(json.loads(Path(args.prompt_file).read_text(encoding='utf-8')))
-    anchor = bible['style_anchor']
+    anchor = REAL_V3_ANCHOR if args.real else bible['style_anchor']
     keys = [k.strip() for k in args.keys.split(',') if k.strip()]
     steps = 4 if args.turbo else args.steps
     payloads = {k: build(k, prompts[k], anchor, args.turbo, steps,
+                         prefix=((args.prefix_dir or 'V94QW21') + '/' + k) if args.prefix_dir else None,
                          landscape=args.landscape, seed_shift=args.seed_shift)
                 for k in keys}
-    errs = lint(payloads, bible, args.landscape)
+    errs = lint(payloads, bible, args.landscape, real=args.real)
     if errs:
         for e in errs:
             print('FAIL', e)
