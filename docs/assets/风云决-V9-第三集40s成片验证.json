@@ -1,0 +1,74 @@
+{
+ "title": "风云决·群侠 V9 第3集 40s 成片验证",
+ "episode": 3,
+ "shots": 30,
+ "cuts_total": 40.0,
+ "prefix": "FYJ9E3",
+ "serial_rule": "片段取自 segs_src/ 守护备份目录，每镜按序号最大选取；规避外部清理误删 output 根目录的风险",
+ "assembly_script": "tools/v9_assemble_ep3.sh",
+ "titles_config": "templates/fengyunjue_v9_ep3_titles_config.json",
+ "renderer": "tools/v9_2_titles.py",
+ "probe_ids": [
+  "61",
+  "63",
+  "85",
+  "88",
+  "90"
+ ],
+ "v93_alignment": {
+  "86": {
+   "subtitle": "灯影定了，帖还在",
+   "shot_beat": "灯笼渐定 / 光静成一汪"
+  },
+  "88": {
+   "subtitle": "剑落在石台上，没人拾",
+   "shot_beat": "短剑落石台、无人拾"
+  }
+ },
+ "ending_card": "第九个人，是你\n这张帖，是你发的",
+ "seg_sources": {
+  "61": "FYJ9E3_61_seed12061_00001_audio.mp4",
+  "62": "FYJ9E3_62_seed12062_00001_audio.mp4",
+  "63": "FYJ9E3_63_seed12063_00001_audio.mp4",
+  "64": "FYJ9E3_64_seed12064_00001_audio.mp4",
+  "65": "FYJ9E3_65_seed12065_00001_audio.mp4",
+  "66": "FYJ9E3_66_seed12066_00001_audio.mp4",
+  "67": "FYJ9E3_67_seed12067_00001_audio.mp4",
+  "68": "FYJ9E3_68_seed12068_00001_audio.mp4",
+  "69": "FYJ9E3_69_seed12069_00001_audio.mp4",
+  "70": "FYJ9E3_70_seed12070_00001_audio.mp4",
+  "71": "FYJ9E3_71_seed12071_00001_audio.mp4",
+  "72": "FYJ9E3_72_seed12072_00001_audio.mp4",
+  "73": "FYJ9E3_73_seed12073_00001_audio.mp4",
+  "74": "FYJ9E3_74_seed12074_00001_audio.mp4",
+  "75": "FYJ9E3_75_seed12075_00001_audio.mp4",
+  "76": "FYJ9E3_76_seed12076_00001_audio.mp4",
+  "77": "FYJ9E3_77_seed12077_00001_audio.mp4",
+  "78": "FYJ9E3_78_seed12078_00001_audio.mp4",
+  "79": "FYJ9E3_79_seed12079_00001_audio.mp4",
+  "80": "FYJ9E3_80_seed12080_00001_audio.mp4",
+  "81": "FYJ9E3_81_seed12081_00001_audio.mp4",
+  "82": "FYJ9E3_82_seed12082_00001_audio.mp4",
+  "83": "FYJ9E3_83_seed12083_00001_audio.mp4",
+  "84": "FYJ9E3_84_seed12084_00001_audio.mp4",
+  "85": "FYJ9E3_85_seed12085_00001_audio.mp4",
+  "86": "FYJ9E3_86_seed12086_00001_audio.mp4",
+  "87": "FYJ9E3_87_seed12087_00001_audio.mp4",
+  "88": "FYJ9E3_88_seed12088_00001_audio.mp4",
+  "89": "FYJ9E3_89_seed12089_00001_audio.mp4",
+  "90": "FYJ9E3_90_seed12090_00001_audio.mp4"
+ },
+ "ffprobe": {
+  "duration": "40.042000",
+  "size": 20443046
+ },
+ "titles_counts": {
+  "subtitles": 30,
+  "cards": 2,
+  "nameplates": 5,
+  "suspense": 4
+ },
+ "problems": [],
+ "check_passed": true,
+ "boundary": "数据契约与成片规格校验；不涉及画面质量主观评价或 GPU 生成。"
+}

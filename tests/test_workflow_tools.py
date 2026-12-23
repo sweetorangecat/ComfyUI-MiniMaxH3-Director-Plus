@@ -1499,3 +1499,23 @@ def test_v9_ep3_titles_v93_alignment_and_number_rule():
     end = cards["ending_hook"]["text"]
     assert "第九个人，是你" in end and "这张帖，是你发的" in end
     assert "第八个人，是你" not in end
+
+
+def test_v9_ep3_release_verification_passed():
+    doc = json.loads((Path("docs") / "assets" /
+                      "风云决-V9-第三集40s成片验证.json").read_text(encoding="utf-8"))
+    assert doc["check_passed"] and not doc["problems"]
+    assert doc["cuts_total"] == 40.0 and len(doc["seg_sources"]) == 30
+    assert len(set(doc["seg_sources"].values())) == 30
+    assert abs(float(doc["ffprobe"]["duration"]) - 40.0) < 0.15
+    assert doc["ffprobe"]["size"] > 1_000_000
+    assert doc["titles_counts"] == {"subtitles": 30, "cards": 2,
+                                    "nameplates": 5, "suspense": 4}
+    assert set(doc["v93_alignment"]) == {"86", "88"}
+    assert "第九个人，是你" in doc["ending_card"]
+    assert doc["probe_ids"] == ["61", "63", "85", "88", "90"]
+    for p in ("风云决-V9-第三集40s成片-时间线.jpg",
+              "风云决-V9-第三集40s成片-2fps接触表.jpg",
+              "风云决-V9-第三集40s成片-关键镜放大核图.jpg",
+              "风云决-V9-第三集40s成片-预览640.mp4"):
+        assert (Path("docs") / "assets" / p).exists()
