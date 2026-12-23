@@ -1232,7 +1232,17 @@ def test_v9_ep3_titles_config_aligns_with_script():
     assert {x["text"] for x in cfg["suspense"]} == {
         x["text"] for x in rel["suspense"] if x["id"] in shots}
     assert not ({c["id"] for c in cfg["cards"]} & {x["id"] for x in cfg["suspense"]})
-    assert {d["id"] for d in cfg["diagnosis"]} == {"86", "88"}  # 立此存照的语义错位
+    # V9.3 已裁定 86/88 字幕 ↔ 画面对调：diagnosis 升级为 resolved，文本取权威源
+    assert "diagnosis" not in cfg
+    align = {d["id"]: d for d in cfg["resolved"]}
+    assert set(align) == {"86", "88"}
+    assert rel["suspense_fix"]["version"].startswith("V9.3")
+    for sid, d in align.items():
+        a = rel["suspense_fix"]["alignment"][sid]
+        assert d["suspense_text"] == a["text"] == next(
+            x["text"] for x in cfg["suspense"] if x["id"] == sid)
+        assert d["shot_beat"] == a["shot_beat"] and d["status"] == "V9.3 已裁定"
+        assert d["suspense_text"] != a["old_text"]
 
 
 def test_v9_ep3_ledger_contract_covers_both_modes():
@@ -1335,7 +1345,9 @@ def test_v9_titles_audit_passes_for_all_three_episodes():
     assert doc["check_passed"] and not doc["problems"]
     assert doc["counts"] == {"subtitles": 90, "cards": 9, "nameplates": 23,
                              "suspense": 12, "shots": 90}
-    assert len(doc["known_issues"]) == 2
+    assert not doc["known_issues"]  # V9.3 86/88 错位已裁定
+    assert {d["id"] for d in doc["resolved_issues"]} == {"86", "88"}
+    assert doc["per_episode"]["3"]["resolved"] == 2
 
 
 def test_v9_titles_renderer_supports_suspense_layer():
@@ -1346,3 +1358,37 @@ def test_v9_titles_renderer_supports_suspense_layer():
     assert "V92_CFG" in src   # 配置路径参数化，可切三集
     assert (Path("tools") / "v8_6_remote" / "titles.py").exists()  # 未删旧执行器
     assert not (Path("tools") / "v9_titles_renderer.py").exists()  # 不造重复执行器
+
+
+def test_v9_ep3_probe_review_and_conclusion():
+    """第3集 5 镜探针的复核脚本、结论档与 V9.3 裁定证据闭环。"""
+    src = (Path("tools") / "v9_ep3_probe_review.py").read_text(encoding="utf-8")
+    assert "IDS = ['61', '63', '85', '88', '90']" in src
+    assert "v9e3frames" in src and "mechanism_coverage" in src
+    doc = json.loads((Path("docs") / "assets" /
+                      "风云决-V9-第三集五镜探针结论.json").read_text(encoding="utf-8"))
+    assert doc["prefix"] == "FYJ9E3" and doc["probe_ids"] == ["61", "63", "85", "88", "90"]
+    assert set(doc["observations"]) == {"61", "63", "85", "88", "90"}
+    assert len(doc["conclusion"]) > 100
+    assert doc["v93_suspense_ruling_verification"]["status"].startswith("画面证据支持")
+    m = doc["metrics"]
+    assert set(m) == {"61", "63", "85", "88", "90"}
+    # 63 与 39 B 版同形态：前半动、后半静；90 全程最静
+    assert m["63"]["first_half"] > m["63"]["second_half"] * 1.5
+    assert m["90"]["mean"] == min(x["mean"] for x in m.values())
+    assert m["88"]["half_sec"][0] > 15  # 一次性落剑
+    assert (Path("docs") / "assets" /
+            "风云决-V9-第三集五镜探针-4帧接触表.jpg").exists()
+    assert (Path("docs") / "assets" /
+            "风云决-V9-第三集五镜探针-逐镜放大核图.jpg").exists()
+
+
+def test_v9_120s_cuts_timeline_is_balanced():
+    cuts = json.loads((Path("templates") / "fengyunjue_v9_120s_cuts.json").read_text(
+        encoding="utf-8"))
+    assert len(cuts) == 90 and abs(sum(c["dur"] for c in cuts) - 120.0) < 1e-6
+    for ep, (a, b) in enumerate([(0, 30), (30, 60), (60, 90)], 1):
+        seg = cuts[a:b]
+        assert len(seg) == 30 and abs(sum(c["dur"] for c in seg) - 40.0) < 1e-6
+        assert seg[0]["id"] == "%02d" % ((ep - 1) * 30 + 1)
+        assert seg[-1]["id"] == "%02d" % (ep * 30)
