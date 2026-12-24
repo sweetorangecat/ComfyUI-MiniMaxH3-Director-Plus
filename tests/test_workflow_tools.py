@@ -1600,3 +1600,97 @@ def test_v9_longfilm_r2v_plan_contract():
     for key in ("MiniMaxH3ContextWindows", "TimelineDirector", "PrefixStream",
                 "split_conds_to_windows", "0.44.0", "0.48.0", "1467"):
         assert key in doc
+
+
+def test_v9_longfilm_workflow_contract():
+    """61s 主链路化：可 /prompt 提交的 API 工作流 + 区间提示词契约。"""
+    import importlib.util
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parent.parent
+    tool = root / "tools" / "v9_longfilm_build_workflow.py"
+    spec = importlib.util.spec_from_file_location("v9_longfilm_build_workflow_under_test", tool)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    wf_path = root / "docs" / "assets" / "风云决-V9-61s主链路化-R2V工作流.json"
+    pr_path = root / "docs" / "assets" / "风云决-V9-61s主链路化-区间提示词.json"
+    plan_path = root / "docs" / "assets" / "风云决-V9-61s主链路化-R2V执行计划.json"
+    wf = json.loads(wf_path.read_text(encoding="utf-8"))
+    prompts = json.loads(pr_path.read_text(encoding="utf-8"))
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+
+    assert len(wf) == 29 and len(prompts["intervals"]) == len(plan["windows"]) == 5
+    assert not m.validate_workflow(wf, plan, prompts["intervals"],
+                                   prompts["ref_images"], prompts["ref_audios"])
+
+    # ContextWindows 契约
+    cw = wf["4"]["inputs"]
+    assert cw["context_length"] == 362 and cw["context_overlap"] == 39
+    assert cw["split_conds_to_windows"] is True and cw["fuse_method"] == "pyramid"
+    assert cw["sequential_steps"] == 0 and cw["carry_frames"] == 5
+
+    # 官方硬约束：每区间同一套参考，且输入名是 autogrow 展开名（带点号、0-based）
+    r2v = [v for v in wf.values() if v["class_type"] == "MiniMaxH3ReferenceToVideo"]
+    assert len(r2v) == 5
+    assert len([v for v in wf.values() if v["class_type"] == "ConditioningCombine"]) == 4
+    for n in r2v:
+        i = n["inputs"]
+        assert i["length"] == 1467 and i["width"] == 1344 and i["height"] == 768
+        assert [k for k in i if k.startswith("ref_images.ref_image_")] == [
+            "ref_images.ref_image_0", "ref_images.ref_image_1", "ref_images.ref_image_2"]
+        assert [k for k in i if k.startswith("ref_audios.ref_audio_")] == [
+            "ref_audios.ref_audio_0"]
+        assert "<Picture 1>" in i["prompt"] and "OVERLAP" in i["prompt"]
+        assert "ref_image_1" not in i            # 不得误用 1-based 简名
+    # 低显存 patch 链在 ContextWindows 之前
+    assert wf["2"]["class_type"] == "MiniMaxLowVRAMAttention"
+    assert wf["3"]["class_type"] == "MiniMaxChunkFeedForward"
+    assert cw["model"] == ["3", 0]
+    # 采样 latent 取首个 R2V 的 LATENT 输出
+    assert wf["304"]["inputs"]["latent_image"] == ["100", 1]
+    assert wf["307"]["inputs"]["fps"] == 24.0
+
+    # 区间提示词：帧序连续、无碎片、长度受控
+    for it, w in zip(prompts["intervals"], plan["windows"]):
+        assert it["window_start"] == w["start"] and it["window_end"] == w["end"]
+        assert it["beat_count"] >= 3 and it["beat_count"] <= m.MAX_BEATS_PER_INTERVAL
+        assert 3000 <= len(it["prompt"]) <= 6000
+        assert it["overlap_frames"] == 39
+        frames = [tuple(int(x) for x in b.split("-")) for b in it["beat_frames"]]
+        assert frames == sorted(frames)
+        assert all(b - a >= 17 for a, b in frames)
+
+    # 坏工作流必须被拒绝
+    broken = json.loads(json.dumps(wf))
+    del broken["102"]["inputs"]["ref_images.ref_image_1"]
+    assert m.validate_workflow(broken, plan, prompts["intervals"],
+                               prompts["ref_images"], prompts["ref_audios"])
+
+    # 低显存降档回归：context_length=124 -> 17 窗口，节点 ID 分区不得撞车
+    spec2 = importlib.util.spec_from_file_location(
+        "v9_longfilm_r2v_plan_for_downscale",
+        root / "tools" / "v9_longfilm_r2v_plan.py")
+    pm = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(pm)
+    low = json.loads(json.dumps(plan))
+    low["context_length"] = 124
+    low["windows"] = pm.context_windows(low["length"], 124, 39)
+    low["intervals"] = [dict(plan["intervals"][0], index=i)
+                        for i in range(len(low["windows"]))]
+    story = json.loads((root / "templates" / "u61_longfilm_apex.json").read_text(encoding="utf-8"))
+    low_wf, low_prompts = m.build_workflow(low, story, prompts["ref_images"],
+                                          prompts["ref_audios"])
+    assert not m.validate_workflow(low_wf, low, low_prompts,
+                                   prompts["ref_images"], prompts["ref_audios"])
+    assert len([v for v in low_wf.values()
+                if v["class_type"] == "MiniMaxH3ReferenceToVideo"]) == 17
+    assert len(low_wf) == len(set(low_wf)) == 29 + 12 + 12
+
+    r = subprocess.run([sys.executable, str(tool), "--check", str(wf_path)],
+                       cwd=str(root), capture_output=True, text=True)
+    assert r.returncode == 0 and "PASS" in r.stdout
+    doc = (root / "docs" / "风云决-V9-61s主链路化-工作流装配与提示词方案.md").read_text(encoding="utf-8")
+    for key in ("ref_images.ref_image_0", "split_conds_to_windows", "window_prompt_plan",
+                "不承诺一次成片", "MiniMaxLowVRAMAttention", "1467", "0.48.2"):
+        assert key in doc
