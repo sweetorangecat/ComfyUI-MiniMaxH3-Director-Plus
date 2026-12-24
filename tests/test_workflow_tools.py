@@ -1544,3 +1544,59 @@ def test_v9_ep3_release_verification_passed():
               "风云决-V9-第三集40s成片-关键镜放大核图.jpg",
               "风云决-V9-第三集40s成片-预览640.mp4"):
         assert (Path("docs") / "assets" / p).exists()
+
+
+def test_v9_longfilm_r2v_plan_contract():
+    """61s 档位主链路化：R2V + ContextWindows 执行计划的静态与运行时契约。"""
+    import importlib.util
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parent.parent
+    tool = root / "tools" / "v9_longfilm_r2v_plan.py"
+    spec = importlib.util.spec_from_file_location("v9_longfilm_r2v_plan_under_test", tool)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    # 17k+5 网格：现有 1464 可见帧不合法，新链路须取 1467
+    assert not m.is_h3_frame_grid(1464)
+    assert m.nearest_h3_length(1464) == 1467
+    assert m.is_h3_frame_grid(1467) and m.is_h3_frame_grid(362) and m.is_h3_frame_grid(39)
+
+    plan_path = (root / "docs" / "assets" /
+                 "风云决-V9-61s主链路化-R2V执行计划.json")
+    assert plan_path.exists()
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    assert not m.validate_plan(plan)
+    # 权威计划可由故事模板现场重建（不依赖被 gitignore 的 output/）
+    rebuilt = m.build_plan(root / "templates" / "u61_longfilm_apex.json", 3, 1)
+    assert not m.validate_plan(rebuilt)
+    assert rebuilt["length"] == plan["length"]
+    assert [w["start"] for w in rebuilt["windows"]] == \
+        [w["start"] for w in plan["windows"]]
+    assert plan["length"] == 1467 and len(plan["windows"]) == 5
+    assert len(plan["intervals"]) == len(plan["windows"])
+    assert [w["start"] for w in plan["windows"]] == [0, 323, 646, 969, 1292]
+    assert plan["context_windows_node"] == "MiniMaxH3ContextWindows"
+    assert plan["split_conds_to_windows"] is True
+    assert plan["conditioning_combine"] == "ConditioningCombine"
+    # 每个区间都必须接同一套参考（官方 #17425 的硬约束）
+    assert all(len(i["ref_images"]) == 3 and len(i["ref_audios"]) == 1
+               for i in plan["intervals"])
+    assert plan["audio_two_pass"]["pass2"]["relation"] == "reference"
+    assert plan["resolution_1080p"]["postprocess"] == "Minimax H3 Latent Upscaler (3D)"
+
+    # 坏计划必须被拒绝
+    broken = json.loads(json.dumps(plan))
+    broken["intervals"][2]["ref_images"] = []
+    assert m.validate_plan(broken)
+    broken = json.loads(json.dumps(plan))
+    broken["length"] = 1464
+    assert m.validate_plan(broken)
+
+    r = subprocess.run([sys.executable, str(tool), "--check", str(plan_path)],
+                       cwd=str(root), capture_output=True, text=True)
+    assert r.returncode == 0 and "PASS" in r.stdout
+    doc = (root / "docs" / "风云决-V9-61s长片档位主链路化优化方案.md").read_text(encoding="utf-8")
+    for key in ("MiniMaxH3ContextWindows", "TimelineDirector", "PrefixStream",
+                "split_conds_to_windows", "0.44.0", "0.48.0", "1467"):
+        assert key in doc
