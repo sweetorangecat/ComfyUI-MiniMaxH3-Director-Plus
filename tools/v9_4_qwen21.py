@@ -216,6 +216,8 @@ def main():
                     help='v3「真实电影截帧」口径：换 REAL_V3_ANCHOR 并 lint 拒绝好看词')
     ap.add_argument('--prefix-dir', default=None,
                     help='SaveImage 输出子目录，默认 V94QW21')
+    ap.add_argument('--anchor-file', default=None,
+                    help='JSON {key: anchor} 按变体覆盖风格锚点；用于同一人物多种画风试片')
     args = ap.parse_args()
 
     bible = json.loads(BIBLE.read_text(encoding='utf-8'))
@@ -224,10 +226,11 @@ def main():
         prompts.update(SLEEVE_OVERRIDE)
     if args.prompt_file:
         prompts.update(json.loads(Path(args.prompt_file).read_text(encoding='utf-8')))
-    anchor = REAL_V3_ANCHOR if args.real else bible['style_anchor']
+    default_anchor = REAL_V3_ANCHOR if args.real else bible['style_anchor']
+    anchors = json.loads(Path(args.anchor_file).read_text(encoding='utf-8')) if args.anchor_file else {}
     keys = [k.strip() for k in args.keys.split(',') if k.strip()]
     steps = 4 if args.turbo else args.steps
-    payloads = {k: build(k, prompts[k], anchor, args.turbo, steps,
+    payloads = {k: build(k, prompts[k], anchors.get(k, default_anchor), args.turbo, steps,
                          prefix=((args.prefix_dir or 'V94QW21') + '/' + k) if args.prefix_dir else None,
                          landscape=args.landscape, seed_shift=args.seed_shift)
                 for k in keys}
