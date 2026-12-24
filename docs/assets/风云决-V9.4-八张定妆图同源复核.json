@@ -1,6 +1,6 @@
 {
  "title": "风云决·群侠 V9.4 八张定妆图同源重制复核（3 P0 + 5 P1）",
- "trigger": "用户 12-23「郭靖杨过 黄蓉都很奇怪」→ V9.3 不同源诊断 → V9.4 原创人物 P0 重制 → 用户「断臂还漏出来有点过分了」→ 空袖不裸露定案 → 用户「确定好杨过被砍的手臂 / 郭靖不像主角」→ 原著核实为右臂、查出 en4 手袖同侧矛盾并回退本地 B 版；顾长弓换主角版 heroC → 用户「人物更呆了」→ 改「动作进行中的一瞬」动态口径（第四轮），三张全部换成动态版并全部回到 Qwen 2.1 同源通道 → 用户「太假了」→ v3 真实电影截帧口径（第五轮，--real 锚点 + 去好看词 lint），三批 8 张后定案 v3C / v3B / v3C → 用户「这哥这么老？」「没必要一直拿着弓」→ v4 萧断雁年轻化 v4B、顾长弓去弓 v4 → 用户「继续」→ 剩余 5 张按同一 --real 锚点补齐，八张全同源 → 用户「你能换一种风格不」→ 三张风格试片 → 用户「继续」→ 自主选 C 清透冷冽，八张全量重出并重部署（第六/七轮）",
+ "trigger": "用户 12-23「郭靖杨过 黄蓉都很奇怪」→ V9.3 不同源诊断 → V9.4 原创人物 P0 重制 → 用户「断臂还漏出来有点过分了」→ 空袖不裸露定案 → 用户「确定好杨过被砍的手臂 / 郭靖不像主角」→ 原著核实为右臂、查出 en4 手袖同侧矛盾并回退本地 B 版；顾长弓换主角版 heroC → 用户「人物更呆了」→ 改「动作进行中的一瞬」动态口径（第四轮），三张全部换成动态版并全部回到 Qwen 2.1 同源通道 → 用户「太假了」→ v3 真实电影截帧口径（第五轮，--real 锚点 + 去好看词 lint），三批 8 张后定案 v3C / v3B / v3C → 用户「这哥这么老？」「没必要一直拿着弓」→ v4 萧断雁年轻化 v4B、顾长弓去弓 v4 → 用户「继续」→ 剩余 5 张按同一 --real 锚点补齐，八张全同源 → 用户「你能换一种风格不」→ 三张风格试片 → 用户「继续」→ 自主选 C 清透冷冽，八张全量重出并重部署（第六/七轮）→ 用户「杨过断断臂太长了吧」「怎么特么变外国人了」→ 萧断雁单条返修：短空袖贴肩收口 + 东亚骨相 + 中式交领袍（V94QW35/36，第八轮），定案 ss7",
  "asset_dir": "docs/assets/V9.4原创群侠定妆/",
  "format": "1344x768 JPG q95，与 docs/assets/V4群侠定妆/ 逐张同尺寸同格式，文件名按 REF2VA key 可直接替换",
  "style_note": "八张共用 C 清透冷冽锚点（templates/fengyunjue_v9_4_style_c_anchors.json，唯一源为 fengyunjue_v9_4_style_probe_anchors.json 的 red__styleC）：高端数字电影武侠剧照、冷调晨雾光、青灰与淡金分离、织物与发丝锐利细节、颧骨与肩缘一道窄冷轮廓光、脸部清透均匀受光、现代宽银幕构图配虚化石拱门、淡淡水雾。这是 12-24 用户「你能换一种风格不」后从 REAL_V3_ANCHOR（1990s 港片 35mm 灰褐低饱和、硬阴天半脸压暗、毛孔灰土旧衣）整体换轨的结果；八条人物提示词同步去脏词（templates/fengyunjue_v9_4_style_c_prompts.json），但完整保留服装色块、道具与历史返修成果。服务端通道仍固定相同 UNET/CLIP/VAE、相同 seed 体系与相同 1344x768 latent 尺寸；载荷用 tools/v9_4_qwen21.py 的 --anchor-file 按变体注入锚点。",
@@ -24,6 +24,7 @@
   "stiff_caveat": "旧口径 front-facing clear full face + looking at camera 会让全员站桩瞪镜（用户 12-23「人物更呆了」）；STYLE_ANCHOR v2 改为 mid-action + 表情动作，并在两个 lint 里禁收 looking at camera / held perfectly still 等静止句式",
   "real_caveat": "用户 12-23「太假了」：v2 的 high-key soft light + face clearly lit + 半笑/狡黠笑把三张拉回磨皮棚拍海报。v3 在 tools/v9_4_qwen21.py 加 --real：换 REAL_V3_ANCHOR，正向写明 film grain / pores / 灰土汗 / 旧衣磨边 / 不笑不看镜头，并新增 BEAUTY 词表 lint 拒收 half-smile 等「好看词」；--prefix-dir 区分批次。三批编号 267–274",
   "style_c_caveat": "用户 12-24「你能换一种风格不」→ 先出三张同人物/同 seed/只换锚点的风格试片（A 锦绣暖金 / B 水墨宣纸朱砂 / C 清透冷冽），用户「继续」后自主选 C 全量落地。tools/v9_4_qwen21.py 新增 --anchor-file（JSON {变体key: anchor} 按变体覆盖锚点），历史 FORBIDDEN / STIFF / BEAUTY lint 一条未放宽；B 因是绘画风、REF2VA 撕裂风险高未选，A 因接近磨皮影棚海报未选，两个锚点文件仍保留可随时切换",
+  "face_caveat": "用户 12-24「怎么特么变外国人了」：短空袖返修重摇 seed 后相貌漂移成深目高鼻的西方面孔，ss2 多出头巾、ss5 直接成短袖黑 T 恤白人男模。cfg=1.0 下 negative 无效，东亚骨相 + 中式交领袍 + 禁项全部写进正向，tools/v9_4_qwen21.py 新增 FACE_PHRASES 对 black 强制（east asian face / low straight nose bridge / dark almond-shaped eyes / no caucasian face / no turban / no modern t-shirt / chinese robes with a cross collar）；历史 FORBIDDEN / STIFF / BEAUTY / COVER_PHRASES 一条未放宽",
   "transfer": "tools/rscp.exp（-P 24312 直连）实测可用，1.9MB 图片约 0.3s；早期 rput_b64/rget_large 分块不再是首选",
   "batches": [
    {
@@ -120,6 +121,16 @@
     "ids": "298–305",
     "label": "C 口径全量八张（V94QW34）",
     "result": "用户「继续」→ 选 C，八条提示词去脏词后一次全通过，无返修；已覆盖本地 8 张 JPG、重传 input/、重出接触表"
+   },
+   {
+    "ids": "306–310",
+    "label": "短空袖五变体（V94QW35）",
+    "result": "用户「杨过断断臂太长了吧」→ 删「折团结入腰带」改贴肩短袖；ss1 露小臂、ss2 头巾+剑横持、ss3 袖仍到肘、ss4 西化脸且空袖几乎不可见、ss5 短袖黑 T 恤白人男模，全部弃用"
+   },
+   {
+    "ids": "311–313",
+    "label": "东亚面孔 + 短空袖三变体（V94QW36）",
+    "result": "用户「怎么特么变外国人了」→ 补 East Asian face / low straight nose bridge / dark almond-shaped eyes + 中式交领袍 + no Caucasian face / no turban / no modern T-shirt，新增 FACE_PHRASES lint；ss7 定案（空袖贴肩收口、左手点地持剑），ss6 剑横持多横物、ss8 剑跑到身后各弃"
    }
   ],
   "unstable_case": "Qwen-Image 2.1 在 cfg=1.0 下有两类不稳定：①「缺失肢体」——截至 256 号 18 张尝试里只出现两臂齐全 / 裸露残端 / 手与空袖同侧；动态口径（v2C）后首次通过，v3 又复发一次（左肩露肉），补「长袖黑衫 + 左袖到腕」后 v3B 通过。②「手持道具结构」——背后的弓连三轮都画成弯树枝或木棍，改成手持长弓才立住；纸帖不写「墨字」就是白条。结论：道具宁写「拿在手里 + 具体可验特征」，不要写「背在身后 + 弦松弛」。"
@@ -166,6 +177,15 @@
    "anchor": "templates/fengyunjue_v9_4_style_c_anchors.json",
    "prompts": "templates/fengyunjue_v9_4_style_c_prompts.json"
   },
+  "short_sleeve_redeploy": {
+   "at": "2026-12-24 15:22 (+0800)",
+   "trigger": "用户「杨过断断臂太长了吧」+「怎么特么变外国人了」",
+   "backup": "/root/v94_input_backup_20261224_3/（本轮替换前的 C 口径八张，cp -p）",
+   "batch": "V94QW35 五张 + V94QW36 三张，编号 306–313；定案 V94QW36/black__ss7（seed_shift=487）",
+   "changed": "仅 yangguo_v4.jpg 一张；其余七张 input/ 文件与 md5 未动",
+   "verification": "服务器 PIL 转 1344x768 JPG q95；本地/远端 md5 一致 7ed3ff7f826b98cca003d08644a47fe7；与 _3 备份 cmp CHANGED；接触表用服务器 PIL 读部署后 input/ 重生成（1792x620）",
+   "prompts": "templates/fengyunjue_v9_4_black_short_sleeve_prompts.json（八条变体）；定案写回 templates/fengyunjue_v9_4_style_c_prompts.json 的 black__c"
+  },
   "not_done": "未重跑任何 REF2VA 镜头、未重新生成成片、未动任何 .miora 工作稿"
  },
  "portraits": [
@@ -198,20 +218,27 @@
    "file": "yangguo_v4.jpg",
    "replaces": "杨过",
    "priority": "P0",
-   "generation": "服务端 Qwen-Image 2.1 C 清透冷冽口径 black__c_00001_.png（1344x768 横图，seed_shift=97）→ JPG q95；以 v4B 定案为底去脏词，完整保留防裸露六条硬约束（lint 强制）与「右臂缺失提前到服装句前」",
+   "generation": "服务端 Qwen-Image 2.1 C 清透冷冽口径 V94QW36/black__ss7_00001_.png（1344x768 横图，seed_shift=487）→ JPG q95；用户「杨过断断臂太长了吧」→ 空袖由「折团结入腰带」改为贴肩收口止于上臂高处、clean sealed cloth cuff；用户「怎么特么变外国人了」→ 补东亚骨相与中式交领袍及 no Caucasian face 等禁项。防裸露六条硬约束（COVER_PHRASES lint 强制）与「右臂缺失提前到服装句前」完整保留；提示词见 templates/fengyunjue_v9_4_black_short_sleeve_prompts.json 的 black__ss7，并写回 templates/fengyunjue_v9_4_style_c_prompts.json 的 black__c",
    "checks": {
-    "面部清晰可辨": "PASS：二十七八岁硬朗脸、颧骨清楚、轻胡茬，侧身回头看观者，眼神收紧不笑",
+    "面部清晰可辨": "PASS：东亚面孔（细长黑眼、低直鼻梁、平顺面部），二十七八岁硬朗脸、颧骨清楚、轻胡茬，侧身回头看观者，眼神收紧不笑；无高鼻深目、无西方面孔",
     "同源光色": "PASS：冷调晨雾逆光、青灰淡金、发丝与肩缘窄轮廓光、石拱门虚化，与另七张同源",
-    "色块与造型": "PASS：玄黑长袖劲装；画面左（人物右）空袖折团结入腰带，右肩与右躯干全由黑衣覆盖，无裸肩、无裸露皮肤、无断臂残端、无伤口；左臂完整黑袖到腕",
+    "色块与造型": "PASS：玄黑交领长袖劲装、布腰带；短空袖贴肩收口、止于上臂高处、袖口封闭（no hanging sleeve / no cloth knot at the belt），无长垂布条与腰带布结；右肩与右躯干全由黑衣覆盖，无裸肩、无裸露皮肤、无断臂残端、无伤口；左臂完整黑袖到腕",
     "兵刃一致": "PASS：左手（画面右）单持厚背钝剑、剑尖朝下拖地；背后无鞘无横物",
-    "左右手逻辑": "PASS：空袖在画面左、握剑手在画面右，分居身体两侧，读得出「右臂空、左手持剑」",
+    "左右手逻辑": "PASS：短空袖在画面左、握剑手在画面右，分居身体两侧，读得出「右臂空、左手持剑」",
     "动态与神情": "PASS：三分之四侧身回头、长发与衣摆被风掀起、剑尖向后拖，抿嘴不摆拍",
-    "禁用项": "PASS：无 3D/CG 塑料感、无第二人、无第二根长杆、无裸露"
+    "东亚面孔": "PASS：东亚骨相与中式交领袍，无头巾、无短袖黑 T 恤、无白人男模化（FACE_PHRASES lint 强制）",
+    "禁用项": "PASS：无 3D/CG 塑料感、无第二人、无第二根长杆、无裸露、无高鼻深目、无头巾"
    },
-   "old_problem": "历史：本地 A/B 版、Qwen en2–en4、LA/LB/M1–M4/Q1–Q4 共 20+ 张里反复出现两臂齐全 / 裸露残端 / 手袖同侧；v4B 起靠「右臂缺失提前 + 六条防裸露正向约束」稳定通过",
-   "verdict": "采用（Qwen 2.1 C 清透冷冽口径 __c）",
+   "old_problem": "历史：本地 A/B 版、Qwen en2–en4、LA/LB/M1–M4/Q1–Q4 共 20+ 张里反复出现两臂齐全 / 裸露残端 / 手袖同侧；v4B 起靠「右臂缺失提前 + 六条防裸露正向约束」稳定通过；C 口径 V94QW34 的「空袖折团结入腰带」被用户点名「断臂太长」，V94QW35 五张短袖变体又漂成深目高鼻的西方面孔（ss2 头巾、ss5 短袖黑 T 恤白人男模），V94QW36 补东亚骨相 + 中式交领袍后 ss7 定案",
+   "verdict": "采用（Qwen 2.1 C 清透冷冽口径，短空袖 + 东亚骨相定案 black__ss7）",
    "rejected_candidates": [
-    "本轮 C 口径一次通过，无弃用候选；历史弃用见 qwen21_channel.batches"
+    "V94QW35/black__ss1 短袖露小臂皮肤，违反防裸露，弃",
+    "V94QW35/black__ss2 多出头巾、剑横持、脸偏西域，弃",
+    "V94QW35/black__ss3 袖长仍到肘、西化骨相，弃",
+    "V94QW35/black__ss4 深目高鼻西化脸、空袖几乎不可见，弃",
+    "V94QW35/black__ss5 金棕发蓝灰眼白人男模 + 短袖黑 T 恤，弃",
+    "V94QW36/black__ss6 剑横持且左端多横物、袖口像七分袖，弃",
+    "V94QW36/black__ss8 剑跑到身后、右手空垂，违反左手持剑，弃"
    ]
   },
   {
@@ -351,7 +378,7 @@
   {
    "id": "I1",
    "level": "P1",
-   "text": "萧断雁空袖属「可辨但需细看」的符号强度：v2C 以布带束袖于腰侧、无裸露、剑在左手侧，但不如裸肩版直白；若镜头里仍看不出断袖，在镜头层补一次「空袖束腰」特写，不得靠裸露残端强化",
+   "text": "萧断雁空袖属「可辨但需细看」的符号强度：现定案为短空袖贴肩收口、止于上臂高处，比旧版「折团结入腰带」更不易一眼看出断袖，但符合用户「断臂太长」的要求；若镜头里读不出断袖，在镜头层补一次「空袖收口」特写或衣襟摆动，不得靠裸露残端或加长空袖强化",
    "owner": "画面层"
   },
   {
@@ -391,6 +418,12 @@
    "owner": "后期层"
   },
   {
+   "id": "I10",
+   "level": "P2",
+   "text": "本轮只返修萧断雁一张：C 口径其余七张未重出、仍为 V94QW34 的 __c 图；任何后续单条返修或全量重出都必须沿用 FACE_PHRASES lint（东亚骨相 + 中式服装禁项）与短空袖禁项，避免重摇 seed 后再度漂成西方面孔或长袖",
+   "owner": "资产层"
+  },
+  {
    "id": "I9",
    "level": "P2",
    "text": "风格换轨已闭环：用户「你能换一种风格不」→ 三张试片（A/B/C）→ 用户「继续」→ 自主选 C 清透冷冽，八张全量重出并部署。A 锦绣暖金与 B 水墨宣纸朱砂的锚点仍保留在 templates/fengyunjue_v9_4_style_probe_anchors.json，一句话即可切换；B 若被选中须先做单镜 REF2VA 验证（绘画风参考图驱动写实视频有撕裂风险）",
@@ -405,7 +438,9 @@
   "5. [未做] 按 90 镜剧本 cast_pictures 的 63 镜分批重跑 REF2VA（萧断雁 17 / 白疏桐 16 / 苏绛衣 11 最重）",
   "6. [已完成 12-24 11:26] 用户「换一种风格」→ 三张风格试片 → 自主选 C 清透冷冽 → 八条提示词去脏词 → 全量重出八张 → 备份 _2 → 重传 input/（md5 一致、cmp 全 CHANGED）→ 重出接触表",
   "7. [未做] 按 90 镜剧本 cast_pictures 的 63 镜分批重跑 REF2VA（萧断雁 17 / 白疏桐 16 / 苏绛衣 11 最重）",
-  "8. [未做] 出逐镜接触表确认空袖、弓、双辫、道具与人脸稳定度，再决定成片是否重装配"
+  "8. [未做] 出逐镜接触表确认空袖、弓、双辫、道具与人脸稳定度，再决定成片是否重装配",
+  "9. [已完成 12-24 15:22] 用户「断臂太长」「变外国人」→ V94QW35/36 八张变体 → 备份 _3 → ss7 定案 → 只换 yangguo_v4.jpg（md5 一致、cmp CHANGED）→ 重出接触表；FACE_PHRASES lint 与 C 主提示词 black__c 同步",
+  "10. [未做] 按 90 镜剧本 cast_pictures 的 63 镜分批重跑 REF2VA 并出逐镜接触表（同第 5/7 步，仍未开始）"
  ],
  "boundary": "已替换服务器 8 张参考图（有备份、有 md5 校验、有接触表）；零 REF2VA 重跑、零视频生成、未动 .miora 工作稿",
  "self_check": {
@@ -426,6 +461,10 @@
   "contact_sheet_verified": true,
   "both_hands_lint": true,
   "style_c_deployed": true,
-  "eight_all_passed_first_try": true
+  "eight_all_passed_first_try": true,
+  "black_short_sleeve": true,
+  "east_asian_face_lint": true,
+  "face_caveat_recorded": true,
+  "black_redeployed": true
  }
 }

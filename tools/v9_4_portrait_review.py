@@ -84,23 +84,39 @@ PORTRAITS = [
     dict(
         key='black', name='萧断雁', title='断袖孤剑', file='yangguo_v4.jpg',
         replaces='杨过', priority='P0',
-        generation='服务端 Qwen-Image 2.1 C 清透冷冽口径 black__c_00001_.png'
-                   '（1344x768 横图，seed_shift=97）→ JPG q95；以 v4B 定案为底去脏词，'
-                   '完整保留防裸露六条硬约束（lint 强制）与「右臂缺失提前到服装句前」',
+        generation='服务端 Qwen-Image 2.1 C 清透冷冽口径 V94QW36/black__ss7_00001_.png'
+                   '（1344x768 横图，seed_shift=487）→ JPG q95；用户「杨过断断臂太长了吧」→ '
+                   '空袖由「折团结入腰带」改为贴肩收口止于上臂高处、clean sealed cloth cuff；'
+                   '用户「怎么特么变外国人了」→ 补东亚骨相与中式交领袍及 no Caucasian face 等禁项。'
+                   '防裸露六条硬约束（COVER_PHRASES lint 强制）与「右臂缺失提前到服装句前」完整保留；'
+                   '提示词见 templates/fengyunjue_v9_4_black_short_sleeve_prompts.json 的 black__ss7，'
+                   '并写回 templates/fengyunjue_v9_4_style_c_prompts.json 的 black__c',
         checks={
-            '面部清晰可辨': 'PASS：二十七八岁硬朗脸、颧骨清楚、轻胡茬，侧身回头看观者，眼神收紧不笑',
+            '面部清晰可辨': 'PASS：东亚面孔（细长黑眼、低直鼻梁、平顺面部），二十七八岁硬朗脸、颧骨清楚、'
+                          '轻胡茬，侧身回头看观者，眼神收紧不笑；无高鼻深目、无西方面孔',
             '同源光色': 'PASS：冷调晨雾逆光、青灰淡金、发丝与肩缘窄轮廓光、石拱门虚化，与另七张同源',
-            '色块与造型': 'PASS：玄黑长袖劲装；画面左（人物右）空袖折团结入腰带，右肩与右躯干全由黑衣覆盖，'
-                          '无裸肩、无裸露皮肤、无断臂残端、无伤口；左臂完整黑袖到腕',
+            '色块与造型': 'PASS：玄黑交领长袖劲装、布腰带；短空袖贴肩收口、止于上臂高处、袖口封闭'
+                          '（no hanging sleeve / no cloth knot at the belt），无长垂布条与腰带布结；'
+                          '右肩与右躯干全由黑衣覆盖，无裸肩、无裸露皮肤、无断臂残端、无伤口；左臂完整黑袖到腕',
             '兵刃一致': 'PASS：左手（画面右）单持厚背钝剑、剑尖朝下拖地；背后无鞘无横物',
-            '左右手逻辑': 'PASS：空袖在画面左、握剑手在画面右，分居身体两侧，读得出「右臂空、左手持剑」',
+            '左右手逻辑': 'PASS：短空袖在画面左、握剑手在画面右，分居身体两侧，读得出「右臂空、左手持剑」',
             '动态与神情': 'PASS：三分之四侧身回头、长发与衣摆被风掀起、剑尖向后拖，抿嘴不摆拍',
-            '禁用项': 'PASS：无 3D/CG 塑料感、无第二人、无第二根长杆、无裸露',
+            '东亚面孔': 'PASS：东亚骨相与中式交领袍，无头巾、无短袖黑 T 恤、无白人男模化（FACE_PHRASES lint 强制）',
+            '禁用项': 'PASS：无 3D/CG 塑料感、无第二人、无第二根长杆、无裸露、无高鼻深目、无头巾',
         },
         old_problem='历史：本地 A/B 版、Qwen en2–en4、LA/LB/M1–M4/Q1–Q4 共 20+ 张里反复出现'
-                    '两臂齐全 / 裸露残端 / 手袖同侧；v4B 起靠「右臂缺失提前 + 六条防裸露正向约束」稳定通过',
-        verdict='采用（Qwen 2.1 C 清透冷冽口径 __c）',
-        rejected_candidates=['本轮 C 口径一次通过，无弃用候选；历史弃用见 qwen21_channel.batches'],
+                    '两臂齐全 / 裸露残端 / 手袖同侧；v4B 起靠「右臂缺失提前 + 六条防裸露正向约束」稳定通过；'
+                    'C 口径 V94QW34 的「空袖折团结入腰带」被用户点名「断臂太长」，'
+                    'V94QW35 五张短袖变体又漂成深目高鼻的西方面孔（ss2 头巾、ss5 短袖黑 T 恤白人男模），'
+                    'V94QW36 补东亚骨相 + 中式交领袍后 ss7 定案',
+        verdict='采用（Qwen 2.1 C 清透冷冽口径，短空袖 + 东亚骨相定案 black__ss7）',
+        rejected_candidates=['V94QW35/black__ss1 短袖露小臂皮肤，违反防裸露，弃',
+                             'V94QW35/black__ss2 多出头巾、剑横持、脸偏西域，弃',
+                             'V94QW35/black__ss3 袖长仍到肘、西化骨相，弃',
+                             'V94QW35/black__ss4 深目高鼻西化脸、空袖几乎不可见，弃',
+                             'V94QW35/black__ss5 金棕发蓝灰眼白人男模 + 短袖黑 T 恤，弃',
+                             'V94QW36/black__ss6 剑横持且左端多横物、袖口像七分袖，弃',
+                             'V94QW36/black__ss8 剑跑到身后、右手空垂，违反左手持剑，弃'],
     ),
     dict(
         key='huangrong', name='叶灵绡', title='双鬟', file='huangrong_v4.jpg',
@@ -263,6 +279,12 @@ QWEN21_CHANNEL = {
                      'tools/v9_4_qwen21.py 新增 --anchor-file（JSON {变体key: anchor} 按变体覆盖锚点），'
                      '历史 FORBIDDEN / STIFF / BEAUTY lint 一条未放宽；B 因是绘画风、REF2VA 撕裂风险高未选，'
                      'A 因接近磨皮影棚海报未选，两个锚点文件仍保留可随时切换',
+    'face_caveat': '用户 12-24「怎么特么变外国人了」：短空袖返修重摇 seed 后相貌漂移成深目高鼻的西方面孔，'
+                   'ss2 多出头巾、ss5 直接成短袖黑 T 恤白人男模。cfg=1.0 下 negative 无效，'
+                   '东亚骨相 + 中式交领袍 + 禁项全部写进正向，tools/v9_4_qwen21.py 新增 FACE_PHRASES '
+                   '对 black 强制（east asian face / low straight nose bridge / dark almond-shaped eyes / '
+                   'no caucasian face / no turban / no modern t-shirt / chinese robes with a cross collar）；'
+                   '历史 FORBIDDEN / STIFF / BEAUTY / COVER_PHRASES 一条未放宽',
     'transfer': 'tools/rscp.exp（-P 24312 直连）实测可用，1.9MB 图片约 0.3s；'
                 '早期 rput_b64/rget_large 分块不再是首选',
     'batches': [
@@ -289,6 +311,8 @@ QWEN21_CHANNEL = {
         {'ids': '293–294', 'label': '谢行舟 v5C（V94QW32）', 'result': '收窄剑形（沿大腿朝下、尖近膝）+ 下巴微抬 + 目光清亮，通过并采用；已重传 3 张到 input/ 并重出接触表'},
         {'ids': '295–297', 'label': '风格试片（V94QW33）', 'result': '同人物/同 seed/只换锚点：A 锦绣暖金 / B 水墨宣纸朱砂 / C 清透冷冽；三联对比图落地'},
         {'ids': '298–305', 'label': 'C 口径全量八张（V94QW34）', 'result': '用户「继续」→ 选 C，八条提示词去脏词后一次全通过，无返修；已覆盖本地 8 张 JPG、重传 input/、重出接触表'},
+        {'ids': '306–310', 'label': '短空袖五变体（V94QW35）', 'result': '用户「杨过断断臂太长了吧」→ 删「折团结入腰带」改贴肩短袖；ss1 露小臂、ss2 头巾+剑横持、ss3 袖仍到肘、ss4 西化脸且空袖几乎不可见、ss5 短袖黑 T 恤白人男模，全部弃用'},
+        {'ids': '311–313', 'label': '东亚面孔 + 短空袖三变体（V94QW36）', 'result': '用户「怎么特么变外国人了」→ 补 East Asian face / low straight nose bridge / dark almond-shaped eyes + 中式交领袍 + no Caucasian face / no turban / no modern T-shirt，新增 FACE_PHRASES lint；ss7 定案（空袖贴肩收口、左手点地持剑），ss6 剑横持多横物、ss8 剑跑到身后各弃'},
     ],
     'unstable_case': 'Qwen-Image 2.1 在 cfg=1.0 下有两类不稳定：①「缺失肢体」——截至 256 号 18 张尝试里只出现'
                      '两臂齐全 / 裸露残端 / 手与空袖同侧；动态口径（v2C）后首次通过，v3 又复发一次（左肩露肉），'
@@ -299,9 +323,10 @@ QWEN21_CHANNEL = {
 
 OPEN_ITEMS = [
     dict(id='I1', level='P1',
-         text='萧断雁空袖属「可辨但需细看」的符号强度：v2C 以布带束袖于腰侧、无裸露、剑在左手侧，'
-              '但不如裸肩版直白；若镜头里仍看不出断袖，在镜头层补一次「空袖束腰」特写，'
-              '不得靠裸露残端强化',
+         text='萧断雁空袖属「可辨但需细看」的符号强度：现定案为短空袖贴肩收口、止于上臂高处，'
+              '比旧版「折团结入腰带」更不易一眼看出断袖，但符合用户「断臂太长」的要求；'
+              '若镜头里读不出断袖，在镜头层补一次「空袖收口」特写或衣襟摆动，'
+              '不得靠裸露残端或加长空袖强化',
          owner='画面层'),
     dict(id='I3', level='P0',
          text='参考图已替换（12-24 09:28），但**未重跑任何 REF2VA 镜头、未重新生成成片**：'
@@ -333,6 +358,11 @@ OPEN_ITEMS = [
               '「只重跑 13/17/21/28/34/49/50/55 八个镜头」；其中萧断雁 17 镜、白疏桐 16 镜、'
               '苏绛衣 11 镜最重。重跑需分批排期，别按旧清单只跑八镜',
          owner='后期层'),
+    dict(id='I10', level='P2',
+         text='本轮只返修萧断雁一张：C 口径其余七张未重出、仍为 V94QW34 的 __c 图；'
+              '任何后续单条返修或全量重出都必须沿用 FACE_PHRASES lint（东亚骨相 + 中式服装禁项）'
+              '与短空袖禁项，避免重摇 seed 后再度漂成西方面孔或长袖',
+         owner='资产层'),
     dict(id='I9', level='P2',
          text='风格换轨已闭环：用户「你能换一种风格不」→ 三张试片（A/B/C）→ 用户「继续」→ '
               '自主选 C 清透冷冽，八张全量重出并部署。A 锦绣暖金与 B 水墨宣纸朱砂的锚点仍保留在 '
@@ -366,6 +396,15 @@ DEPLOYMENT = {
                                         '8 张均 1344x768 JPG q95；接触表用服务器 PIL 读部署后 input/ 重生成',
                          'anchor': 'templates/fengyunjue_v9_4_style_c_anchors.json',
                          'prompts': 'templates/fengyunjue_v9_4_style_c_prompts.json'},
+    'short_sleeve_redeploy': {'at': '2026-12-24 15:22 (+0800)',
+        'trigger': '用户「杨过断断臂太长了吧」+「怎么特么变外国人了」',
+        'backup': '/root/v94_input_backup_20261224_3/（本轮替换前的 C 口径八张，cp -p）',
+        'batch': 'V94QW35 五张 + V94QW36 三张，编号 306–313；定案 V94QW36/black__ss7（seed_shift=487）',
+        'changed': '仅 yangguo_v4.jpg 一张；其余七张 input/ 文件与 md5 未动',
+        'verification': '服务器 PIL 转 1344x768 JPG q95；本地/远端 md5 一致 7ed3ff7f826b98cca003d08644a47fe7；'
+                        '与 _3 备份 cmp CHANGED；接触表用服务器 PIL 读部署后 input/ 重生成（1792x620）',
+        'prompts': 'templates/fengyunjue_v9_4_black_short_sleeve_prompts.json（八条变体）；'
+                   '定案写回 templates/fengyunjue_v9_4_style_c_prompts.json 的 black__c'},
     'not_done': '未重跑任何 REF2VA 镜头、未重新生成成片、未动任何 .miora 工作稿',
 }
 
@@ -379,6 +418,10 @@ DEPLOY_STEPS = [
        '八条提示词去脏词 → 全量重出八张 → 备份 _2 → 重传 input/（md5 一致、cmp 全 CHANGED）→ 重出接触表',
     '7. [未做] 按 90 镜剧本 cast_pictures 的 63 镜分批重跑 REF2VA（萧断雁 17 / 白疏桐 16 / 苏绛衣 11 最重）',
     '8. [未做] 出逐镜接触表确认空袖、弓、双辫、道具与人脸稳定度，再决定成片是否重装配',
+    '9. [已完成 12-24 15:22] 用户「断臂太长」「变外国人」→ V94QW35/36 八张变体 → 备份 _3 → '
+       'ss7 定案 → 只换 yangguo_v4.jpg（md5 一致、cmp CHANGED）→ 重出接触表；'
+       'FACE_PHRASES lint 与 C 主提示词 black__c 同步',
+    '10. [未做] 按 90 镜剧本 cast_pictures 的 63 镜分批重跑 REF2VA 并出逐镜接触表（同第 5/7 步，仍未开始）',
 ]
 
 
@@ -441,6 +484,20 @@ def lint():
         for p in cast['portrait_prompts']:
             if w in p['prompt'].lower():
                 errs.append(f"{p['name']} 定妆提示词仍含僵硬句式 {w}")
+    # 12-24 用户「杨过断断臂太长了吧」「怎么特么变外国人了」：
+    # C 口径定案提示词必须含短空袖与东亚面孔约束，防止下次全量重出回退。
+    c_prompts = json.loads((ROOT / 'templates' / 'fengyunjue_v9_4_style_c_prompts.json')
+                           .read_text(encoding='utf-8'))
+    bp = c_prompts.get('black__c', '').lower()
+    for phrase in ('east asian face', 'low straight nose bridge', 'no caucasian face',
+                   'no turban', 'no modern t-shirt', 'clean sealed cloth cuff',
+                   'no hanging sleeve', 'no cloth knot at the belt'):
+        if phrase not in bp:
+            errs.append(f'C 口径 black__c 提示词缺短空袖/东亚面孔约束 {phrase}')
+    if '短空袖' not in black['checks'].get('色块与造型', ''):
+        errs.append('萧断雁复核记录缺「短空袖」结论')
+    if '东亚' not in black['checks'].get('东亚面孔', ''):
+        errs.append('萧断雁复核记录缺「东亚面孔」结论')
     return errs
 
 
@@ -462,7 +519,9 @@ def main():
                    '三批 8 张后定案 v3C / v3B / v3C → 用户「这哥这么老？」「没必要一直拿着弓」→ '
                    'v4 萧断雁年轻化 v4B、顾长弓去弓 v4 → 用户「继续」→ 剩余 5 张按同一 --real 锚点补齐，'
                    '八张全同源 → 用户「你能换一种风格不」→ 三张风格试片 → '
-                   '用户「继续」→ 自主选 C 清透冷冽，八张全量重出并重部署（第六/七轮）',
+                   '用户「继续」→ 自主选 C 清透冷冽，八张全量重出并重部署（第六/七轮）→ '
+                   '用户「杨过断断臂太长了吧」「怎么特么变外国人了」→ 萧断雁单条返修：'
+                   '短空袖贴肩收口 + 东亚骨相 + 中式交领袍（V94QW35/36，第八轮），定案 ss7',
         'asset_dir': 'docs/assets/V9.4原创群侠定妆/',
         'format': '1344x768 JPG q95，与 docs/assets/V4群侠定妆/ 逐张同尺寸同格式，'
                   '文件名按 REF2VA key 可直接替换',
@@ -487,14 +546,19 @@ def main():
                        'contact_sheet_verified': True,
                        'both_hands_lint': True,
                        'style_c_deployed': True,
-                       'eight_all_passed_first_try': True},
+                       'eight_all_passed_first_try': True,
+                       'black_short_sleeve': True,
+                       'east_asian_face_lint': True,
+                       'face_caveat_recorded': True,
+                       'black_redeployed': True},
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('PASS 八张定妆图复核：', ', '.join(f"{p['name']}({p['key']})" for p in PORTRAITS))
     print('PASS 尺寸 1344x768 / key 映射 / 设定册一致 / 弃用版已清出目录')
-    print('PASS 八张全部 Qwen 2.1 同源横图 C 清透冷冽口径（八张 __c 一次通过，无返修）')
-    print('PASS 萧断雁空袖在画面左、左手持剑在画面右（原著杨过断右臂口径），无裸肩无残端')
-    print('边界：C 口径 8 张已部署 input/（有 _2 备份+md5+接触表）；未重跑镜头、未生成视频')
+    print('PASS 八张 C 口径同源横图；其中萧断雁为 12-24 15:22 短空袖 + 东亚骨相单条返修定案')
+    print('PASS 萧断雁短空袖贴肩收口在画面左、左手持剑在画面右（原著杨过断右臂口径），无裸肩无残端')
+    print('PASS 东亚骨相 + 中式交领袍（FACE_PHRASES lint），无头巾 / 无西方面孔 / 无短袖黑 T 恤')
+    print('边界：C 口径 8 张已部署 input/（_2 全量备份、_3 单条返修前备份 + md5 + 接触表）；未重跑镜头、未生成视频')
     print('产出：', OUT.relative_to(ROOT))
 
 

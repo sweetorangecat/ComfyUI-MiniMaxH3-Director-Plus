@@ -533,16 +533,26 @@ def main():
             ],
             'review': 'docs/assets/风云决-V9.4-八张定妆图同源复核.json',
             'status': '8 张全部同源重制完成（3 P0 + 5 P1），12-24 换轨为 Qwen-Image 2.1 C 清透冷冽口径'
-                      '（冷调晨雾 + 虚化石拱门，八张共用背景），已覆盖部署到 /root/ComfyUI/input/',
+                      '（冷调晨雾 + 虚化石拱门，八张共用背景），已覆盖部署到 /root/ComfyUI/input/；'
+                      '12-24 15:22 萧断雁单条返修为短空袖贴肩收口 + 东亚骨相 + 中式交领袍，其余七张未动',
             'style': {'anchor': 'templates/fengyunjue_v9_4_style_c_anchors.json',
                       'prompts': 'templates/fengyunjue_v9_4_style_c_prompts.json',
+                      'black_short_sleeve_variants': 'templates/fengyunjue_v9_4_black_short_sleeve_prompts.json',
                       'probe': 'docs/assets/风云决-V9.4-风格试片三联对比.jpg',
                       'supersedes': 'REAL_V3_ANCHOR（1990s 港片 35mm 灰褐低饱和 --real 口径）'},
             'deployed': {'at': '2026-12-24 11:26', 'backup': '/root/v94_input_backup_20261224_2/',
                          'earlier_backup': '/root/v94_input_backup_20261224/',
                          'batch': 'V94QW34，编号 298–305，八条一次通过无返修',
                          'contact_sheet': 'docs/assets/风云决-V9.4-八张同源参考图接触表.jpg',
-                         'verification': '8 张 md5 与本地一致、与 _2 备份逐张 CHANGED、远端均 1344x768'},
+                         'verification': '8 张 md5 与本地一致、与 _2 备份逐张 CHANGED、远端均 1344x768',
+                         'incremental': {
+                             'at': '2026-12-24 15:22', 'file': 'yangguo_v4.jpg',
+                             'trigger': '用户「杨过断断臂太长了吧」「怎么特么变外国人了」',
+                             'backup': '/root/v94_input_backup_20261224_3/',
+                             'batch': 'V94QW36/black__ss7（编号 311–313 之一，seed_shift=487）',
+                             'change': '萧断雁短空袖贴肩收口 + 东亚骨相 + 中式交领袍；'
+                                       'FACE_PHRASES lint 已加入 tools/v9_4_qwen21.py',
+                             'verification': '本地/远端 md5 一致、与 _3 备份 CHANGED、接触表重出；其余七张未动'}},
             'not_deployed': '8 张参考图已替换，但未重跑任何 REF2VA 镜头、未重新生成成片；'
                             '90 镜中 63 镜挂 cast_pictures，需分批重跑',
         },

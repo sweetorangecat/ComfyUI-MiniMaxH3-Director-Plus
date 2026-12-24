@@ -51,6 +51,15 @@ COVER_PHRASES = ('fully covered by black cloth', 'no bare shoulder',
                  'on the viewer left side there is only the empty sleeve',
                  'held only in his left hand')
 
+# 12-24 用户「怎么特么变外国人了」：短空袖返修重摇 seed 后相貌漂移成深目高鼻的
+# 西方面孔（ss2 还多出一顶头巾、ss5 直接成了短袖黑 T 恤的白人男模）。cfg=1.0 下
+# negative 无效，东亚骨相 + 中式交领袍 + 禁项一律写进正向，并用 lint 强制。
+FACE_PHRASES = ('east asian face', 'low straight nose bridge',
+                'dark almond-shaped eyes', 'no high nose bridge',
+                'no deep-set eyes', 'no caucasian face',
+                'no turban', 'no modern t-shirt',
+                'chinese robes with a cross collar')
+
 # 每位一个固定 seed，保证同源重制可复现；与 H3 镜头的 seed 体系互不干扰
 SEEDS = {
     'red': 881234101, 'white': 881234102, 'black': 881234103, 'taoist': 881234104,
@@ -184,6 +193,9 @@ def lint(payloads: dict, bible: dict, landscape: bool = False,
             for phrase in COVER_PHRASES:
                 if phrase not in pr:
                     errs.append(f'{key} 断袖正向提示词缺防裸露约束 {phrase}')
+            for phrase in FACE_PHRASES:
+                if phrase not in pr:
+                    errs.append(f'{key} 正向提示词缺东亚面孔/中式服装约束 {phrase}')
         want_latent = ['8', 0] if landscape else ['4', 2]
         if p['5']['inputs']['latent_image'] != want_latent:
             errs.append(f'{key} latent_image 接线不符合 landscape={landscape}')
