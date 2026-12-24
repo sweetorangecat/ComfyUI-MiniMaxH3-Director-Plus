@@ -532,8 +532,13 @@ def main():
                 dict(key='qiaofeng', name='雷破山', file='qiaofeng_v4.jpg', replaces='乔峰', priority='P1'),
             ],
             'review': 'docs/assets/风云决-V9.4-八张定妆图同源复核.json',
-            'status': '8 张全部同源重制完成（3 P0 + 5 P1），同为 Qwen-Image 2.1 --real 真实电影截帧口径',
-            'not_deployed': '本轮未替换服务器 /root/ComfyUI/input/，未重跑任何 REF2VA 镜头',
+            'status': '8 张全部同源重制完成（3 P0 + 5 P1），同为 Qwen-Image 2.1 --real 真实电影截帧口径；'
+                      '12-24 已覆盖部署到 /root/ComfyUI/input/',
+            'deployed': {'at': '2026-12-24 09:28', 'backup': '/root/v94_input_backup_20261224/',
+                         'contact_sheet': 'docs/assets/风云决-V9.4-八张同源参考图接触表.jpg',
+                         'verification': '8 张 md5 与本地一致、与备份逐张 CHANGED、远端均 1344x768'},
+            'not_deployed': '8 张参考图已替换，但未重跑任何 REF2VA 镜头、未重新生成成片；'
+                            '90 镜中 63 镜挂 cast_pictures，需分批重跑',
         },
         'coverage_audit': {
             'scope': 'templates/fengyunjue_*.json 历史档旧名出现次数（排除本轮 V9.4 自产档；只报告，不实际应用）',

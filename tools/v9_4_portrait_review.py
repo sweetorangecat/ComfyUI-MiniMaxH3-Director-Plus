@@ -28,6 +28,10 @@
          REAL_V3_ANCHOR，只改 red 一条：去凶相组合、改骨相线条、补 rim light、松高髻；
          三变体（284–286）中 v5A 正面度最高，采用。
 
+  第九轮 用户「继续」→ 队列已清空（running 0 / pending 0），P0 阻碍解除：
+         备份 input/ 旧 8 张 → 覆盖为本地 8 张 --real 图 → md5 逐张校验 →
+         服务器用 PIL 直接读 input/ 出八张接触表。未重跑镜头、未生成视频。
+
 当前八张全部为 Qwen-Image 2.1 同源横图，且全部为 v3 真实电影截帧口径。
 
 本编译器只做资产复核与机器可读记录：
@@ -351,17 +355,19 @@ OPEN_ITEMS = [
               '不得靠裸露残端强化',
          owner='画面层'),
     dict(id='I3', level='P0',
-         text='本轮未替换服务器 /root/ComfyUI/input/ 的 3 个同名文件，也未重跑任何 REF2VA 镜头；'
-              '并行会话正装配 EP3 与 120s，替换参考图会改变已排队任务的锁脸输入',
+         text='参考图已替换（12-24 09:28），但**未重跑任何 REF2VA 镜头、未重新生成成片**：'
+              'input/ 的锁脸输入与已交付成片不一致。队列 running 0 / pending 0，'
+              '并行会话无 EP3 / 120s 进程在跑，可随时重跑；旧图已备份在 /root/v94_input_backup_20261224/',
          owner='后期层'),
     dict(id='I4', level='P2',
          text='Qwen-Image 2.1 在 cfg=1.0 下负面约束弱，后续出图必须沿用'
               '「正向写禁项 + lint 强制」的做法，不能只依赖 negative_prompt',
          owner='通道层'),
     dict(id='I5', level='P2',
-         text='v3 三张比 v2 更侧、更不看镜头（顾长弓看画外、萧断雁回头、叶灵绡斜眸），'
-              'REF2VA 锁脸对正面角度依赖更强；替换 input/ 后须先出接触表确认'
-              '13/17/21/28/34/49/50/55 等镜头里人脸是否稳定可认，若漂移则退回一版正面度更高的补充参考',
+         text='v3/v4 八张普遍比 v2 更侧、更不看镜头（顾长弓看画外、萧断雁回头、叶灵绡斜眸、'
+              '云忘机看侧前、苏绛衣正面度最高），REF2VA 锁脸对正面角度依赖更强；'
+              '八张全替换后 90 镜里有 63 镜挂 cast_pictures（67 个引用），'
+              '重跑后须出接触表逐镜确认空袖、弓、双辫、道具与人脸稳定度',
          owner='画面层'),
     dict(id='I6', level='P1',
          text='P1 五张用户已点名一张：苏绛衣 red__v4 因凶相被判「东方真丑啊」，已由 v5A 返修。'
@@ -373,14 +379,39 @@ OPEN_ITEMS = [
               '存在弓弦/弓臂画崩（历史「长枪弯弓」）的风险；13/49/50/34/26 等镜头须在提示词里写清'
               '「侧身拉满至颊边、弓弦绷直、不放箭」并逐镜检查接触表',
          owner='镜头层'),
+    dict(id='I8', level='P1',
+         text='八张全替换后受影响镜头是 63/90（67 个 cast_pictures 引用），远大于旧口径的'
+              '「只重跑 13/17/21/28/34/49/50/55 八个镜头」；其中萧断雁 17 镜、白疏桐 16 镜、'
+              '苏绛衣 11 镜最重。重跑需分批排期，别按旧清单只跑八镜',
+         owner='后期层'),
 ]
 
+DEPLOYMENT = {
+    'at': '2026-12-24 09:28 (+0800)',
+    'trigger': '用户「继续」；服务器 6006 队列 running 0 / pending 0，无 EP3 / 120s 生成进程',
+    'backup': '/root/v94_input_backup_20261224/（8 张旧 *_v4.jpg，cp -p 保时间戳）',
+    'target': '/root/ComfyUI/input/',
+    'files': ['guojing_v4.jpg', 'yangguo_v4.jpg', 'huangrong_v4.jpg', 'dongfang_v4.jpg',
+             'zhangsanfeng_v4.jpg', 'xiaolongnv_v4.jpg', 'linghuchong_v4.jpg', 'qiaofeng_v4.jpg'],
+    'verification': '8 张 md5 与本地 docs/assets/V9.4原创群侠定妆/ 逐张一致；'
+                   '与备份逐张 cmp 全部 CHANGED；远端 file 全部 1344x768 JPEG baseline',
+    'contact_sheet': 'docs/assets/风云决-V9.4-八张同源参考图接触表.jpg'
+                     '（服务器 PIL 直接读已部署 input/ 拼 4x2，1792x620）',
+    'shot_impact': {'shots_with_cast_pictures': 63, 'total_shots': 90, 'refs': 67,
+                    'by_key': {'guojing': 5, 'black': 17, 'huangrong': 3, 'red': 11,
+                               'taoist': 6, 'white': 16, 'linghuchong': 5, 'qiaofeng': 4}},
+    'not_done': '未重跑任何 REF2VA 镜头、未重新生成成片、未动任何 .miora 工作稿',
+}
+
 DEPLOY_STEPS = [
-    '1. 等并行会话的 EP3 / 120s 装配完成、队列清空',
-    '2. 用 tools/rscp.exp 把 3 张 jpg 上传到 /root/ComfyUI/input/，覆盖同名 guojing_v4.jpg / yangguo_v4.jpg / huangrong_v4.jpg',
-    '3. 只重跑受影响的 13/17/21/28/34/49/50/55 等挂这 3 个 key 的镜头（不需要全量 90 镜）',
-    '4. 出接触表逐镜目视确认空袖、弓、双辫与人脸稳定度后，再决定是否把剩余 5 张也同源重制',
+    '1. [已完成] 等并行会话的 EP3 / 120s 装配完成、队列清空（12-24 实测 running 0 / pending 0）',
+    '2. [已完成] 备份 /root/ComfyUI/input/ 旧 8 张到 /root/v94_input_backup_20261224/',
+    '3. [已完成] 用 tools/rscp.exp 把 8 张 jpg 覆盖上传，md5 与本地逐张一致、与备份逐张 CHANGED',
+    '4. [已完成] 出八张同源参考图接触表（服务器 PIL 直接读部署后的 input/），目视确认口径统一',
+    '5. [未做] 按 90 镜剧本 cast_pictures 的 63 镜分批重跑 REF2VA（萧断雁 17 / 白疏桐 16 / 苏绛衣 11 最重）',
+    '6. [未做] 出逐镜接触表确认空袖、弓、双辫、道具与人脸稳定度，再决定成片是否重装配',
 ]
+
 
 
 def dims(path: Path):
@@ -465,11 +496,12 @@ def main():
         'style_note': STYLE_NOTE,
         'baseline': BASELINE,
         'qwen21_channel': QWEN21_CHANNEL,
+        'deployment': DEPLOYMENT,
         'portraits': PORTRAITS,
         'open_items': OPEN_ITEMS,
         'deploy_steps': DEPLOY_STEPS,
-        'boundary': '零服务器参考图替换、零 REF2VA 重跑、零视频生成；'
-                    '本轮只出本地资产、服务端出图与复核记录',
+        'boundary': '已替换服务器 8 张参考图（有备份、有 md5 校验、有接触表）；'
+                    '零 REF2VA 重跑、零视频生成、未动 .miora 工作稿',
         'self_check': {'passed': True, 'errors': [], 'count': len(PORTRAITS),
                        'expected_size': list(EXPECTED),
                        'no_exposed_stump': True,
@@ -477,14 +509,16 @@ def main():
                        'real_v3': True,
                        'no_bow_in_portrait': True,
                        'eight_same_source': True,
-                       'red_v5_no_scowl': True},
+                       'red_v5_no_scowl': True,
+                       'input_deployed': True,
+                       'contact_sheet_verified': True},
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('PASS 八张定妆图复核：', ', '.join(f"{p['name']}({p['key']})" for p in PORTRAITS))
     print('PASS 尺寸 1344x768 / key 映射 / 设定册一致 / 弃用版已清出目录')
     print('PASS 八张全部 Qwen 2.1 同源横图 v3 真实电影截帧版（P0: v4/v4B/v3C；P1: v5A/v4B/v4/v4/v4）')
     print('PASS 萧断雁空袖在画面左、左手持剑在画面右（原著杨过断右臂口径），无裸肩无残端')
-    print('边界：未替换服务器 input/，未重跑镜头；8 张仅在本地资产目录就绪')
+    print('边界：8 张已部署 input/（有备份+md5+接触表）；未重跑镜头、未生成视频')
     print('产出：', OUT.relative_to(ROOT))
 
 
