@@ -1,0 +1,538 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax/fasth3_omniref_8step_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "_meta": {
+   "title": "UNETLoader"
+  }
+ },
+ "2": {
+  "class_type": "MiniMaxLowVRAMAttention",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "head_chunks": 4
+  },
+  "_meta": {
+   "title": "MiniMaxLowVRAMAttention"
+  }
+ },
+ "3": {
+  "class_type": "MiniMaxChunkFeedForward",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "chunks": 2,
+   "seq_threshold": 4096
+  },
+  "_meta": {
+   "title": "MiniMaxChunkFeedForward"
+  }
+ },
+ "4": {
+  "class_type": "MiniMaxH3ContextWindows",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "context_length": 362,
+   "context_overlap": 39,
+   "fuse_method": "pyramid",
+   "freenoise": true,
+   "split_conds_to_windows": true,
+   "sequential_steps": 0,
+   "carry_frames": 5
+  },
+  "_meta": {
+   "title": "MiniMaxH3ContextWindows"
+  }
+ },
+ "5": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+   "type": "minimax",
+   "device": "default"
+  },
+  "_meta": {
+   "title": "CLIPLoader"
+  }
+ },
+ "6": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "7": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "10": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "linghuchong_v4.jpg"
+  },
+  "_meta": {
+   "title": "LoadImage"
+  }
+ },
+ "11": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "qiaofeng_v4.jpg"
+  },
+  "_meta": {
+   "title": "LoadImage"
+  }
+ },
+ "12": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "rainpass1212_Gate_f1_f1596de7.png"
+  },
+  "_meta": {
+   "title": "LoadImage"
+  }
+ },
+ "13": {
+  "class_type": "LoadAudio",
+  "inputs": {
+   "audio": "ep01meal_dub_guide_00_8c5b4327b0ed.wav"
+  },
+  "_meta": {
+   "title": "LoadAudio"
+  }
+ },
+ "100": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "5",
+    0
+   ],
+   "prompt": "[Interval 1/5 | frames 0-362 of 1467 | ONE continuous camera path, no hard cut]\nPhotoreal live-action cinema, 35mm film, fast shutter with crisp short motion blur, no smeared frames, no painterly look. A rain-lashed stone stairway of a mountain gate at night: cold blue moonlight through the gate arch behind, two warm amber paper lanterns on a wooden pillar, wet reflective stone steps with standing water, a waist-high stone railing, a hanging bamboo screen, one thick wooden pillar. ONLY two adult men exist in the entire film and nothing else enters: A is a lean man in a black short jacket and dark trousers, holding a short dao with a visible nick in the blade edge; B is a slightly broader man in an ochre-red short tunic and dark trousers, bare-handed. Faces, bodies, hair, clothing and weapons never change for the whole film.\nREFERENCE BINDING (repeat in every interval): <Picture 1>, <Picture 2> fix the two fighters' faces, builds and costumes; <Picture 3> fixes the mountain-gate environment; <Audio 1> supplies the voice/timbre/rhythm baseline. Keep the SAME two men, the same nicked dao, the same two paper lanterns and the same rain-lashed stone stairway across every window; identity, costume and props never reset. A stays on frame left and B on frame right.\nSTATE AT INTERVAL START: Frame zero is already mid-exchange: A's nicked dao is halfway through a horizontal cut and B's left forearm is already rising to meet the blade path. Both men are leaning forward with boots already moving on the wet stone, one arm's length apart, A on frame left, B on frame right.\nCAMERA: One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera opens in a side medium two-shot tracking laterally along the blade path at waist height, eases down into a slight low angle as the elbow lands, then pushes in fast to a tight insert on the hands and the notched blade,\nACTION BEATS IN THIS WINDOW:\n - [frames 0-54] A's nicked dao is already halfway through a horizontal cut at B's ribs; B slams his left forearm into the blade path and the edge scrapes along the bracer,\n - [frames 54-108] From the clinch B snaps a short right elbow up into A's lower ribs. A's torso folds sharply to his right, his breath punches out,\n - [frames 108-162] A rebounds off the pillar and whips the nicked dao upward at B's leading forearm. B snatches the arm back so the blade only opens the sleeve: a strip of ochre cloth flips away and lands in the standin ...\n - [frames 162-216] A explodes straight in with a thrust; B whips sideways off the point and simultaneously lands a low sweeping kick on A's front shin.\n - [frames 216-270] A's forward stumble does not stop: he drops his head and drives his shoulder into B's sternum, and the two men slide together DOWN two whole wet steps, heels skidding,\n - [frames 270-324] During the slide B clamps both hands on A's dao wrist and wrenches it outward. The nicked dao leaves A's grip, spins once and buries itself in the wooden pillar with a heavy CLANG,\nSTATE TO HAND OVER: The dao is embedded in the wooden pillar and no longer in any hand; both men are bare-handed and one half-step apart on the second step down; A has taken a fist to the cheek and a kick to the belly; both lanterns still hang; B holds the initiative.\nSOUND: Steel scrape on a bracer, one low body thud, a wet boot skid, a rip of cloth, a sharp shin crack.; A long wet skid down two steps, a heavy wooden CLANG, a crisp cheek impact, a dull belly thud, water sheeting off the rail.\nOVERALL SOUNDSCAPE: Continuous heavy night rain on wet stone, water running down the steps, boot soles scraping and splashing in standing water, cloth strain, short hard breaths. Every contact has its own synchronous sound: a bright steel scrape, a low dull body thud, a sharp crack of forearm on forearm, a wet slap of a body hitting water, a wooden CLANG when the dao strikes the pillar,\nNON-DIEGETIC MUSIC: None. No score at all; only diegetic rain, impact sounds, footsteps in water, cloth and breath.\nOVERLAP: this window shares 39 frames with the neighbouring window(s); the shared frames must depict the SAME action, body positions and prop states, not a repeated or restarted beat.\nCONTINUITY: visible motion continues at the last frame; no freeze, no held pose, no cut, no reset of props or costume.",
+   "width": 1344,
+   "height": 768,
+   "length": 1467,
+   "ref_image_size": "match",
+   "vae": [
+    "6",
+    0
+   ],
+   "audio_vae": [
+    "7",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "10",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "11",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "12",
+    0
+   ],
+   "ref_audios.ref_audio_0": [
+    "13",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "MiniMaxH3ReferenceToVideo"
+  }
+ },
+ "101": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "5",
+    0
+   ],
+   "prompt": "[Interval 2/5 | frames 323-685 of 1467 | ONE continuous camera path, no hard cut]\nPhotoreal live-action cinema, 35mm film, fast shutter with crisp short motion blur, no smeared frames, no painterly look. A rain-lashed stone stairway of a mountain gate at night: cold blue moonlight through the gate arch behind, two warm amber paper lanterns on a wooden pillar, wet reflective stone steps with standing water, a waist-high stone railing, a hanging bamboo screen, one thick wooden pillar. ONLY two adult men exist in the entire film and nothing else enters: A is a lean man in a black short jacket and dark trousers, holding a short dao with a visible nick in the blade edge; B is a slightly broader man in an ochre-red short tunic and dark trousers, bare-handed. Faces, bodies, hair, clothing and weapons never change for the whole film.\nREFERENCE BINDING (repeat in every interval): <Picture 1>, <Picture 2> fix the two fighters' faces, builds and costumes; <Picture 3> fixes the mountain-gate environment; <Audio 1> supplies the voice/timbre/rhythm baseline. Keep the SAME two men, the same nicked dao, the same two paper lanterns and the same rain-lashed stone stairway across every window; identity, costume and props never reset. A stays on frame left and B on frame right.\nSTATE AT INTERVAL START: Both men are on the upper steps; A is still skidding forward off the swept shin, B is retreating under the shoulder pressure; the dao is in A's hand; both lanterns hang; the torn sleeve persists.\nCAMERA: One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera tracks DOWN the steps alongside the two sliding bodies in a side medium shot, then punches in hard to a tight two-hands insert for the wrist lock, holds a frontal medium two-shot for the short punch,\nACTION BEATS IN THIS WINDOW:\n - [frames 324-378] Bare-handed first exchange: A snaps a short straight punch into B's cheek. B's head whips to his left, his torso twists with it,\n - [frames 378-432] B answers with a front push-kick into A's belly. A folds at the waist, stumbles two full steps backwards with his boots ploughing two white furrows through the standing water,\n - [frames 432-486] A is already rebounding off the railing as this beat opens: he drives forward and plants a palm heel into B's shoulder socket.\n - [frames 486-540] B uses that rotation to spin a back elbow across A's jaw. A's head snaps backwards, his throat opens, his feet tangle for one beat,\n - [frames 540-594] A ducks under B's arm and drives his shoulder into B's hip. B loses his base, slams down seated in the standing water with a waist-high burst of spray,\n - [frames 594-648] Both men rise and contest the centre line at the same instant: their forearms crack together with one sharp report and each is pushed back half a step.\nSTATE TO HAND OVER: A has been knocked off his feet into the wooden pillar and is sitting on the step; BOTH lanterns are down on the wet stone and stay there; B is pressing in with clear initiative; A has seized a fallen rail pole and is sweeping it; dao still in pillar.\nSOUND: A long wet skid down two steps, a heavy wooden CLANG, a crisp cheek impact, a dull belly thud, water sheeting off the rail.; A wet lateral skid, a glancing jaw impact, a heavy seated water slam, one sharp forearm crack, two short breaths.;\nOVERALL SOUNDSCAPE: Continuous heavy night rain on wet stone, water running down the steps, boot soles scraping and splashing in standing water, cloth strain, short hard breaths. Every contact has its own synchronous sound: a bright steel scrape, a low dull body thud, a sharp crack of forearm on forearm, a wet slap of a body hitting water, a wooden CLANG when the dao strikes the pillar,\nNON-DIEGETIC MUSIC: None. No score at all; only diegetic rain, impact sounds, footsteps in water, cloth and breath.\nOVERLAP: this window shares 39 frames with the neighbouring window(s); the shared frames must depict the SAME action, body positions and prop states, not a repeated or restarted beat.\nCONTINUITY: visible motion continues at the last frame; no freeze, no held pose, no cut, no reset of props or costume.",
+   "width": 1344,
+   "height": 768,
+   "length": 1467,
+   "ref_image_size": "match",
+   "vae": [
+    "6",
+    0
+   ],
+   "audio_vae": [
+    "7",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "10",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "11",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "12",
+    0
+   ],
+   "ref_audios.ref_audio_0": [
+    "13",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "MiniMaxH3ReferenceToVideo"
+  }
+ },
+ "102": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "5",
+    0
+   ],
+   "prompt": "[Interval 3/5 | frames 646-1008 of 1467 | ONE continuous camera path, no hard cut]\nPhotoreal live-action cinema, 35mm film, fast shutter with crisp short motion blur, no smeared frames, no painterly look. A rain-lashed stone stairway of a mountain gate at night: cold blue moonlight through the gate arch behind, two warm amber paper lanterns on a wooden pillar, wet reflective stone steps with standing water, a waist-high stone railing, a hanging bamboo screen, one thick wooden pillar. ONLY two adult men exist in the entire film and nothing else enters: A is a lean man in a black short jacket and dark trousers, holding a short dao with a visible nick in the blade edge; B is a slightly broader man in an ochre-red short tunic and dark trousers, bare-handed. Faces, bodies, hair, clothing and weapons never change for the whole film.\nREFERENCE BINDING (repeat in every interval): <Picture 1>, <Picture 2> fix the two fighters' faces, builds and costumes; <Picture 3> fixes the mountain-gate environment; <Audio 1> supplies the voice/timbre/rhythm baseline. Keep the SAME two men, the same nicked dao, the same two paper lanterns and the same rain-lashed stone stairway across every window; identity, costume and props never reset. A stays on frame left and B on frame right.\nSTATE AT INTERVAL START: A is against the stone railing having taken the push-kick; B is two steps away pressing in; both bare-handed; dao still in the pillar; both lanterns hang; torn sleeve and fallen water persist.\nCAMERA: One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera drops to a low angle and tracks laterally with the two bodies crossing, arcs a quarter turn around their shoulders for the spinning elbow, dips slightly for the hip throw into water, then settles into a steady medium two-shot for the forearm clash.\nACTION BEATS IN THIS WINDOW:\n - [frames 648-702] B drops his shoulder, drives off his back boot and sends his whole weight forward in a low straight punch at A's lower ribs.\n - [frames 702-756] The fist lands solidly in A's lower ribs: the jacket caves in, A's torso folds hard to his right, both boots leave the stone by an inch and he is flung backwards into the wooden pillar.\n - [frames 756-810] A slides down the post and sits on the step with one hand braced on its foot, flinging rainwater out of his hair as he looks up.\n - [frames 810-864] A rolls out from under the pressure, snatches up the fallen rail pole and sweeps it at B's shins; B jumps it, and the pole cuts through the standing water and throws up a waist-high sheet of spray.\n - [frames 864-918] B lands and counters in the same motion: he plants one boot on the rail pole and drives a knee into A's shoulder. A's shoulder drops, his torso rocks backwards,\n - [frames 918-972] A is off one knee and already springing up: he drives his head into B's chest and the two men crash through the hanging bamboo screen together.\nSTATE TO HAND OVER: A has reversed the pressure, both men have crashed through the hanging bamboo screen, B has missed a knee to the face by one inch, and A is driving a palm heel toward B's jaw; lanterns still on the steps, bamboo slats scattered, dao still in pillar.\nSOUND: A wet lateral skid, a glancing jaw impact, a heavy seated water slam, one sharp forearm crack, two short breaths.; A brief drop to rain and breath, then one low rib thud, a heavy post shudder, two lantern hooks tearing, a ring of water, a whoosh of pole through water.;\nOVERALL SOUNDSCAPE: Continuous heavy night rain on wet stone, water running down the steps, boot soles scraping and splashing in standing water, cloth strain, short hard breaths. Every contact has its own synchronous sound: a bright steel scrape, a low dull body thud, a sharp crack of forearm on forearm, a wet slap of a body hitting water, a wooden CLANG when the dao strikes the pillar,\nNON-DIEGETIC MUSIC: None. No score at all; only diegetic rain, impact sounds, footsteps in water, cloth and breath.\nOVERLAP: this window shares 39 frames with the neighbouring window(s); the shared frames must depict the SAME action, body positions and prop states, not a repeated or restarted beat.\nCONTINUITY: visible motion continues at the last frame; no freeze, no held pose, no cut, no reset of props or costume.",
+   "width": 1344,
+   "height": 768,
+   "length": 1467,
+   "ref_image_size": "match",
+   "vae": [
+    "6",
+    0
+   ],
+   "audio_vae": [
+    "7",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "10",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "11",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "12",
+    0
+   ],
+   "ref_audios.ref_audio_0": [
+    "13",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "MiniMaxH3ReferenceToVideo"
+  }
+ },
+ "103": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "5",
+    0
+   ],
+   "prompt": "[Interval 4/5 | frames 969-1331 of 1467 | ONE continuous camera path, no hard cut]\nPhotoreal live-action cinema, 35mm film, fast shutter with crisp short motion blur, no smeared frames, no painterly look. A rain-lashed stone stairway of a mountain gate at night: cold blue moonlight through the gate arch behind, two warm amber paper lanterns on a wooden pillar, wet reflective stone steps with standing water, a waist-high stone railing, a hanging bamboo screen, one thick wooden pillar. ONLY two adult men exist in the entire film and nothing else enters: A is a lean man in a black short jacket and dark trousers, holding a short dao with a visible nick in the blade edge; B is a slightly broader man in an ochre-red short tunic and dark trousers, bare-handed. Faces, bodies, hair, clothing and weapons never change for the whole film.\nREFERENCE BINDING (repeat in every interval): <Picture 1>, <Picture 2> fix the two fighters' faces, builds and costumes; <Picture 3> fixes the mountain-gate environment; <Audio 1> supplies the voice/timbre/rhythm baseline. Keep the SAME two men, the same nicked dao, the same two paper lanterns and the same rain-lashed stone stairway across every window; identity, costume and props never reset. A stays on frame left and B on frame right.\nSTATE AT INTERVAL START: B has just landed from jumping the pole sweep; A is rising with the rail pole in hand; both lanterns lie on the steps; dao still in pillar; B holds the initiative.\nCAMERA: One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera settles at landing height to follow the pole, rises to a frontal medium shot that retreats ahead of the two charging bodies, tracks the cross-body slip laterally, then pushes into an extreme tight insert on A's palm heel and B's jaw.\nACTION BEATS IN THIS WINDOW:\n - [frames 972-1026] Before the slats settle, B clamps a hand on the back of A's neck and hauls it down while lifting a knee toward A's face. A slips his head aside in the last inch,\n - [frames 1026-1080] A sinks his hips, drives off the wet step and sends his right palm heel out on one straight line from his waist. B's jaw is moving into that line.\n - [frames 1080-1134] A's palm heel lands squarely on B's jaw. B's head snaps backwards, his neck drags his whole torso into a folding back-arch, both boots leave the stone completely,\n - [frames 1134-1188] B lands flat on his back in the standing water, a wide white sheet of spray rising past his knees, and slides one and a half body lengths before stopping;\n - [frames 1188-1242] B's hand drops back into the water and rings of ripples spread outward; he does NOT rise again. A stands two steps away with his chest heaving hard, rainwater running off his jaw in strings.\n - [frames 1242-1296] A eases half a step back and lets his hands hang; the nicked dao is still embedded in the pillar with rain striking fine spray off the steel, both fallen lanterns turn gently on the wet steps,\nSTATE TO HAND OVER: A is standing under the cold blue moonlight at the gate arch with rain still falling; B is still down at the lower edge of frame; dao still in pillar, lanterns still on steps, slats still scattered. Visible motion is still continuing in the final frame.\nSOUND: A boot on wood, a shoulder thud, a pole skidding, a crash of splitting bamboo, a near-miss knee whiff, a low gathering push.; One sharp jaw crack, a huge wet body splash, a long water slide, widening ripples, two hard breaths, steady rain on steel.;\nOVERALL SOUNDSCAPE: Continuous heavy night rain on wet stone, water running down the steps, boot soles scraping and splashing in standing water, cloth strain, short hard breaths. Every contact has its own synchronous sound: a bright steel scrape, a low dull body thud, a sharp crack of forearm on forearm, a wet slap of a body hitting water, a wooden CLANG when the dao strikes the pillar,\nNON-DIEGETIC MUSIC: None. No score at all; only diegetic rain, impact sounds, footsteps in water, cloth and breath.\nOVERLAP: this window shares 39 frames with the neighbouring window(s); the shared frames must depict the SAME action, body positions and prop states, not a repeated or restarted beat.\nCONTINUITY: visible motion continues at the last frame; no freeze, no held pose, no cut, no reset of props or costume.",
+   "width": 1344,
+   "height": 768,
+   "length": 1467,
+   "ref_image_size": "match",
+   "vae": [
+    "6",
+    0
+   ],
+   "audio_vae": [
+    "7",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "10",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "11",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "12",
+    0
+   ],
+   "ref_audios.ref_audio_0": [
+    "13",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "MiniMaxH3ReferenceToVideo"
+  }
+ },
+ "104": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "5",
+    0
+   ],
+   "prompt": "[Interval 5/5 | frames 1292-1467 of 1467 | ONE continuous camera path, no hard cut]\nPhotoreal live-action cinema, 35mm film, fast shutter with crisp short motion blur, no smeared frames, no painterly look. A rain-lashed stone stairway of a mountain gate at night: cold blue moonlight through the gate arch behind, two warm amber paper lanterns on a wooden pillar, wet reflective stone steps with standing water, a waist-high stone railing, a hanging bamboo screen, one thick wooden pillar. ONLY two adult men exist in the entire film and nothing else enters: A is a lean man in a black short jacket and dark trousers, holding a short dao with a visible nick in the blade edge; B is a slightly broader man in an ochre-red short tunic and dark trousers, bare-handed. Faces, bodies, hair, clothing and weapons never change for the whole film.\nREFERENCE BINDING (repeat in every interval): <Picture 1>, <Picture 2> fix the two fighters' faces, builds and costumes; <Picture 3> fixes the mountain-gate environment; <Audio 1> supplies the voice/timbre/rhythm baseline. Keep the SAME two men, the same nicked dao, the same two paper lanterns and the same rain-lashed stone stairway across every window; identity, costume and props never reset. A stays on frame left and B on frame right.\nSTATE AT INTERVAL START: A's palm heel is already travelling on a straight line toward B's jaw; both men are one arm's length apart among the scattered bamboo slats; lanterns lie on the steps; dao still in pillar.\nCAMERA: One continuous camera path with no hard cuts: the camera keeps travelling through the whole card, and every change of framing is achieved by a smooth push-in, pull-back, lateral track, low tilt, arc or slow rise, never a jump. A stays on frame left and B on frame right at all times. The camera holds an extreme tight insert on the palm and jaw for the contact, then pulls back fast in a full-body side view to follow B's fall through the water, rises gently into a high angle for the ripples and the heaving chest,\nACTION BEATS IN THIS WINDOW:\n - [frames 1296-1352] A turns and walks up the steps, each boot landing with a continuous wet splash. He passes the fallen B without stopping and without any victory gesture, only turning his head for one glance,\n - [frames 1352-1408] Rainwater runs down the embedded dao blade, one drop hanging at the nick in the edge before it falls; raindrops keep tapping rings into the water at the foot of the pillar and both fallen lanterns kee ...\n - [frames 1408-1464] A comes to a stop under the cold blue moonlight in the gate arch but does not lock into a pose: his shoulders keep rising and falling with his breath, his jacket hem keeps lifting in the night wind,\nSTATE TO HAND OVER: A is standing under the cold blue moonlight at the gate arch with rain still falling; B is still down at the lower edge of frame; dao still in pillar, lanterns still on steps, slats still scattered. Visible motion is still continuing in the final frame.\nSOUND: One sharp jaw crack, a huge wet body splash, a long water slide, widening ripples, two hard breaths, steady rain on steel.; Receding wet footsteps, steady rain, one drop falling from the blade, soft ripples, slow breathing.\nOVERALL SOUNDSCAPE: Continuous heavy night rain on wet stone, water running down the steps, boot soles scraping and splashing in standing water, cloth strain, short hard breaths. Every contact has its own synchronous sound: a bright steel scrape, a low dull body thud, a sharp crack of forearm on forearm, a wet slap of a body hitting water, a wooden CLANG when the dao strikes the pillar,\nNON-DIEGETIC MUSIC: None. No score at all; only diegetic rain, impact sounds, footsteps in water, cloth and breath.\nOVERLAP: this window shares 39 frames with the neighbouring window(s); the shared frames must depict the SAME action, body positions and prop states, not a repeated or restarted beat.\nCONTINUITY: visible motion continues at the last frame; no freeze, no held pose, no cut, no reset of props or costume.",
+   "width": 1344,
+   "height": 768,
+   "length": 1467,
+   "ref_image_size": "match",
+   "vae": [
+    "6",
+    0
+   ],
+   "audio_vae": [
+    "7",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "10",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "11",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "12",
+    0
+   ],
+   "ref_audios.ref_audio_0": [
+    "13",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "MiniMaxH3ReferenceToVideo"
+  }
+ },
+ "200": {
+  "class_type": "ConditioningCombine",
+  "inputs": {
+   "conditioning_1": [
+    "100",
+    0
+   ],
+   "conditioning_2": [
+    "101",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ConditioningCombine"
+  }
+ },
+ "201": {
+  "class_type": "ConditioningCombine",
+  "inputs": {
+   "conditioning_1": [
+    "200",
+    0
+   ],
+   "conditioning_2": [
+    "102",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ConditioningCombine"
+  }
+ },
+ "202": {
+  "class_type": "ConditioningCombine",
+  "inputs": {
+   "conditioning_1": [
+    "201",
+    0
+   ],
+   "conditioning_2": [
+    "103",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ConditioningCombine"
+  }
+ },
+ "203": {
+  "class_type": "ConditioningCombine",
+  "inputs": {
+   "conditioning_1": [
+    "202",
+    0
+   ],
+   "conditioning_2": [
+    "104",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ConditioningCombine"
+  }
+ },
+ "300": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "4",
+    0
+   ],
+   "conditioning": [
+    "203",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "BasicGuider"
+  }
+ },
+ "301": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "4",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 8,
+   "denoise": 1.0
+  },
+  "_meta": {
+   "title": "BasicScheduler"
+  }
+ },
+ "302": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  },
+  "_meta": {
+   "title": "KSamplerSelect"
+  }
+ },
+ "303": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 12061
+  },
+  "_meta": {
+   "title": "RandomNoise"
+  }
+ },
+ "304": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "303",
+    0
+   ],
+   "guider": [
+    "300",
+    0
+   ],
+   "sampler": [
+    "302",
+    0
+   ],
+   "sigmas": [
+    "301",
+    0
+   ],
+   "latent_image": [
+    "100",
+    1
+   ]
+  },
+  "_meta": {
+   "title": "SamplerCustomAdvanced"
+  }
+ },
+ "305": {
+  "class_type": "VAEDecodeTiled",
+  "inputs": {
+   "samples": [
+    "304",
+    0
+   ],
+   "vae": [
+    "6",
+    0
+   ],
+   "tile_size": 512,
+   "overlap": 64,
+   "temporal_size": 64,
+   "temporal_overlap": 8
+  },
+  "_meta": {
+   "title": "VAEDecodeTiled"
+  }
+ },
+ "306": {
+  "class_type": "VAEDecodeAudioTiled",
+  "inputs": {
+   "samples": [
+    "304",
+    1
+   ],
+   "vae": [
+    "7",
+    0
+   ],
+   "tile_size": 512,
+   "overlap": 64
+  },
+  "_meta": {
+   "title": "VAEDecodeAudioTiled"
+  }
+ },
+ "307": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "305",
+    0
+   ],
+   "fps": 24.0,
+   "audio": [
+    "306",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "CreateVideo"
+  }
+ },
+ "308": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "307",
+    0
+   ],
+   "filename_prefix": "FYJ9LF61_FAST768",
+   "format": "auto"
+  },
+  "_meta": {
+   "title": "SaveVideo"
+  }
+ }
+}

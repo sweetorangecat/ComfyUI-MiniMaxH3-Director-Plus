@@ -42,6 +42,10 @@ REF_AUDIOS = wf_tool.DEFAULT_REF_AUDIOS
 UNET_8G = 'minimax/minimax_h3_ref2va_pruned_w4a8_mixed.safetensors'
 CLIP_8G = 'qwen3vl_32b_minimax_h3_int4_convrot.safetensors'
 
+# 画质守恒的快速档：8step 蒸馏 UNET，仍是 int8_convrot（非 w4a8），
+# 且名字带 OmniRef，保留参考图/参考音色条件通路；文本编码器保持基线 int8，不降精度。
+UNET_FAST8 = 'minimax/fasth3_omniref_8step_pruned_int8_convrot.safetensors'
+
 
 def paths(pid: str) -> dict:
     base = '风云决-V9-61s主链路化-%s-' % pid
@@ -72,6 +76,24 @@ PROFILES = [
                      '/prompt node_errors {}；1-step 1106.09s/it、显存 31,849/32,760 MiB；'
                      '全量 VAE 解码阶段 GPU 0% 停滞，已 /interrupt 终止。'),
         'boundary': '默认 30 步仅采样约 9.2h；全量解码是真实瓶颈，不构成可排期的成片配方。',
+    },
+    {
+        'id': 'fast_768p',
+        'name': '画质守恒快速档 · 768p H3 / 8step（主推）',
+        'vram_gb': 32, 'resolution_label': '768p H3（1344×768 原生）',
+        'canvas': [1344, 768], 'context_length': 362, 'overlap': 39,
+        'steps': 8, 'sequential_steps': 0,
+        'tiled_decode': True, 'tile_size': 512, 'temporal_size': 64,
+        'unet': UNET_FAST8, 'clip': wf_tool.CLIP,
+        'lowvram_patch': True,
+        'prefix': 'FYJ9LF61_FAST768',
+        'artifacts': paths('fast_768p'),
+        'evidence': ('静态契约 + 远端 /object_info 真值 + /prompt 提交级；'
+                     '1-step 短探针量出优化档真实单步耗时（见优化方案文档）。'),
+        'boundary': ('与 baseline_32gb 同画布、同 5 窗口、同 3 图 1 音频、同区间提示词，'
+                     '因此可直接做同 seed A/B 抽帧比对；唯一变量是 UNET 换 8step 蒸馏'
+                     '（int8_convrot，非 w4a8）+ 步数 30→8 + 分块解码。'
+                     '8 步画质需 A/B 确认，不预先宣称等同 30 步。'),
     },
     {
         'id': '8gb_480p',

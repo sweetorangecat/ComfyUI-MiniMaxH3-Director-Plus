@@ -1763,7 +1763,7 @@ def test_v9_longfilm_lowvram_profiles_and_fallback():
     prof = load("v9_longfilm_profiles_under_test", "v9_longfilm_lowvram_profiles.py")
     wft = load("v9_longfilm_wf_for_profiles", "v9_longfilm_build_workflow.py")
     matrix = json.loads(prof.MATRIX.read_text(encoding="utf-8"))
-    assert len(matrix["profiles"]) == 3
+    assert len(matrix["profiles"]) == 4
     assert matrix["main_chain_fallback"]["preset"] == "低显存二采"
     assert matrix["main_chain_fallback"]["resolution_preset"] == "1080p FHD"
     assert matrix["main_chain_fallback"]["duration"] == 5
@@ -1815,3 +1815,51 @@ def test_v9_longfilm_lowvram_profiles_and_fallback():
     assert ev["artifact"]["nb_frames"] == 124
     assert ev["execution"]["sampling_route"] == "trained_latent_fl"
     assert matrix["main_chain_fallback"]["regression"]["status"] == "success (0.48.2)"
+
+
+def test_v9_longfilm_fast768_quality_conserving_contract():
+    """快速档能力/画质口径与基线对齐，只换 8step 蒸馏步数与分块解码。"""
+    import importlib.util
+    root = Path(__file__).resolve().parent.parent
+    assets = root / "docs" / "assets"
+
+    def load(name, rel):
+        spec = importlib.util.spec_from_file_location(name, root / "tools" / rel)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    wft = load("v9_longfilm_wf_fast768", "v9_longfilm_build_workflow.py")
+    base = json.loads((assets / "风云决-V9-61s主链路化-R2V工作流.json").read_text(encoding="utf-8"))
+    fast = json.loads((assets / "风云决-V9-61s主链路化-fast_768p-工作流.json").read_text(encoding="utf-8"))
+    base_pr = json.loads((assets / "风云决-V9-61s主链路化-区间提示词.json").read_text(encoding="utf-8"))
+    fast_pr = json.loads((assets / "风云决-V9-61s主链路化-fast_768p-区间提示词.json").read_text(encoding="utf-8"))
+    plan = json.loads((assets / "风云决-V9-61s主链路化-fast_768p-执行计划.json").read_text(encoding="utf-8"))
+    assert not wft.validate_workflow(fast, plan, fast_pr["intervals"],
+                                     fast_pr["ref_images"], fast_pr["ref_audios"])
+
+    # 能力不降：参考素材与绑定行逐字一致，窗口数/区间提示词逐字一致
+    assert fast_pr["ref_images"] == base_pr["ref_images"]
+    assert fast_pr["ref_audios"] == base_pr["ref_audios"]
+    assert fast_pr["intervals"] == base_pr["intervals"]
+    assert fast_pr["voice_binding_note"] == base_pr["voice_binding_note"]
+    for key in ("context_length", "context_overlap", "split_conds_to_windows",
+                "fuse_method", "freenoise", "carry_frames"):
+        assert fast["4"]["inputs"][key] == base["4"]["inputs"][key]
+    assert fast["100"]["inputs"]["length"] == base["100"]["inputs"]["length"]
+
+    # 画质不降：原生画布不缩水、文本编码器不降精度、UNET 仍是 int8_convrot
+    assert (fast["100"]["inputs"]["width"], fast["100"]["inputs"]["height"]) == \
+           (base["100"]["inputs"]["width"], base["100"]["inputs"]["height"]) == (1344, 768)
+    assert fast["5"]["inputs"]["clip_name"] == base["5"]["inputs"]["clip_name"]
+    assert fast["1"]["inputs"]["unet_name"].endswith("8step_pruned_int8_convrot.safetensors")
+    assert "w4a8" not in fast["1"]["inputs"]["unet_name"]
+    assert "int4" not in fast["5"]["inputs"]["clip_name"]
+
+    # 提速口径：30→8 步，分块解码替代全量解码；顺序窗口采样是显存旋钮不是时间旋钮
+    assert base["301"]["inputs"]["steps"] == 30
+    assert fast["301"]["inputs"]["steps"] == 8
+    assert base["305"]["class_type"] == "VAEDecode"
+    assert fast["305"]["class_type"] == "VAEDecodeTiled"
+    assert fast["306"]["class_type"] == "VAEDecodeAudioTiled"
+    assert fast["4"]["inputs"]["sequential_steps"] == 0
