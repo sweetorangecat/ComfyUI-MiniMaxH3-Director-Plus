@@ -525,12 +525,20 @@
    }
   ],
   "review": "docs/assets/风云决-V9.4-八张定妆图同源复核.json",
-  "status": "8 张全部同源重制完成（3 P0 + 5 P1），同为 Qwen-Image 2.1 --real 真实电影截帧口径；12-24 已覆盖部署到 /root/ComfyUI/input/",
+  "status": "8 张全部同源重制完成（3 P0 + 5 P1），12-24 换轨为 Qwen-Image 2.1 C 清透冷冽口径（冷调晨雾 + 虚化石拱门，八张共用背景），已覆盖部署到 /root/ComfyUI/input/",
+  "style": {
+   "anchor": "templates/fengyunjue_v9_4_style_c_anchors.json",
+   "prompts": "templates/fengyunjue_v9_4_style_c_prompts.json",
+   "probe": "docs/assets/风云决-V9.4-风格试片三联对比.jpg",
+   "supersedes": "REAL_V3_ANCHOR（1990s 港片 35mm 灰褐低饱和 --real 口径）"
+  },
   "deployed": {
-   "at": "2026-12-24 09:28",
-   "backup": "/root/v94_input_backup_20261224/",
+   "at": "2026-12-24 11:26",
+   "backup": "/root/v94_input_backup_20261224_2/",
+   "earlier_backup": "/root/v94_input_backup_20261224/",
+   "batch": "V94QW34，编号 298–305，八条一次通过无返修",
    "contact_sheet": "docs/assets/风云决-V9.4-八张同源参考图接触表.jpg",
-   "verification": "8 张 md5 与本地一致、与备份逐张 CHANGED、远端均 1344x768"
+   "verification": "8 张 md5 与本地一致、与 _2 备份逐张 CHANGED、远端均 1344x768"
   },
   "not_deployed": "8 张参考图已替换，但未重跑任何 REF2VA 镜头、未重新生成成片；90 镜中 63 镜挂 cast_pictures，需分批重跑"
  },
