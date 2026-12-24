@@ -65,6 +65,9 @@ REQUIRED_INPUTS = {
                               "latent_image"],
     "VAEDecode": ["samples", "vae"],
     "VAEDecodeAudio": ["samples", "vae"],
+    "VAEDecodeTiled": ["samples", "vae", "tile_size", "overlap",
+                       "temporal_size", "temporal_overlap"],
+    "VAEDecodeAudioTiled": ["samples", "vae", "tile_size", "overlap"],
     "CreateVideo": ["images", "fps"],
     "SaveVideo": ["video", "filename_prefix", "format"],
 }
@@ -94,6 +97,35 @@ def _trim(text: str, limit: int) -> str:
 
 MAX_BEATS_PER_INTERVAL = 6       # 每窗口最多 6 个节拍；窗口越长越早偏离提示词
 BEAT_CHARS = 200
+
+
+def reference_binding_line(imgs: list[str], auds: list[str]) -> str:
+    """与原 REF2VA 主链路同口径的参考绑定行：每个窗口逐字重复，不随区间变化。
+
+    - 图 1..N 定身份/服装/道具/环境（等价主链路 reference_image_1..9）
+    - 音频 1..M 定音色/语速/节奏基线（等价主链路 voice_reference_audio_1..3，
+      但这里走官方 ref_audios 而非 Fish S2；见 VOICE_BINDING_NOTE）
+    """
+    return (
+        "REFERENCE BINDING (repeat in every interval): %s fix the two fighters' "
+        "faces, builds and costumes; %s fixes the mountain-gate environment; "
+        "%s supplies the voice/timbre/rhythm baseline. Keep the SAME two men, "
+        "the same nicked dao, the same two paper lanterns and the same rain-lashed "
+        "stone stairway across every window; identity, costume and props never reset. "
+        "A stays on frame left and B on frame right."
+        % (", ".join(imgs[:2]) or "no character portrait",
+           ", ".join(imgs[2:]) or "no environment portrait",
+           ", ".join(auds) or "no reference audio")
+    )
+
+
+# 官方 ref_audios 与主链路音色克隆的口径差，写进产物 JSON 供提示词方案引用
+VOICE_BINDING_NOTE = (
+    "官方 ref_audios 把整段参考音频作为条件输入，只保证音色/语速/节奏基线，"
+    "不是只提取音色的声纹克隆器（主链路 voice_mode=fish_lock 才是）。"
+    "要纯音色：先按官方两遍法 pass1 用 32x32 画布 40-50 步只出音频，"
+    "把 wav 放进 input/ 再作为 ref_audios.ref_audio_0，关系取 reference。"
+)
 
 
 def interval_prompts(story: dict, plan: dict, ref_images: list[str],
@@ -142,17 +174,7 @@ def interval_prompts(story: dict, plan: dict, ref_images: list[str],
                 if c.get("soundscape"):
                     sounds.append(c["soundscape"].strip())
 
-        binding = (
-            "REFERENCE BINDING (repeat in every interval): %s fix the two fighters' "
-            "faces, builds and costumes; %s fixes the mountain-gate environment; "
-            "%s supplies the voice/timbre/rhythm baseline. Keep the SAME two men, "
-            "the same nicked dao, the same two paper lanterns and the same rain-lashed "
-            "stone stairway across every window; identity, costume and props never reset. "
-            "A stays on frame left and B on frame right."
-            % (", ".join(imgs[:2]) or "no character portrait",
-               ", ".join(imgs[2:]) or "no environment portrait",
-               ", ".join(auds) or "no reference audio")
-        )
+        binding = reference_binding_line(imgs, auds)
         overlap_note = (
             "OVERLAP: this window shares %d frames with the neighbouring window(s); "
             "the shared frames must depict the SAME action, body positions and "
@@ -190,14 +212,17 @@ def interval_prompts(story: dict, plan: dict, ref_images: list[str],
 def build_workflow(plan: dict, story: dict, ref_images: list[str],
                    ref_audios: list[str], steps: int = 30, seed: int = 12061,
                    prefix: str = "FYJ9LF61", lowvram: bool = True,
-                   sequential_steps: int = 0) -> tuple[dict, list[dict]]:
+                   sequential_steps: int = 0, width: int = 1344, height: int = 768,
+                   tiled_decode: bool = False, tile_size: int = 512,
+                   temporal_size: int = 64, unet: str = UNET,
+                   clip_model: str = CLIP) -> tuple[dict, list[dict]]:
     prompts = interval_prompts(story, plan, ref_images, ref_audios)
     n = len(plan["windows"])
     assert len(prompts) == n and n == len(plan["intervals"])
     wf: dict = {}
 
     # --- 模型侧：官方 UNET -> 低显存 patch -> ContextWindows ---
-    model = _node(wf, "1", "UNETLoader", unet_name=UNET, weight_dtype="default")
+    model = _node(wf, "1", "UNETLoader", unet_name=unet, weight_dtype="default")
     if lowvram:
         model = _node(wf, "2", "MiniMaxLowVRAMAttention",
                       model=model, head_chunks=4)
@@ -210,7 +235,7 @@ def build_workflow(plan: dict, story: dict, ref_images: list[str],
                fuse_method="pyramid", freenoise=True,
                split_conds_to_windows=True,
                sequential_steps=sequential_steps, carry_frames=5)
-    clip = _node(wf, "5", "CLIPLoader", clip_name=CLIP, type="minimax",
+    clip = _node(wf, "5", "CLIPLoader", clip_name=clip_model, type="minimax",
                  device="default")
     vvae = _node(wf, "6", "VAELoader", vae_name=VIDEO_VAE)
     avae = _node(wf, "7", "VAELoader", vae_name=AUDIO_VAE)
@@ -228,7 +253,7 @@ def build_workflow(plan: dict, story: dict, ref_images: list[str],
     for i, p in enumerate(prompts):
         inp = {
             "clip": clip, "prompt": p["prompt"],
-            "width": 1344, "height": 768, "length": plan["length"],
+            "width": width, "height": height, "length": plan["length"],
             "ref_image_size": "match", "vae": vvae, "audio_vae": avae,
         }
         for j, link in enumerate(img_links):
@@ -253,8 +278,17 @@ def build_workflow(plan: dict, story: dict, ref_images: list[str],
     sampled = _node(wf, "304", "SamplerCustomAdvanced", noise=noise,
                     guider=guider, sampler=sampler, sigmas=sigmas,
                     latent_image=[r2v_links[0][0], 1])
-    frames = _node(wf, "305", "VAEDecode", samples=sampled, vae=vvae)
-    sound = _node(wf, "306", "VAEDecodeAudio", samples=[sampled[0], 1], vae=avae)
+    if tiled_decode:
+        # 8GB 档：官方时空分块解码，避免 1467 帧全量 VAE 解码爆显存
+        frames = _node(wf, "305", "VAEDecodeTiled", samples=sampled, vae=vvae,
+                       tile_size=tile_size, overlap=64,
+                       temporal_size=temporal_size, temporal_overlap=8)
+        sound = _node(wf, "306", "VAEDecodeAudioTiled",
+                      samples=[sampled[0], 1], vae=avae,
+                      tile_size=512, overlap=64)
+    else:
+        frames = _node(wf, "305", "VAEDecode", samples=sampled, vae=vvae)
+        sound = _node(wf, "306", "VAEDecodeAudio", samples=[sampled[0], 1], vae=avae)
     video = _node(wf, "307", "CreateVideo", images=frames, fps=24.0, audio=sound)
     _node(wf, "308", "SaveVideo", video=video, filename_prefix=prefix,
           format="auto")
@@ -306,17 +340,51 @@ def validate_workflow(wf: dict, plan: dict, prompts: list[dict],
         problems.append("ConditioningCombine 数应为窗口数-1")
 
     # 5. 官方硬约束：每区间同一套参考 + length 一致
+    exp_img = ["ref_images.ref_image_%d" % j for j in range(len(ref_images))]
+    exp_aud = ["ref_audios.ref_audio_%d" % j for j in range(len(ref_audios))]
+    pics = ["<Picture %d>" % (j + 1) for j in range(len(ref_images))]
+    tags = ["<Audio %d>" % (j + 1) for j in range(len(ref_audios))]
+    binding = reference_binding_line(pics, tags)
+    loaders = {nid: n for nid, n in wf.items()
+               if n["class_type"] in ("LoadImage", "LoadAudio")}
     for k in sorted(r2v):
         ins = wf[k]["inputs"]
         if ins.get("length") != plan["length"]:
             problems.append("R2V %s length 与计划不一致" % k)
-        got_img = [n for n in ins if n.startswith("ref_images.ref_image_")]
-        got_aud = [n for n in ins if n.startswith("ref_audios.ref_audio_")]
-        if len(got_img) != len(ref_images) or len(got_aud) != len(ref_audios):
-            problems.append("R2V %s 未接全套参考（中间窗口会丢身份）" % k)
+        got_img = sorted(n for n in ins if n.startswith("ref_images.ref_image_"))
+        got_aud = sorted(n for n in ins if n.startswith("ref_audios.ref_audio_"))
+        if got_img != exp_img or got_aud != exp_aud:
+            problems.append("R2V %s autogrow 输入名不连续或不是 0-based 展开名" % k)
+        # 与原 REF2VA 主链路同口径：接线必须真的落到对应素材的 LoadImage/LoadAudio
+        for j, key in enumerate(exp_img):
+            target = ins.get(key)
+            node = loaders.get(target[0]) if isinstance(target, list) else None
+            if not node or node["inputs"].get("image") != ref_images[j]:
+                problems.append("R2V %s 的 %s 未指向 %s" % (k, key, ref_images[j]))
+        for j, key in enumerate(exp_aud):
+            target = ins.get(key)
+            node = loaders.get(target[0]) if isinstance(target, list) else None
+            if not node or node["inputs"].get("audio") != ref_audios[j]:
+                problems.append("R2V %s 的 %s 未指向 %s" % (k, key, ref_audios[j]))
         p = ins.get("prompt", "")
-        if "<Picture 1>" not in p and ref_images:
-            problems.append("R2V %s prompt 未引用 <Picture 1>" % k)
+        for tag in pics + tags:
+            if tag not in p:
+                problems.append("R2V %s prompt 缺标签 %s" % (k, tag))
+        if binding not in p:
+            problems.append("R2V %s 缺逐字一致的 REFERENCE BINDING 行" % k)
+        if "ref_image_1" in ins or "ref_audio_1" in ins:
+            problems.append("R2V %s 误用 1-based 简名" % k)
+    # 所有区间必须同一套画布（降档时也不允许混尺寸）
+    canvases = {(wf[k]["inputs"].get("width"), wf[k]["inputs"].get("height"))
+                for k in r2v}
+    if len(canvases) != 1:
+        problems.append("R2V 区间画布尺寸不一致")
+    elif (width := next(iter(canvases))) and (width[0] % 32 or width[1] % 32):
+        problems.append("R2V 画布不满足 H3 width/height step=32 网格")
+    # 音频必须能出片：audio_vae 与音频解码节点都在
+    if ref_audios and not any(n["class_type"] in ("VAEDecodeAudio", "VAEDecodeAudioTiled")
+                              for n in wf.values()):
+        problems.append("接了参考音频但没有音频解码节点")
     if len(ref_images) > 9 or len(ref_audios) > 3:
         problems.append("超过官方上限 9 图 / 3 音频")
 
@@ -343,6 +411,14 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=12061)
     ap.add_argument("--prefix", default="FYJ9LF61")
     ap.add_argument("--sequential-steps", type=int, default=0)
+    ap.add_argument("--width", type=int, default=1344)
+    ap.add_argument("--height", type=int, default=768)
+    ap.add_argument("--tiled-decode", action="store_true",
+                    help="用官方 VAEDecodeTiled/VAEDecodeAudioTiled 替换全量解码（8GB 档）")
+    ap.add_argument("--tile-size", type=int, default=512)
+    ap.add_argument("--temporal-size", type=int, default=64)
+    ap.add_argument("--unet", default=UNET, help="UNETLoader.unet_name（8GB 档可换更小权重）")
+    ap.add_argument("--clip-model", default=CLIP, help="CLIPLoader.clip_name")
     ap.add_argument("--no-lowvram", action="store_true")
     ap.add_argument("--check", default="")
     a = ap.parse_args()
@@ -357,7 +433,10 @@ def main() -> int:
         prompts = json.loads((ROOT / a.prompts_out).read_text(encoding="utf-8"))["intervals"]
     else:
         wf, prompts = build_workflow(plan, story, imgs, auds, a.steps, a.seed,
-                                     a.prefix, not a.no_lowvram, a.sequential_steps)
+                                     a.prefix, not a.no_lowvram, a.sequential_steps,
+                                     a.width, a.height, a.tiled_decode,
+                                     a.tile_size, a.temporal_size,
+                                     a.unet, a.clip_model)
     problems = validate_workflow(wf, plan, prompts, imgs, auds)
     print("V9_LONGFILM_WORKFLOW", "PASS" if not problems else "FAIL",
           "nodes=%d windows=%d intervals=%d refs=%d/%d length=%s" %
@@ -376,6 +455,9 @@ def main() -> int:
             "model_boundary": ("ComfyUI 0.48.2 / MiniMax H3 ref2va 开放权重；"
                                "窗口化采样非单次 61s 采样，不承诺一次成片"),
             "length": plan["length"], "fps": 24,
+            "sampling_canvas": [a.width, a.height],
+            "tiled_decode": a.tiled_decode,
+            "voice_binding_note": VOICE_BINDING_NOTE,
             "windows": plan["windows"],
             "ref_images": imgs, "ref_audios": auds,
             "intervals": prompts,

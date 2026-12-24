@@ -1,0 +1,70 @@
+{
+ "title": "V9 · 原主链路低显存二采 5s 1080p FHD 回归证据（0.48.2 升级后）",
+ "date": "2026-12-24",
+ "purpose": "61s 窗口化档位之外，保证 8GB 级主链路低显存二采 5 秒 1080p 仍能出片",
+ "comfyui": "0.48.2",
+ "gpu": "RTX 4080 32760 MiB（Ada）+ 503 GiB 内存；本机为 32GB，非 8GB 硬件实测",
+ "ledger": "output/v9_lowvram_1080p/FYJ9LVR5S_5s1080p.json",
+ "ledger_generator": "tools/v9_lowvram_1080p_regression.py",
+ "request": {
+  "mode": "T2VA",
+  "performance_preset": "低显存二采",
+  "resolution_preset": "1080p FHD",
+  "width": 1920,
+  "height": 1080,
+  "duration": 5,
+  "postprocess_mode": "ai_upscale",
+  "motion_smoothing": "off",
+  "voice_mode": "none",
+  "sampling_method": "standard",
+  "community_lora_profile": "off",
+  "seed": 12500,
+  "filename_prefix": "FYJ9LVR5S"
+ },
+ "submission": {
+  "prompt_id": "69930f40-8dfc-4176-9824-d931afaa477b",
+  "node_errors": {},
+  "status_str": "success",
+  "completed": true,
+  "queue_after": [0, 0]
+ },
+ "execution": {
+  "sampling_route": "trained_latent_fl",
+  "sampling_actual_method": "standard",
+  "sampling_executed_steps": 12,
+  "two_stage_first_executed_steps": 8,
+  "two_stage_second_executed_steps": 4,
+  "two_stage_second_stage_path": "full_frame",
+  "first_stage_width": 800,
+  "first_stage_height": 448,
+  "second_stage_width": 1216,
+  "second_stage_height": 672,
+  "sampling_elapsed_seconds": 110.07414701581001,
+  "upscale_method": "comfy_upscale_model",
+  "postprocess_path": "ai_upscale",
+  "community_lora_profile": "off"
+ },
+ "artifact": {
+  "path": "/root/ComfyUI/output/FYJ9LVR5S_seed12500_00001_audio.mp4",
+  "size_bytes": 6222198,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "nb_frames": 124,
+  "duration_seconds": 5.175,
+  "codec": "H.264",
+  "container": "MP4"
+ },
+ "checks": [
+  "V9_LOWVRAM_1080P_LEDGER PASS（19 节点账本，参数与 vram_budget/schema 口径一致）",
+  "/prompt 提交 node_errors {} 且 history status_str=success",
+  "成片 ffprobe：1920×1080 / 24fps / 124 帧 / 5.175s / 6,222,198 B",
+  "sampling_route=trained_latent_fl 且 8+4 二采 + ai_upscale X2 重建，确认走的是真二采而非模糊单采回退",
+  "队列回到 0/0，两集既有成片与 EP3 任务未受影响"
+ ],
+ "notes": [
+  "首次回归因沿用镜头的 community_lora_profile=continuity 触发『高级采样与动作 LoRA 配置仅支持质量优先二采样』失败；已把回归账本固定为 standard/off 后重跑 PASS，该约束写进生成器。",
+  "低显存二采在 REF2VA 路线上会被 REFERENCE_UNSAFE_FALLBACKS 降级为 low_vram，故本回归走 T2VA 路线，与该 8GB 档位原始适用路线一致。",
+  "本机 32GB 显存验证的是『升级后链路未被破坏』，不是 8GB 硬件峰值实测。"
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "title": "V9 61s 档位主链路化计划（R2V + ContextWindows）",
+ "source_story": "templates/u61_longfilm_apex.json",
+ "model_boundary": "MiniMax H3 开放权重 ref2va；单次训练覆盖约 124–362 帧（5–15s），长片由上下文窗口采样实现",
+ "fps": 24,
+ "legacy_visible_frames": 1464,
+ "length": 1467,
+ "length_note": "1464 帧（61.000s）不满足 17k+5 网格；新链路 length 取 1467 帧（61.125s）",
+ "context_windows_node": "MiniMaxH3ContextWindows",
+ "context_length": 124,
+ "context_overlap": 39,
+ "split_conds_to_windows": true,
+ "conditioning_combine": "ConditioningCombine",
+ "windows": [
+  {
+   "index": 0,
+   "start": 0,
+   "end": 124
+  },
+  {
+   "index": 1,
+   "start": 85,
+   "end": 209
+  },
+  {
+   "index": 2,
+   "start": 170,
+   "end": 294
+  },
+  {
+   "index": 3,
+   "start": 255,
+   "end": 379
+  },
+  {
+   "index": 4,
+   "start": 340,
+   "end": 464
+  },
+  {
+   "index": 5,
+   "start": 425,
+   "end": 549
+  },
+  {
+   "index": 6,
+   "start": 510,
+   "end": 634
+  },
+  {
+   "index": 7,
+   "start": 595,
+   "end": 719
+  },
+  {
+   "index": 8,
+   "start": 680,
+   "end": 804
+  },
+  {
+   "index": 9,
+   "start": 765,
+   "end": 889
+  },
+  {
+   "index": 10,
+   "start": 850,
+   "end": 974
+  },
+  {
+   "index": 11,
+   "start": 935,
+   "end": 1059
+  },
+  {
+   "index": 12,
+   "start": 1020,
+   "end": 1144
+  },
+  {
+   "index": 13,
+   "start": 1105,
+   "end": 1229
+  },
+  {
+   "index": 14,
+   "start": 1190,
+   "end": 1314
+  },
+  {
+   "index": 15,
+   "start": 1275,
+   "end": 1399
+  },
+  {
+   "index": 16,
+   "start": 1360,
+   "end": 1467
+  }
+ ],
+ "intervals": [
+  {
+   "index": 0,
+   "window_start": 0,
+   "window_end": 124,
+   "card_id": "card-1",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A's nicked dao is already halfway through a horizontal cut at B's ribs; B slams his left forearm into the blade path and the edge scrapes along the bracer, thro",
+    "From the clinch B snaps a short right elbow up into A's lower ribs. A's torso folds sharply to his right, his breath punches out, his weight shifts outside his ",
+    "A rebounds off the pillar and whips the nicked dao upward at B's leading forearm. B snatches the arm back so the blade only opens the sleeve: a strip of ochre c",
+    "A explodes straight in with a thrust; B whips sideways off the point and simultaneously lands a low sweeping kick on A's front shin. A's front foot leaves the s"
+   ]
+  },
+  {
+   "index": 1,
+   "window_start": 85,
+   "window_end": 209,
+   "card_id": "card-1",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A's nicked dao is already halfway through a horizontal cut at B's ribs; B slams his left forearm into the blade path and the edge scrapes along the bracer, thro",
+    "From the clinch B snaps a short right elbow up into A's lower ribs. A's torso folds sharply to his right, his breath punches out, his weight shifts outside his ",
+    "A rebounds off the pillar and whips the nicked dao upward at B's leading forearm. B snatches the arm back so the blade only opens the sleeve: a strip of ochre c",
+    "A explodes straight in with a thrust; B whips sideways off the point and simultaneously lands a low sweeping kick on A's front shin. A's front foot leaves the s"
+   ]
+  },
+  {
+   "index": 2,
+   "window_start": 170,
+   "window_end": 294,
+   "card_id": "card-1",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A's nicked dao is already halfway through a horizontal cut at B's ribs; B slams his left forearm into the blade path and the edge scrapes along the bracer, thro",
+    "From the clinch B snaps a short right elbow up into A's lower ribs. A's torso folds sharply to his right, his breath punches out, his weight shifts outside his ",
+    "A rebounds off the pillar and whips the nicked dao upward at B's leading forearm. B snatches the arm back so the blade only opens the sleeve: a strip of ochre c",
+    "A explodes straight in with a thrust; B whips sideways off the point and simultaneously lands a low sweeping kick on A's front shin. A's front foot leaves the s"
+   ]
+  },
+  {
+   "index": 3,
+   "window_start": 255,
+   "window_end": 379,
+   "card_id": "card-2",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A's forward stumble does not stop: he drops his head and drives his shoulder into B's sternum, and the two men slide together DOWN two whole wet steps, heels sk",
+    "During the slide B clamps both hands on A's dao wrist and wrenches it outward. The nicked dao leaves A's grip, spins once and buries itself in the wooden pillar",
+    "Bare-handed first exchange: A snaps a short straight punch into B's cheek. B's head whips to his left, his torso twists with it, he gives one step and immediate",
+    "B answers with a front push-kick into A's belly. A folds at the waist, stumbles two full steps backwards with his boots ploughing two white furrows through the "
+   ]
+  },
+  {
+   "index": 4,
+   "window_start": 340,
+   "window_end": 464,
+   "card_id": "card-2",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A's forward stumble does not stop: he drops his head and drives his shoulder into B's sternum, and the two men slide together DOWN two whole wet steps, heels sk",
+    "During the slide B clamps both hands on A's dao wrist and wrenches it outward. The nicked dao leaves A's grip, spins once and buries itself in the wooden pillar",
+    "Bare-handed first exchange: A snaps a short straight punch into B's cheek. B's head whips to his left, his torso twists with it, he gives one step and immediate",
+    "B answers with a front push-kick into A's belly. A folds at the waist, stumbles two full steps backwards with his boots ploughing two white furrows through the "
+   ]
+  },
+  {
+   "index": 5,
+   "window_start": 425,
+   "window_end": 549,
+   "card_id": "card-3",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A is already rebounding off the railing as this beat opens: he drives forward and plants a palm heel into B's shoulder socket. B rotates sideways under it and t",
+    "B uses that rotation to spin a back elbow across A's jaw. A's head snaps backwards, his throat opens, his feet tangle for one beat, and he immediately drops his",
+    "A ducks under B's arm and drives his shoulder into B's hip. B loses his base, slams down seated in the standing water with a waist-high burst of spray, and roll",
+    "Both men rise and contest the centre line at the same instant: their forearms crack together with one sharp report and each is pushed back half a step. Short ha"
+   ]
+  },
+  {
+   "index": 6,
+   "window_start": 510,
+   "window_end": 634,
+   "card_id": "card-3",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A is already rebounding off the railing as this beat opens: he drives forward and plants a palm heel into B's shoulder socket. B rotates sideways under it and t",
+    "B uses that rotation to spin a back elbow across A's jaw. A's head snaps backwards, his throat opens, his feet tangle for one beat, and he immediately drops his",
+    "A ducks under B's arm and drives his shoulder into B's hip. B loses his base, slams down seated in the standing water with a waist-high burst of spray, and roll",
+    "Both men rise and contest the centre line at the same instant: their forearms crack together with one sharp report and each is pushed back half a step. Short ha"
+   ]
+  },
+  {
+   "index": 7,
+   "window_start": 595,
+   "window_end": 719,
+   "card_id": "card-3",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A is already rebounding off the railing as this beat opens: he drives forward and plants a palm heel into B's shoulder socket. B rotates sideways under it and t",
+    "B uses that rotation to spin a back elbow across A's jaw. A's head snaps backwards, his throat opens, his feet tangle for one beat, and he immediately drops his",
+    "A ducks under B's arm and drives his shoulder into B's hip. B loses his base, slams down seated in the standing water with a waist-high burst of spray, and roll",
+    "Both men rise and contest the centre line at the same instant: their forearms crack together with one sharp report and each is pushed back half a step. Short ha"
+   ]
+  },
+  {
+   "index": 8,
+   "window_start": 680,
+   "window_end": 804,
+   "card_id": "card-4",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "B drops his shoulder, drives off his back boot and sends his whole weight forward in a low straight punch at A's lower ribs. The readable wind-up lasts only an ",
+    "The fist lands solidly in A's lower ribs: the jacket caves in, A's torso folds hard to his right, both boots leave the stone by an inch and he is flung backward",
+    "A slides down the post and sits on the step with one hand braced on its foot, flinging rainwater out of his hair as he looks up. B does NOT pause or pose: he cl",
+    "A rolls out from under the pressure, snatches up the fallen rail pole and sweeps it at B's shins; B jumps it, and the pole cuts through the standing water and t"
+   ]
+  },
+  {
+   "index": 9,
+   "window_start": 765,
+   "window_end": 889,
+   "card_id": "card-4",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "B drops his shoulder, drives off his back boot and sends his whole weight forward in a low straight punch at A's lower ribs. The readable wind-up lasts only an ",
+    "The fist lands solidly in A's lower ribs: the jacket caves in, A's torso folds hard to his right, both boots leave the stone by an inch and he is flung backward",
+    "A slides down the post and sits on the step with one hand braced on its foot, flinging rainwater out of his hair as he looks up. B does NOT pause or pose: he cl",
+    "A rolls out from under the pressure, snatches up the fallen rail pole and sweeps it at B's shins; B jumps it, and the pole cuts through the standing water and t"
+   ]
+  },
+  {
+   "index": 10,
+   "window_start": 850,
+   "window_end": 974,
+   "card_id": "card-5",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "B lands and counters in the same motion: he plants one boot on the rail pole and drives a knee into A's shoulder. A's shoulder drops, his torso rocks backwards,",
+    "A is off one knee and already springing up: he drives his head into B's chest and the two men crash through the hanging bamboo screen together. Bamboo slats bur",
+    "Before the slats settle, B clamps a hand on the back of A's neck and hauls it down while lifting a knee toward A's face. A slips his head aside in the last inch",
+    "A sinks his hips, drives off the wet step and sends his right palm heel out on one straight line from his waist. B's jaw is moving into that line. This is a lon"
+   ]
+  },
+  {
+   "index": 11,
+   "window_start": 935,
+   "window_end": 1059,
+   "card_id": "card-5",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "B lands and counters in the same motion: he plants one boot on the rail pole and drives a knee into A's shoulder. A's shoulder drops, his torso rocks backwards,",
+    "A is off one knee and already springing up: he drives his head into B's chest and the two men crash through the hanging bamboo screen together. Bamboo slats bur",
+    "Before the slats settle, B clamps a hand on the back of A's neck and hauls it down while lifting a knee toward A's face. A slips his head aside in the last inch",
+    "A sinks his hips, drives off the wet step and sends his right palm heel out on one straight line from his waist. B's jaw is moving into that line. This is a lon"
+   ]
+  },
+  {
+   "index": 12,
+   "window_start": 1020,
+   "window_end": 1144,
+   "card_id": "card-5",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "B lands and counters in the same motion: he plants one boot on the rail pole and drives a knee into A's shoulder. A's shoulder drops, his torso rocks backwards,",
+    "A is off one knee and already springing up: he drives his head into B's chest and the two men crash through the hanging bamboo screen together. Bamboo slats bur",
+    "Before the slats settle, B clamps a hand on the back of A's neck and hauls it down while lifting a knee toward A's face. A slips his head aside in the last inch",
+    "A sinks his hips, drives off the wet step and sends his right palm heel out on one straight line from his waist. B's jaw is moving into that line. This is a lon"
+   ]
+  },
+  {
+   "index": 13,
+   "window_start": 1105,
+   "window_end": 1229,
+   "card_id": "card-6",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A's palm heel lands squarely on B's jaw. B's head snaps backwards, his neck drags his whole torso into a folding back-arch, both boots leave the stone completel",
+    "B lands flat on his back in the standing water, a wide white sheet of spray rising past his knees, and slides one and a half body lengths before stopping; one h",
+    "B's hand drops back into the water and rings of ripples spread outward; he does NOT rise again. A stands two steps away with his chest heaving hard, rainwater r",
+    "A eases half a step back and lets his hands hang; the nicked dao is still embedded in the pillar with rain striking fine spray off the steel, both fallen lanter"
+   ]
+  },
+  {
+   "index": 14,
+   "window_start": 1190,
+   "window_end": 1314,
+   "card_id": "card-6",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A's palm heel lands squarely on B's jaw. B's head snaps backwards, his neck drags his whole torso into a folding back-arch, both boots leave the stone completel",
+    "B lands flat on his back in the standing water, a wide white sheet of spray rising past his knees, and slides one and a half body lengths before stopping; one h",
+    "B's hand drops back into the water and rings of ripples spread outward; he does NOT rise again. A stands two steps away with his chest heaving hard, rainwater r",
+    "A eases half a step back and lets his hands hang; the nicked dao is still embedded in the pillar with rain striking fine spray off the steel, both fallen lanter"
+   ]
+  },
+  {
+   "index": 15,
+   "window_start": 1275,
+   "window_end": 1399,
+   "card_id": "card-7",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A turns and walks up the steps, each boot landing with a continuous wet splash. He passes the fallen B without stopping and without any victory gesture, only tu",
+    "Rainwater runs down the embedded dao blade, one drop hanging at the nick in the edge before it falls; raindrops keep tapping rings into the water at the foot of",
+    "A comes to a stop under the cold blue moonlight in the gate arch but does not lock into a pose: his shoulders keep rising and falling with his breath, his jacke"
+   ]
+  },
+  {
+   "index": 16,
+   "window_start": 1360,
+   "window_end": 1467,
+   "card_id": "card-7",
+   "r2v_node": "MiniMaxH3ReferenceToVideo",
+   "ref_images": [
+    "<Picture 1>",
+    "<Picture 2>",
+    "<Picture 3>"
+   ],
+   "ref_audios": [
+    "<Audio 1>"
+   ],
+   "beat_actions": [
+    "A turns and walks up the steps, each boot landing with a continuous wet splash. He passes the fallen B without stopping and without any victory gesture, only tu",
+    "Rainwater runs down the embedded dao blade, one drop hanging at the nick in the edge before it falls; raindrops keep tapping rings into the water at the foot of",
+    "A comes to a stop under the cold blue moonlight in the gate arch but does not lock into a pose: his shoulders keep rising and falling with his breath, his jacke"
+   ]
+  }
+ ],
+ "guide_node": "MiniMaxH3AddGuide",
+ "guide_note": "引导只作用于与其帧重叠的窗口；长片保身份靠 R2V 参考（不绑定时间轴），不靠首尾帧引导",
+ "audio_two_pass": {
+  "pass1": {
+   "canvas": "32x32",
+   "steps": "40-50",
+   "turbo": false,
+   "keep": "audio only",
+   "save": "VAEDecodeAudio -> SaveAudioAdvanced"
+  },
+  "pass2": {
+   "load": "LoadAudio -> ref_audio",
+   "audio_vae": "connected",
+   "relation": "reference",
+   "prompt_tag": "<Audio 1>"
+  },
+  "relation_note": "reference 只取音色/节奏/语气；fully_copy/partially_copy/weak_reference 见官方指南"
+ },
+ "resolution_1080p": {
+  "sampling_canvas": "1344x768",
+  "postprocess": "Minimax H3 Latent Upscaler (3D)",
+  "scale": 2.0,
+  "denoise": "0.1-0.5",
+  "audio_exact": "精修前 VAEDecodeAudio 解码首段音频，接最终 CreateVideo",
+  "preset_alt": "主链路 resolution_preset=1080p FHD (1920x1080)"
+ },
+ "ref_images": 3,
+ "ref_audios": 1,
+ "capability_requirements": {
+  "comfyui_min": "0.44.0 (ContextWindows); 0.48.0 (sequential window sampling)",
+  "nodes": [
+   "MiniMaxH3ContextWindows",
+   "MiniMaxH3ReferenceToVideo",
+   "MiniMaxH3AddGuide",
+   "ConditioningCombine"
+  ],
+  "weights": [
+   "minimax_h3_ref2va_pruned_int8_convrot",
+   "qwen3vl_32b_minimax_h3_nvfp4_awq",
+   "minimax_h3_video_vae_int8_convrot",
+   "minimax_h3_audio_vae_fp32",
+   "minimax_h3_latent_upscaler_3d_conv_v1_bf16"
+  ]
+ }
+}

@@ -5,6 +5,12 @@
  "model_boundary": "ComfyUI 0.48.2 / MiniMax H3 ref2va 开放权重；窗口化采样非单次 61s 采样，不承诺一次成片",
  "length": 1467,
  "fps": 24,
+ "sampling_canvas": [
+  1344,
+  768
+ ],
+ "tiled_decode": false,
+ "voice_binding_note": "官方 ref_audios 把整段参考音频作为条件输入，只保证音色/语速/节奏基线，不是只提取音色的声纹克隆器（主链路 voice_mode=fish_lock 才是）。要纯音色：先按官方两遍法 pass1 用 32x32 画布 40-50 步只出音频，把 wav 放进 input/ 再作为 ref_audios.ref_audio_0，关系取 reference。",
  "windows": [
   {
    "index": 0,

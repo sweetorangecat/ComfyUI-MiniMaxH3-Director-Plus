@@ -1694,3 +1694,124 @@ def test_v9_longfilm_workflow_contract():
     for key in ("ref_images.ref_image_0", "split_conds_to_windows", "window_prompt_plan",
                 "不承诺一次成片", "MiniMaxLowVRAMAttention", "1467", "0.48.2"):
         assert key in doc
+
+
+def test_v9_longfilm_reference_binding_contract():
+    """61s 必须像原 REF2VA 主链路一样接参考图与参考音色（逐窗口同一套）。"""
+    import importlib.util
+    root = Path(__file__).resolve().parent.parent
+    tool = root / "tools" / "v9_longfilm_build_workflow.py"
+    spec = importlib.util.spec_from_file_location("v9_longfilm_binding_under_test", tool)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    wf = json.loads((root / "docs" / "assets" /
+                     "风云决-V9-61s主链路化-R2V工作流.json").read_text(encoding="utf-8"))
+    doc = json.loads((root / "docs" / "assets" /
+                      "风云决-V9-61s主链路化-区间提示词.json").read_text(encoding="utf-8"))
+    imgs, auds = doc["ref_images"], doc["ref_audios"]
+    assert len(imgs) == 3 and len(auds) == 1
+    pics = ["<Picture %d>" % i for i in range(1, 4)]
+    line = m.reference_binding_line(pics, ["<Audio 1>"])
+    assert "<Audio 1>" in line and "voice/timbre/rhythm baseline" in line
+    assert "fish_lock" in m.VOICE_BINDING_NOTE and "两遍法" in m.VOICE_BINDING_NOTE
+    assert doc["voice_binding_note"] == m.VOICE_BINDING_NOTE
+
+    r2v = [v for v in wf.values() if v["class_type"] == "MiniMaxH3ReferenceToVideo"]
+    assert len(r2v) == 5
+    loaders = {k: v for k, v in wf.items()
+               if v["class_type"] in ("LoadImage", "LoadAudio")}
+    for n in r2v:
+        ins = n["inputs"]
+        assert line in ins["prompt"]
+        assert all(tag in ins["prompt"] for tag in pics + ["<Audio 1>"])
+        assert [k for k in ins if k.startswith("ref_images.ref_image_")] == [
+            "ref_images.ref_image_%d" % j for j in range(3)]
+        assert [k for k in ins if k.startswith("ref_audios.ref_audio_")] == [
+            "ref_audios.ref_audio_0"]
+        for j, name in enumerate(imgs):
+            key = "ref_images.ref_image_%d" % j
+            assert loaders[ins[key][0]]["inputs"]["image"] == name
+        assert loaders[ins["ref_audios.ref_audio_0"][0]]["inputs"]["audio"] == auds[0]
+        assert ins["audio_vae"] and ins["vae"]
+
+    # 坏工作流：标签缺失 / 错素材 / 混画布 / 误用 1-based 简名 都必须被拒绝
+    plan = json.loads((root / "docs" / "assets" /
+                       "风云决-V9-61s主链路化-R2V执行计划.json").read_text(encoding="utf-8"))
+    for mutate in (
+        lambda w: w["100"]["inputs"].update(prompt=w["100"]["inputs"]["prompt"].replace("<Audio 1>", "")),
+        lambda w: w["10"]["inputs"].update(image="wrong_portrait.jpg"),
+        lambda w: w["101"]["inputs"].update(width=832),
+        lambda w: w["102"]["inputs"].update(**{"ref_image_1": ["10", 0]}),
+    ):
+        broken = json.loads(json.dumps(wf))
+        mutate(broken)
+        assert m.validate_workflow(broken, plan, doc["intervals"], imgs, auds)
+
+
+def test_v9_longfilm_lowvram_profiles_and_fallback():
+    """8GB 降档不降参考，且保住主链路 5s 1080p 低显存二采口径。"""
+    import importlib.util
+    root = Path(__file__).resolve().parent.parent
+
+    def load(name, rel):
+        spec = importlib.util.spec_from_file_location(name, root / "tools" / rel)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    prof = load("v9_longfilm_profiles_under_test", "v9_longfilm_lowvram_profiles.py")
+    wft = load("v9_longfilm_wf_for_profiles", "v9_longfilm_build_workflow.py")
+    matrix = json.loads(prof.MATRIX.read_text(encoding="utf-8"))
+    assert len(matrix["profiles"]) == 3
+    assert matrix["main_chain_fallback"]["preset"] == "低显存二采"
+    assert matrix["main_chain_fallback"]["resolution_preset"] == "1080p FHD"
+    assert matrix["main_chain_fallback"]["duration"] == 5
+    assert matrix["main_chain_fallback"]["postprocess_mode"] == "ai_upscale"
+    assert matrix["hardware_truth"]["declared_limit"]
+
+    for p in matrix["profiles"]:
+        assert not any(r["id"] == p["id"] and r["problems"]
+                       for r in matrix["check_results"])
+        if not p["id"].startswith("8gb_"):
+            continue
+        art = {k: root / v for k, v in p["artifacts"].items()}
+        wf = json.loads(art["workflow"].read_text(encoding="utf-8"))
+        pr = json.loads(art["prompts"].read_text(encoding="utf-8"))
+        plan = json.loads(art["plan"].read_text(encoding="utf-8"))
+        assert p["canvas"][0] % 32 == 0 and p["canvas"][1] % 32 == 0
+        assert p["tiled_decode"] is True
+        assert wf["1"]["inputs"]["unet_name"] == p["unet"]
+        assert wf["5"]["inputs"]["clip_name"] == p["clip"]
+        assert wf["305"]["class_type"] == "VAEDecodeTiled"
+        assert wf["306"]["class_type"] == "VAEDecodeAudioTiled"
+        assert not wft.validate_workflow(wf, plan, pr["intervals"],
+                                        pr["ref_images"], pr["ref_audios"])
+        assert pr["ref_images"] == prof.REF_IMAGES
+        assert pr["ref_audios"] == prof.REF_AUDIOS
+        r2v = [v for v in wf.values()
+               if v["class_type"] == "MiniMaxH3ReferenceToVideo"]
+        assert len(r2v) == len(plan["windows"])
+        for n in r2v:
+            assert n["inputs"]["width"] == p["canvas"][0]
+            assert len([k for k in n["inputs"]
+                        if k.startswith("ref_audios.ref_audio_")]) == 1
+
+    # 主链路兜底账本可重建且符合低显存二采口径
+    reg = load("v9_lowvram_1080p_regression_under_test",
+               "v9_lowvram_1080p_regression.py")
+    ledger = reg.build()
+    assert not reg.validate(ledger)
+    assert ledger["10"]["inputs"]["performance_preset"] == "低显存二采"
+    assert ledger["10"]["inputs"]["resolution_preset"] == "1080p FHD"
+    assert ledger["10"]["inputs"]["duration"] == 5
+
+    # 5s 1080p 回归的成片证据必须落盘且与矩阵口径一致
+    ev = json.loads((root / "docs" / "assets" /
+                     "风云决-V9-低显存二采5s1080p回归.json").read_text(encoding="utf-8"))
+    assert ev["submission"]["status_str"] == "success"
+    assert ev["submission"]["node_errors"] == {}
+    assert ev["artifact"]["width"] == 1920 and ev["artifact"]["height"] == 1080
+    assert ev["artifact"]["nb_frames"] == 124
+    assert ev["execution"]["sampling_route"] == "trained_latent_fl"
+    assert matrix["main_chain_fallback"]["regression"]["status"] == "success (0.48.2)"
