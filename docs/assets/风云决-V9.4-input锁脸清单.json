@@ -1,0 +1,72 @@
+{
+  "title": "风云决 V9.4 C 清透冷冽口径 input/ 锁脸清单",
+  "generated_by": "tools/v9_4_input_guard.py",
+  "note": "12-24 C 全量换轨（V94QW34）+ 萧断雁短空袖/东亚骨相（V94QW36/ss7）+ 全手握剑（V94QW37/gg2）后的八张定案；任何 REF2VA 提交前必须逐张 md5 一致",
+  "target_dir": "/root/ComfyUI/input/",
+  "files": {
+    "guojing_v4.jpg": {
+      "md5": "e5803cb7c7abdda812106f0f88d1824f",
+      "size": [
+        1344,
+        768
+      ],
+      "bytes": 254051
+    },
+    "yangguo_v4.jpg": {
+      "md5": "25a32bc4167c88cbc08eacf4c0eda59d",
+      "size": [
+        1344,
+        768
+      ],
+      "bytes": 211513
+    },
+    "huangrong_v4.jpg": {
+      "md5": "80385fb88e9bd4edeb7feeffbc796e71",
+      "size": [
+        1344,
+        768
+      ],
+      "bytes": 202097
+    },
+    "dongfang_v4.jpg": {
+      "md5": "9089ec81375c87d066d577413eabd651",
+      "size": [
+        1344,
+        768
+      ],
+      "bytes": 218895
+    },
+    "zhangsanfeng_v4.jpg": {
+      "md5": "f336f3a082b8059777b97c08b899591c",
+      "size": [
+        1344,
+        768
+      ],
+      "bytes": 204537
+    },
+    "xiaolongnv_v4.jpg": {
+      "md5": "68bfae83c4a882561d3e22a2925b9272",
+      "size": [
+        1344,
+        768
+      ],
+      "bytes": 193854
+    },
+    "linghuchong_v4.jpg": {
+      "md5": "4e0d2b5ac6c7f670bea495be69cf57bb",
+      "size": [
+        1344,
+        768
+      ],
+      "bytes": 206641
+    },
+    "qiaofeng_v4.jpg": {
+      "md5": "bfe921d4ba447ac4dc00e680966597e1",
+      "size": [
+        1344,
+        768
+      ],
+      "bytes": 233940
+    }
+  }
+}

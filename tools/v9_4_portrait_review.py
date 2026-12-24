@@ -340,14 +340,29 @@ OPEN_ITEMS = [
     dict(id='I1', level='P1',
          text='萧断雁空袖属「可辨但需细看」的符号强度：现定案为短空袖贴肩收口、止于上臂高处，'
               '比旧版「折团结入腰带」更不易一眼看出断袖，但符合用户「断臂太长」的要求；'
-              '若镜头里读不出断袖，在镜头层补一次「空袖收口」特写或衣襟摆动，'
+              '12-24 三镜探针实测：73 镜全身中景里短空袖清楚可辨（肩下封闭布卷、无长垂布条），'
+              '70/79 两镜近景因交叉剑与身体遮挡读不出断袖；属景别问题而非参考图回退。'
+              '若后续镜头仍读不出，在镜头层补一次「空袖收口」特写或衣襟摆动，'
               '不得靠裸露残端或加长空袖强化',
          owner='画面层'),
     dict(id='I3', level='P0',
-         text='参考图已替换（12-24 09:28），但**未重跑任何 REF2VA 镜头、未重新生成成片**：'
-              'input/ 的锁脸输入与已交付成片不一致。队列 running 0 / pending 0，'
-              '并行会话无 EP3 / 120s 进程在跑，可随时重跑；旧图已备份在 /root/v94_input_backup_20261224/ 与 /root/v94_input_backup_20261224_2/（C 口径换轨前的 --real 八张）',
+         text='12-24 20:09 已从「零 REF2VA 重跑」推进到 3/63：C 口径 input/ 下重跑 70/73/79 三镜'
+              '（同 seed 同前缀，00002 新片），新旧对照接触表确认锁脸明显改善，'
+              '但**成片仍未重新装配**，已交付 40s/120s 的锁脸输入仍是旧图。'
+              '根因已定位并修掉：/root/fyj_v9e3{,_full}/submit.sh 开头的 '
+              'cp -f /root/fyj_v83/casts/*.jpg 会把 input/ 覆盖成 12-21 老图，'
+              '现已换成 tools/v9_4_input_guard.py --check 守卫（不匹配即 exit 1）。'
+              '剩余 60 镜按 --keys 逐人同步身份定义后分批重跑：'
+              'black 14 / white 16 / red 11 / 其余 19，再出逐镜接触表决定成片重装配',
          owner='后期层'),
+    dict(id='I11', level='P1',
+         text='镜头层 subject_definitions 仍大面积是 V8 旧描述（高束发髻/绣领/长剑/柔光高调），'
+              '与 C 定案八张打架：当前只有 EP3 的 black 四镜（70/73/79/80）经 '
+              'tools/v9_4_shot_sync.py 同步到 templates/fengyunjue_v9_4_subject_definitions.json，'
+              'EP3 另有 15 镜 REF2VA 待同步，EP1/EP2 载荷未盘点。'
+              '全量重跑前必须按 --keys 逐批 --apply 再 --check PASS，'
+              '只换身份描述一句，不动 detailed_description / seed / prefix',
+         owner='镜头层'),
     dict(id='I4', level='P2',
          text='Qwen-Image 2.1 在 cfg=1.0 下负面约束弱，后续出图必须沿用'
               '「正向写禁项 + lint 强制」的做法，不能只依赖 negative_prompt',
@@ -430,7 +445,32 @@ DEPLOYMENT = {
                         '与 _4 备份 cmp CHANGED；接触表用服务器 PIL 读部署后 input/ 重生成（1792x620）',
         'lint': 'tools/v9_4_qwen21.py 新增 GRIP_PHRASES；v9_4_portrait_review.py 的 lint '
                 '校验 C 主提示词 black__c 与复核记录都带全手握剑约束'},
-    'not_done': '未重跑任何 REF2VA 镜头、未重新生成成片、未动任何 .miora 工作稿',
+    'lockface_probe': {'at': '2026-12-24 20:09 (+0800)',
+        'trigger': '用户「继续」→ 自主把 I3 从 0 推进到 3/63，先修根因再跑真实镜头',
+        'root_cause': '/root/fyj_v9e3/submit.sh 与 /root/fyj_v9e3_full/submit.sh 首行 '
+                      'cp -f /root/fyj_v83/casts/*.jpg /root/ComfyUI/input/ 会把 4 张 '
+                      '(dongfang/xiaolongnv/yangguo/zhangsanfeng) 覆盖成 12-21 老图，'
+                      'yangguo 还会退回长空袖+两指捏剑；这是 I3 一直不闭环的技术原因',
+        'guard': '两个 submit.sh 已改为调用 /root/v94_input_guard.py --check '
+                 '（/root/v94_input_manifest.json 为 C 定案八张 md5），原文件备份为 submit.sh.bak_v83',
+        'shot_sync': 'tools/v9_4_shot_sync.py 按 LoadImage → reference_image_N 接线反查 cast key，'
+                     '把 subject_definitions 同步到 C 定案；已 apply EP3 black 四镜 '
+                     '(70/73/79/80.json，备份 *.json.bak_v8def)，--check --keys black PASS',
+        'shots': ['70', '73', '79'],
+        'prompt_ids': {'70': '4a464e29-7256-4e8b-b469-8b0cc6592fbe',
+                       '73': '9689ec58-e2e7-4b85-a4df-7c6d7b963bbc',
+                       '79': '804e929b-1556-4576-bd43-e7c769b770b3'},
+        'outputs': 'FYJ9E3_{70,73,79}_seed*_00002_audio.mp4，与 12-23 的 00001 旧片同 seed 同前缀；'
+                   '新片另存 /root/v94_probe_c/ 不进 segs_src，不污染已交付成片',
+        'contact_sheet': 'docs/assets/风云决-V9.4-C口径锁脸探针新旧对照.jpg（3 行 x 6 列：每镜 C 新 3 帧 + 旧 3 帧）',
+        'finding': '锁脸明显改善：旧片是高束发髻+绣领+背后剑鞘/毛领的 V8 形象，'
+                   '新片统一为长发披肩+玄黑交领+东亚骨相的萧断雁；'
+                   '79 镜全手五指握厚背钝剑、73 镜短空袖封闭布卷清楚可辨、70 镜交叉双剑构图；'
+                   '70/79 近景空袖被遮挡读不出（I1 已标注为景别问题）',
+        'verification': '提交前 input 守卫 PASS、身份定义 --check PASS、队列 0/0、'
+                        '3 镜 node_errors 均为 0',
+        'not_done': '60/63 镜未重跑、成片未重装配、EP1/EP2 载荷未盘点'},
+    'not_done': '60/63 个 REF2VA 镜头未重跑、成片未重新装配、未动任何 .miora 工作稿',
 }
 
 DEPLOY_STEPS = [
@@ -450,6 +490,11 @@ DEPLOY_STEPS = [
     '11. [已完成 12-24 15:58] 用户「用两个指头握剑啊？」→ V94QW37 三张变体 → 备份 _4 → '
        'gg2 定案 → 只换 yangguo_v4.jpg（md5 一致、cmp CHANGED）→ 重出接触表；'
        'GRIP_PHRASES lint 与 C 主提示词 black__c 同步',
+    '12. [已完成 12-24 20:09] I3 根因修复 + 首次真实镜头重跑：两个 submit.sh 的 v83 老图覆盖行换成 '
+       'v9_4_input_guard.py --check 守卫 → 身份表同步 EP3 black 四镜 → 提交 70/73/79 三镜 '
+       '（node_errors 0）→ 新旧对照接触表确认锁脸改善、短空袖与全手握剑在视频层成立',
+    '13. [未做] 按 --keys 逐人同步剩余 15 镜 EP3 身份定义与 EP1/EP2 载荷，'
+       '再分批重跑余下 60 镜、出逐镜接触表，最后决定是否重装配 40s/120s 成片',
 ]
 
 
@@ -531,6 +576,35 @@ def lint():
         errs.append('萧断雁复核记录缺「东亚面孔」结论')
     if '全手' not in black['checks'].get('握剑手势', ''):
         errs.append('萧断雁复核记录缺「全手握剑」结论')
+    # 12-24 20:09 I3 闭环：input 锁脸清单 / 身份定义表 / 探针接触表三件必须在位且自洽
+    import hashlib
+    manifest = ROOT / 'docs' / 'assets' / '风云决-V9.4-input锁脸清单.json'
+    if not manifest.exists():
+        errs.append('缺 input 锁脸清单')
+    else:
+        m = json.loads(manifest.read_text(encoding='utf-8'))
+        fs = m.get('files', {})
+        if set(fs) != {p['file'] for p in PORTRAITS}:
+            errs.append('input 锁脸清单八张与交付清单不符')
+        for f, meta in fs.items():
+            p = ASSET_DIR / f
+            if not p.exists() or hashlib.md5(p.read_bytes()).hexdigest() != meta['md5']:
+                errs.append(f'input 锁脸清单 {f} 与本地交付图 md5 不一致')
+            if meta.get('size') != list(EXPECTED):
+                errs.append(f'input 锁脸清单 {f} 尺寸不符')
+    defs = ROOT / 'templates' / 'fengyunjue_v9_4_subject_definitions.json'
+    if not defs.exists():
+        errs.append('缺 C 口径镜头层身份定义表')
+    else:
+        dd = json.loads(defs.read_text(encoding='utf-8'))
+        if len(dd.get('definitions', {})) != 8 or len(set(dd.get('file_by_key', {}).values())) != 8:
+            errs.append('身份定义表八人或文件名不齐')
+        bd = dd.get('definitions', {}).get('black', '')
+        for phrase in ('East Asian face', 'short sealed pad', 'full-hand grip', 'no two-finger pinch'):
+            if phrase not in bd:
+                errs.append(f'身份定义表 black 缺 {phrase}')
+    if not (ROOT / 'docs' / 'assets' / '风云决-V9.4-C口径锁脸探针新旧对照.jpg').exists():
+        errs.append('缺 C 口径锁脸探针新旧对照接触表')
     return errs
 
 
@@ -566,8 +640,9 @@ def main():
         'portraits': PORTRAITS,
         'open_items': OPEN_ITEMS,
         'deploy_steps': DEPLOY_STEPS,
-        'boundary': '已替换服务器 8 张参考图（有备份、有 md5 校验、有接触表）；'
-                    '零 REF2VA 重跑、零视频生成、未动 .miora 工作稿',
+        'boundary': '已替换服务器 8 张参考图（有备份、md5 校验、接触表与守卫）；'
+                    '12-24 20:09 首次真实重跑 70/73/79 三镜 REF2VA 并出新旧对照接触表；'
+                    '余下 60 镜与成片重装配未做、未动 .miora 工作稿',
         'self_check': {'passed': True, 'errors': [], 'count': len(PORTRAITS),
                        'expected_size': list(EXPECTED),
                        'no_exposed_stump': True,
@@ -586,7 +661,11 @@ def main():
                        'face_caveat_recorded': True,
                        'black_redeployed': True,
                        'full_hand_grip': True,
-                       'grip_caveat_recorded': True},
+                       'grip_caveat_recorded': True,
+                       'input_guard_manifest': True,
+                       'subject_definitions': True,
+                       'lockface_probe_3of63': True,
+                       'v83_overwrite_fixed': True},
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('PASS 八张定妆图复核：', ', '.join(f"{p['name']}({p['key']})" for p in PORTRAITS))
@@ -595,7 +674,9 @@ def main():
     print('PASS 萧断雁短空袖贴肩收口在画面左、左手持剑在画面右（原著杨过断右臂口径），无裸肩无残端')
     print('PASS 东亚骨相 + 中式交领袍（FACE_PHRASES lint），无头巾 / 无西方面孔 / 无短袖黑 T 恤')
     print('PASS 全手五指握住剑柄（GRIP_PHRASES lint），无两指捏剑 / 无指尖吊剑')
-    print('边界：C 口径 8 张已部署 input/（_2 全量备份、_3/_4 单条返修前备份 + md5 + 接触表）；未重跑镜头、未生成视频')
+    print('PASS input 锁脸守卫（v83 覆盖行已修）/ 镜头层身份定义表 / 探针接触表三件在位')
+    print('边界：C 口径 8 张已部署 input/；12-24 20:09 已重跑 70/73/79 三镜并出新旧对照；'
+          '余下 60 镜与成片重装配未做')
     print('产出：', OUT.relative_to(ROOT))
 
 

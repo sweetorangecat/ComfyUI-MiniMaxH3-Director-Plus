@@ -1,0 +1,26 @@
+{
+  "title": "风云决 V9.4 C 清透冷冽口径 · REF2VA 镜头层身份定义表",
+  "generated_by": "tools/v9_4_shot_sync.py",
+  "note": "12-24：EP3 载荷的 subject_definitions 仍是 V8 旧设定（高束发髻/绣领/长剑/柔光高调），与 C 定案八张不符。本表按 templates/fengyunjue_v9_4_style_c_prompts.json 逐人提炼，供 REF2VA 载荷在 subject_definitions 段引用；只换身份描述，不动 detailed_description 的动作、机位、声音与 seed。",
+  "format": "<Picture 1> is a generic reference image, not a first or last frame: {desc}; this shot must reproduce the same face, hairstyle and robe colour.",
+  "file_by_key": {
+    "guojing": "guojing_v4.jpg",
+    "black": "yangguo_v4.jpg",
+    "huangrong": "huangrong_v4.jpg",
+    "red": "dongfang_v4.jpg",
+    "taoist": "zhangsanfeng_v4.jpg",
+    "white": "xiaolongnv_v4.jpg",
+    "linghuchong": "linghuchong_v4.jpg",
+    "qiaofeng": "qiaofeng_v4.jpg"
+  },
+  "definitions": {
+    "guojing": "a lean young wuxia hero in his early twenties with thick dark brows, a straight nose and a firm square jaw, an East Asian face, a neat high topknot with loose strands, wearing an ochre-brown coarse-woven martial coat with a dark brown short shoulder cape, a wide leather belt and leather wrist guards, both hands empty and no weapon anywhere in the frame",
+    "black": "a lean young Chinese wuxia swordsman in his late twenties with an East Asian face, dark almond-shaped eyes, a low straight nose bridge, a flat smooth facial plane and light stubble, long loose black hair over his shoulders, plain dark-black close-fitting Chinese robes with a cross collar and a cloth sash; his right arm is missing below the shoulder and the empty right sleeve is rolled into a short sealed pad ending high on the upper arm with no elbow, no forearm and no hanging cloth on that side, the right shoulder and right torso fully covered by black cloth with no bare shoulder and no visible stump; his left hand holds one blunt thick-backed heavy iron sword point-down with a full-hand grip of all five fingers around the hilt, no two-finger pinch and no scabbard on his back",
+    "huangrong": "a sharp-eyed young woman of about nineteen with a clean un-made-up face and soft round cheeks, an East Asian face, two braided plaits coming loose over her shoulders, wearing pale green and moon-white layered robes with wide sleeves and a small jade pendant at the waist, one folded paper invitation with dark brush calligraphy held up near her cheek",
+    "red": "a composed wuxia sect leader in her late twenties with level brows sweeping slightly up at the outer ends, a straight fine nose bridge, a clearly defined jawline and calm steady eyes, an East Asian face, hair swept into a high knot with a plain silver hairpin, wearing deep crimson wide-sleeved robes with faint dark-gold pattern at the cuffs and a heavy crimson mantle over the shoulders, chin level and head turned toward the viewer with no scowl",
+    "taoist": "an elderly Taoist grandmaster in his sixties with a tall upright torso, white hair in a high topknot, a long snow-white beard falling to his chest, long white brows and calm clear eyes, wearing wide layered robes in stark black and chalk white with a white inner robe crossed under a plain black outer robe, both hands visible and relaxed at his sides",
+    "white": "a young woman in her mid-twenties with a calm pale face, even features and calm distant eyes, an East Asian face, layered pure-white wide-sleeved robes with a clean hem, long hair held by a single plain wooden hairpin and a small jade bell at the waist, lips closed and unsmiling",
+    "linghuchong": "a lean young wanderer in his mid-twenties with a long-limbed upright stance, shoulders open and level, clear steady eyes and a faint unruly twist at the corner of his mouth, an East Asian face, loose strands lifting off a loosely tied hair ribbon, wearing slate blue-green robes with an open collar and loosely pushed sleeves and a small wine gourd at his waist, a short single-handed jian sword with a visible crossguard in his hand",
+    "qiaofeng": "a broad-shouldered man in his late thirties with a heavy face, thick brows, a short beard and loosely bound hair with strands across his brow, an East Asian face, wearing a heavy dark-brown robe with a thin matted fur collar, chest open and shoulders squared, both hands visible"
+  }
+}
