@@ -60,6 +60,10 @@ FACE_PHRASES = ('east asian face', 'low straight nose bridge',
                 'no turban', 'no modern t-shirt',
                 'chinese robes with a cross collar')
 
+# 12-24 用户「用两个指头握剑啊？」：ss7 里剑柄过粗 + 护手在掌下，画面只露出拇指与
+# 食指轮廓，读成「两指捏剑」。cfg=1.0 下 negative 无效，全手五指握持写进正向并 lint 强制。
+GRIP_PHRASES = ('full-hand grip', 'all five fingers', 'no two-finger pinch')
+
 # 每位一个固定 seed，保证同源重制可复现；与 H3 镜头的 seed 体系互不干扰
 SEEDS = {
     'red': 881234101, 'white': 881234102, 'black': 881234103, 'taoist': 881234104,
@@ -196,6 +200,9 @@ def lint(payloads: dict, bible: dict, landscape: bool = False,
             for phrase in FACE_PHRASES:
                 if phrase not in pr:
                     errs.append(f'{key} 正向提示词缺东亚面孔/中式服装约束 {phrase}')
+            for phrase in GRIP_PHRASES:
+                if phrase not in pr:
+                    errs.append(f'{key} 正向提示词缺全手握剑约束 {phrase}')
         want_latent = ['8', 0] if landscape else ['4', 2]
         if p['5']['inputs']['latent_image'] != want_latent:
             errs.append(f'{key} latent_image 接线不符合 landscape={landscape}')

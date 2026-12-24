@@ -534,7 +534,8 @@ def main():
             'review': 'docs/assets/风云决-V9.4-八张定妆图同源复核.json',
             'status': '8 张全部同源重制完成（3 P0 + 5 P1），12-24 换轨为 Qwen-Image 2.1 C 清透冷冽口径'
                       '（冷调晨雾 + 虚化石拱门，八张共用背景），已覆盖部署到 /root/ComfyUI/input/；'
-                      '12-24 15:22 萧断雁单条返修为短空袖贴肩收口 + 东亚骨相 + 中式交领袍，其余七张未动',
+                      '12-24 15:22 萧断雁单条返修为短空袖贴肩收口 + 东亚骨相 + 中式交领袍，'
+                      '15:58 再补全手五指握剑，其余七张未动',
             'style': {'anchor': 'templates/fengyunjue_v9_4_style_c_anchors.json',
                       'prompts': 'templates/fengyunjue_v9_4_style_c_prompts.json',
                       'black_short_sleeve_variants': 'templates/fengyunjue_v9_4_black_short_sleeve_prompts.json',
@@ -552,7 +553,15 @@ def main():
                              'batch': 'V94QW36/black__ss7（编号 311–313 之一，seed_shift=487）',
                              'change': '萧断雁短空袖贴肩收口 + 东亚骨相 + 中式交领袍；'
                                        'FACE_PHRASES lint 已加入 tools/v9_4_qwen21.py',
-                             'verification': '本地/远端 md5 一致、与 _3 备份 CHANGED、接触表重出；其余七张未动'}},
+                             'verification': '本地/远端 md5 一致、与 _3 备份 CHANGED、接触表重出；其余七张未动'},
+                         'grip_incremental': {
+                             'at': '2026-12-24 15:58', 'file': 'yangguo_v4.jpg',
+                             'trigger': '用户「用两个指头握剑啊？」',
+                             'backup': '/root/v94_input_backup_20261224_4/',
+                             'batch': 'V94QW37/black__gg2（编号 314–316 之一，seed_shift=631）',
+                             'change': '萧断雁补全手五指握剑；GRIP_PHRASES lint 已加入 tools/v9_4_qwen21.py',
+                             'verification': '本地/远端 md5 一致 25a32bc4167c88cbc08eacf4c0eda59d、'
+                                             '与 _4 备份 CHANGED、接触表重出；其余七张未动'}},
             'not_deployed': '8 张参考图已替换，但未重跑任何 REF2VA 镜头、未重新生成成片；'
                             '90 镜中 63 镜挂 cast_pictures，需分批重跑',
         },
