@@ -33,9 +33,15 @@
     "cond_log": "Splitting conds to windows; using region 0 for window 0-106 with center ratio 0.123",
     "freenoise": "Context windows: Applying FreeNoise",
     "progress_bar": "0%| 0/8 [00:00<?, ?it/s] 采样已启动",
-    "gpu_peak_observed_mib": 26531,
+    "gpu_peak_observed_mib": 31961,
     "gpu_during_sampling_mib": 19023,
-    "gpu_utilization": "100%"
+    "gpu_utilization": "100%",
+    "windows_per_step": "Context window 1/5..5/5 全部遍历（每步 5 窗口，与基线一致）",
+    "first_step_measured_s_it": 1110.04,
+    "first_step_elapsed": "18:30",
+    "tqdm_progress": "1/8",
+    "tqdm_eta_remaining": "2:09:30（7 步）",
+    "first_step_log": "12%| 1/8 [18:30<2:09:30, 1110.04s/it, Model Initialization complete!]"
   },
   "baseline_reference": {
     "source": "docs/风云决-V9-61s与8GB低显存保证清单.md §6",
@@ -47,13 +53,16 @@
     "decode": "全量 VAEDecode GPU 0% 停滞 >17min 后 /interrupt"
   },
   "extrapolation": {
-    "basis": "优化档与基线同画布、同 1467 帧 / 432 latent 帧、同 context length 107 / overlap 12 / 5 窗口，日志逐字一致；单步计算量口径相同",
-    "step_seconds_assumed": 1106.09,
+    "basis": "优化档与基线同画布、同 1467 帧 / 432 latent 帧、同 context length 107 / overlap 12 / 5 窗口，日志逐字一致；首步实测 1110.04 s/it 对基线 1106.09 s/it 仅 +0.36%，证实单步计算量未变",
+    "step_seconds_measured": 1110.04,
+    "baseline_step_seconds": 1106.09,
+    "step_delta_pct": 0.36,
     "fast_steps": 8,
-    "sampling_seconds": 8848.72,
-    "sampling_hours": 2.46,
-    "speedup_vs_baseline": 3.75,
-    "note": "8step 蒸馏权重为 pruned int8_convrot，单步可能略快于基线；分块解码替换全量解码后不再有 >17min 停滞。真实 s/it 与总时长以首步进度条及 Prompt executed 为准，本文件随观测更新。"
+    "sampling_seconds": 8880.32,
+    "sampling_hours": 2.47,
+    "speedup_vs_baseline": 3.74,
+    "tqdm_total_estimate": "18:30 + 2:09:30 ≈ 2:28:00（与 8×1110.04s 外推吻合）",
+    "note": "提速全部来自步数 30→8，不是权重更快；8step 蒸馏权重把所需步数降到 8，单步成本与 int8 基线相同。分块解码能否消除 >17min 停滞仍待 8 步跑完后的解码阶段实测，当前不作为已验证结论。"
   },
   "quality_ab": {
     "status": "pending",
@@ -62,7 +71,7 @@
     "fallback": "8 步不达标先回退 steps=12，再考虑 30 步；不以降画布/降量化精度补画质"
   },
   "pending": [
-    "首步真实 s/it 与 8 步总耗时",
+    "剩余 7 步完成与分块解码阶段是否无停滞",
     "完整 61s 成片 ffprobe 与音轨",
     "与 baseline_32gb 的同 seed 抽帧 A/B"
   ]
