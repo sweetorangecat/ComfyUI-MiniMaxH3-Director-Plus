@@ -280,29 +280,27 @@ def build_workflow(plan: dict, story: dict, ref_images: list[str],
     sampled = _node(wf, "304", "SamplerCustomAdvanced", noise=noise,
                     guider=guider, sampler=sampler, sigmas=sigmas,
                     latent_image=[r2v_links[0][0], 1])
-    # 62GB cgroup 实测教训：8 步采样完成后 UNET+CLIP 仍驻留宿主内存（~48GB），
-    # 叠加 1467 帧 1344x768 fp32 解码帧（~18GB）触发 OOM Kill（exit 137）。
-    # 在采样与解码之间插入 PurgeVRAM V2：latent 原样透传，先卸载全部模型/缓存。
-    decode_src = sampled
-    audio_idx = 1
+    # 62GB cgroup OOM（R1 exit137）+ 音频 IndexError（R2）双重教训：
+    # (1) 解码前必须卸载 UNET+CLIP（~46GB 宿主内存），否则叠加 ~18GB 解码帧超 62GiB 被 OOM Kill。
+    # (2) H3 latent 是 NestedTensor((video,audio))；音频必须取 304 的 output 1（denoised，
+    #     经 process_latent_out/_scale_audio_slice 做音频缩放），output 0 未缩放、结构不同，
+    #     喂音频解码会 IndexError。音频很小，用非分块 VAEDecodeAudio 避开 tiled 音频维度 bug。
+    # 两个 PurgeVRAM V2 分别透传 output 0（视频）/output 1（音频），逐字保留基线张量路由。
+    video_src = sampled           # [304, 0]
+    audio_src = [sampled[0], 1]   # [304, 1]
     if purge_before_decode:
-        decode_src = _node(wf, "309", "LayerUtility: PurgeVRAM V2",
-                           anything=sampled, purge_cache=True, purge_models=True)
-        # PurgeVRAM V2 只有 1 个输出槽；denoise=1.0 时 304 的 0/1 输出是同一
-        # 最终 latent，音频改从透传后的索引 0 取，避免越界。
-        audio_idx = 0
+        video_src = _node(wf, "309", "LayerUtility: PurgeVRAM V2",
+                          anything=sampled, purge_cache=True, purge_models=True)
+        audio_src = _node(wf, "310", "LayerUtility: PurgeVRAM V2",
+                          anything=[sampled[0], 1], purge_cache=True, purge_models=True)
     if tiled_decode:
-        # 8GB 档：官方时空分块解码，避免 1467 帧全量 VAE 解码爆显存
-        frames = _node(wf, "305", "VAEDecodeTiled", samples=decode_src, vae=vvae,
+        # 视频帧巨大：官方时空分块解码，避免 1467 帧全量 VAE 解码爆显存
+        frames = _node(wf, "305", "VAEDecodeTiled", samples=video_src, vae=vvae,
                        tile_size=tile_size, overlap=64,
                        temporal_size=temporal_size, temporal_overlap=8)
-        sound = _node(wf, "306", "VAEDecodeAudioTiled",
-                      samples=[decode_src[0], audio_idx], vae=avae,
-                      tile_size=512, overlap=64)
     else:
-        frames = _node(wf, "305", "VAEDecode", samples=decode_src, vae=vvae)
-        sound = _node(wf, "306", "VAEDecodeAudio",
-                      samples=[decode_src[0], audio_idx], vae=avae)
+        frames = _node(wf, "305", "VAEDecode", samples=video_src, vae=vvae)
+    sound = _node(wf, "306", "VAEDecodeAudio", samples=audio_src, vae=avae)
     video = _node(wf, "307", "CreateVideo", images=frames, fps=24.0, audio=sound)
     _node(wf, "308", "SaveVideo", video=video, filename_prefix=prefix,
           format="auto")
@@ -399,22 +397,25 @@ def validate_workflow(wf: dict, plan: dict, prompts: list[dict],
     if ref_audios and not any(n["class_type"] in ("VAEDecodeAudio", "VAEDecodeAudioTiled")
                               for n in wf.values()):
         problems.append("接了参考音频但没有音频解码节点")
-    # 解码前内存卸载契约（62GB cgroup OOM 教训）：
-    # 若存在 309 卸载节点，必须是 PurgeVRAM V2、透传 304 的 latent，
-    # 且两个解码器都从 309 取 samples（否则模型驻留内存叠加解码帧会 OOM）。
+    # 解码前内存卸载 + 音频路由契约（R1 OOM / R2 音频 IndexError 教训）：
+    # 309 透传 304 output 0 给视频解码；310 透传 304 output 1（denoised，含音频缩放）给音频解码；
+    # 音频必须用非分块 VAEDecodeAudio（tiled 音频路径对 H3 nested 音频有维度 bug）。
     if "309" in wf:
-        purge = wf["309"]
-        if purge["class_type"] != "LayerUtility: PurgeVRAM V2":
-            problems.append("节点 309 不是 PurgeVRAM V2")
-        pi = purge.get("inputs", {})
-        if pi.get("anything") != ["304", 0]:
-            problems.append("PurgeVRAM 未透传 SamplerCustomAdvanced 的 latent")
-        if not (pi.get("purge_cache") and pi.get("purge_models")):
-            problems.append("PurgeVRAM 未同时开启 purge_cache/purge_models")
-        for nid in ("305", "306"):
-            src = wf.get(nid, {}).get("inputs", {}).get("samples")
-            if not (isinstance(src, list) and src == ["309", 0]):
-                problems.append("解码节点 %s 未从 PurgeVRAM 输出 0 取 samples" % nid)
+        for nid, src_out, dec in (("309", ["304", 0], "305"),
+                                  ("310", ["304", 1], "306")):
+            purge = wf.get(nid, {})
+            if purge.get("class_type") != "LayerUtility: PurgeVRAM V2":
+                problems.append("节点 %s 不是 PurgeVRAM V2" % nid)
+            pi = purge.get("inputs", {})
+            if pi.get("anything") != src_out:
+                problems.append("PurgeVRAM %s 未透传 304 输出 %s" % (nid, src_out[1]))
+            if not (pi.get("purge_cache") and pi.get("purge_models")):
+                problems.append("PurgeVRAM %s 未同时开启 purge_cache/purge_models" % nid)
+            src = wf.get(dec, {}).get("inputs", {}).get("samples")
+            if not (isinstance(src, list) and src == [nid, 0]):
+                problems.append("解码节点 %s 未从 PurgeVRAM %s 输出 0 取 samples" % (dec, nid))
+        if wf.get("306", {}).get("class_type") != "VAEDecodeAudio":
+            problems.append("音频解码应为非分块 VAEDecodeAudio")
     if len(ref_images) > 9 or len(ref_audios) > 3:
         problems.append("超过官方上限 9 图 / 3 音频")
 

@@ -91,13 +91,34 @@
     "submit_check": "PASS node_errors={}，QUEUE_AFTER running=1（本次有意保留执行，--no-delete）",
     "service_restart": "start-comfyui.sh + nohup 恢复 0.48.2，日志 start_0482_r2.log，队列 0/0 后提交",
     "workflow_nodes": 30,
-    "monitor": "/tmp/wf_report/fast768_r2_monitor.py（采样进度 + cgroup memory.current + 解码 + 出片 ffprobe）",
-    "status": "running",
-    "expected": "8 步 × ~1106s ≈ 2.46h 采样 + 分块解码；解码阶段宿主内存应因 purge 显著回落（待实测）"
+    "sampling_completed": "8/8 [2:28:57，平均 ~1105 s/it]，全程实测坐实 2.46h 外推",
+    "purge_verified": "PurgeVRAM 生效：采样期 cgroup 内存 ~58GB，解码前卸载后回落到 10.77GB，进程未被 OOM Kill（R1 的 exit137 已解决）",
+    "failure": "音频解码 VAEDecodeAudioTiled 报 IndexError: tuple index out of range（tiled_scale_multidim mask.shape[d]），history status=error，无成片",
+    "root_cause": "R2 把音频源从 304 output 1 改走 output 0 透传是错的：H3 latent 是 NestedTensor((video,audio))，SamplerCustomAdvanced output 1(denoised) 经 process_latent_out/_scale_audio_slice 做音频缩放，是音频 VAE 期望的输入；output 0 未缩放、结构不同，喂音频解码取到错误维度张量。且 tiled 音频路径对 H3 nested 音频有维度 bug",
+    "evidence": [
+      "nodes_minimax_h3.py:103 return {\"samples\": NestedTensor((video, audio))}",
+      "model_base.py:2281 process_latent_out → _scale_audio_slice(latent, 1/audio_scale)（仅作用于 output 1）",
+      "nodes_audio.py:100 vae_decode_audio: latent=samples[\"samples\"]; if is_nested: latent=unbind()[-1]",
+      "sd.py:1493 decode_tiled 按 ndim 分发；R2 误入 2D decode_tiled_ 路径致 mask 维度越界"
+    ]
+  },
+  "r3_fix": {
+    "change": "两个 PurgeVRAM V2 分别透传：309←304 output 0 给视频解码（VAEDecodeTiled），310←304 output 1（含音频缩放）给音频解码；音频改用非分块 VAEDecodeAudio（音频很小，避开 tiled 音频维度 bug），四档默认生效",
+    "routing_preserved": "video←[304,0]、audio←[304,1] 与基线逐字一致，仅各加一层 purge 透传",
+    "validation": "静态契约新增 309/310 透传与音频非分块断言；OI 真值 158 节点 PASS；pytest 70 passed",
+    "probe": {
+      "tool": "tools/v9_longfilm_probe5s.py",
+      "prompt_id": "7f14d205-5f6e-4cee-af33-abd37abc74e5",
+      "config": "length=124(5s)/1 窗口/1344×768/8 步/fasth3_omniref_8step_pruned_int8_convrot/双 purge/视频分块+音频非分块",
+      "purpose": "投入 2.5h 全片前先用 ~15min 短探针验证全链路（采样+双 purge+视频分块解码+音频非分块解码+出片）",
+      "status": "running"
+    },
+    "status": "probe_running"
   },
   "pending": [
-    "R2 剩余步数完成、purge 后解码阶段宿主内存实测",
-    "完整 61s 成片 ffprobe 与音轨（1464 帧 / 61s / 1344×768）",
+    "5s 探针出片 ffprobe（视频轨+音频轨）确认 R3 接线正确",
+    "探针通过后提交 61s 全片 R3，监控解码阶段宿主内存与出片",
+    "完整 61s 成片 ffprobe（1464 帧 / 61s / 1344×768 / 音轨）",
     "与 baseline_32gb 的同 seed 抽帧 A/B"
   ]
 }

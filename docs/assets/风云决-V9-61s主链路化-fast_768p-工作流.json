@@ -480,6 +480,20 @@
    "title": "LayerUtility: PurgeVRAM V2"
   }
  },
+ "310": {
+  "class_type": "LayerUtility: PurgeVRAM V2",
+  "inputs": {
+   "anything": [
+    "304",
+    1
+   ],
+   "purge_cache": true,
+   "purge_models": true
+  },
+  "_meta": {
+   "title": "LayerUtility: PurgeVRAM V2"
+  }
+ },
  "305": {
   "class_type": "VAEDecodeTiled",
   "inputs": {
@@ -501,21 +515,19 @@
   }
  },
  "306": {
-  "class_type": "VAEDecodeAudioTiled",
+  "class_type": "VAEDecodeAudio",
   "inputs": {
    "samples": [
-    "309",
+    "310",
     0
    ],
    "vae": [
     "7",
     0
-   ],
-   "tile_size": 512,
-   "overlap": 64
+   ]
   },
   "_meta": {
-   "title": "VAEDecodeAudioTiled"
+   "title": "VAEDecodeAudio"
   }
  },
  "307": {

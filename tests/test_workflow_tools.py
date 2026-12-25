@@ -1620,17 +1620,21 @@ def test_v9_longfilm_workflow_contract():
     prompts = json.loads(pr_path.read_text(encoding="utf-8"))
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
 
-    assert len(wf) == 30 and len(prompts["intervals"]) == len(plan["windows"]) == 5
+    assert len(wf) == 31 and len(prompts["intervals"]) == len(plan["windows"]) == 5
     assert not m.validate_workflow(wf, plan, prompts["intervals"],
                                    prompts["ref_images"], prompts["ref_audios"])
 
-    # 解码前内存卸载契约（62GB cgroup OOM 教训）：309 透传 304，解码从 309 取 0
+    # 解码前内存卸载 + 音频路由契约（R1 OOM / R2 音频 IndexError 教训）：
+    # 309 透传 304 output 0 给视频；310 透传 304 output 1（含音频缩放）给音频；音频非分块。
     assert wf["309"]["class_type"] == "LayerUtility: PurgeVRAM V2"
     assert wf["309"]["inputs"]["anything"] == ["304", 0]
     assert wf["309"]["inputs"]["purge_cache"] is True
     assert wf["309"]["inputs"]["purge_models"] is True
+    assert wf["310"]["class_type"] == "LayerUtility: PurgeVRAM V2"
+    assert wf["310"]["inputs"]["anything"] == ["304", 1]
     assert wf["305"]["inputs"]["samples"] == ["309", 0]
-    assert wf["306"]["inputs"]["samples"] == ["309", 0]
+    assert wf["306"]["inputs"]["samples"] == ["310", 0]
+    assert wf["306"]["class_type"] == "VAEDecodeAudio"
 
     # ContextWindows 契约
     cw = wf["4"]["inputs"]
@@ -1693,7 +1697,7 @@ def test_v9_longfilm_workflow_contract():
                                    prompts["ref_images"], prompts["ref_audios"])
     assert len([v for v in low_wf.values()
                 if v["class_type"] == "MiniMaxH3ReferenceToVideo"]) == 17
-    assert len(low_wf) == len(set(low_wf)) == 30 + 12 + 12
+    assert len(low_wf) == len(set(low_wf)) == 31 + 12 + 12
 
     r = subprocess.run([sys.executable, str(tool), "--check", str(wf_path)],
                        cwd=str(root), capture_output=True, text=True)
@@ -1792,7 +1796,7 @@ def test_v9_longfilm_lowvram_profiles_and_fallback():
         assert wf["1"]["inputs"]["unet_name"] == p["unet"]
         assert wf["5"]["inputs"]["clip_name"] == p["clip"]
         assert wf["305"]["class_type"] == "VAEDecodeTiled"
-        assert wf["306"]["class_type"] == "VAEDecodeAudioTiled"
+        assert wf["306"]["class_type"] == "VAEDecodeAudio"
         assert not wft.validate_workflow(wf, plan, pr["intervals"],
                                         pr["ref_images"], pr["ref_audios"])
         assert pr["ref_images"] == prof.REF_IMAGES
@@ -1869,5 +1873,6 @@ def test_v9_longfilm_fast768_quality_conserving_contract():
     assert fast["301"]["inputs"]["steps"] == 8
     assert base["305"]["class_type"] == "VAEDecode"
     assert fast["305"]["class_type"] == "VAEDecodeTiled"
-    assert fast["306"]["class_type"] == "VAEDecodeAudioTiled"
+    assert fast["306"]["class_type"] == "VAEDecodeAudio"
+    assert base["306"]["class_type"] == "VAEDecodeAudio"
     assert fast["4"]["inputs"]["sequential_steps"] == 0
