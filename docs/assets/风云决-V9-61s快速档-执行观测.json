@@ -134,13 +134,41 @@
     "workflow_nodes": 31,
     "workflow": "docs/assets/风云决-V9-61s主链路化-fast_768p-工作流.json（309←[304,0] 视频 / 310←[304,1] 音频 / VAEDecodeAudio 非分块）",
     "monitor": "/tmp/wf_report/fast768_r3_monitor.py（以 /history 状态为唯一完成判据；采样进度+cgroup 内存+出片 ffprobe）",
-    "status": "running",
-    "expected": "8 步 × ~1106s ≈ 2.47h 采样 + 双 purge 卸载 + 视频分块解码 + 音频非分块解码；预计 ~17:30 GMT+8 前后出片"
+    "status": "success",
+    "sampling_completed": "8/8 [2:27:19，平均 1104.92 s/it]，17:22 完成；单步与 R1/R2 实测一致",
+    "purge_verified": "解码前 cgroup 内存 59.87GB → 16.89GB（双 PurgeVRAM 卸载生效），全程无 OOM Kill",
+    "decode_and_save": "17:22 采样完成 → 17:28 出片，约 6min；无基线探针的 >17min GPU 0% 停滞",
+    "total_wall_hours": 2.58,
+    "output_file_remote": "/root/ComfyUI/output/FYJ9LF61_FAST768_R3_00001_.mp4",
+    "output_file_local": "output/v9_longfilm/FYJ9LF61_FAST768_R3_00001_.mp4",
+    "md5": "e36ec5957650237d9f2547a2cd11431b（远端与本地一致）",
+    "ffprobe": {
+      "video": "h264 1344x768 24fps 1467 帧",
+      "audio": "aac 32000Hz 2ch 1912 帧",
+      "duration_s": 61.125,
+      "size_bytes": 67749203,
+      "note": "1467 帧 / 61.125s 是 H3 帧网格取整结果（nearest_h3_length(1464)=1467），与执行计划一致"
+    },
+    "audio_level": "mean_volume -25.5 dB / max_volume -1.1 dB（真实音频内容，非静音）",
+    "frame_check": {
+      "frames": ["4s(W1)", "13.4s(W1→2 接缝)", "26.9s(W2→3 接缝)", "40.4s(W3→4 接缝)", "53.8s(W4→5)", "60.5s(W5 尾)"],
+      "pass": [
+        "W1 与接缝 1→2：A 黑衣左 / B 赭衣右、缺口刀、两盏纸灯笼、雨夜石阶与拱桥背景均保持",
+        "接缝 3→4：左右构图恢复、A 持缺口刀、身份可辨",
+        "全片无黑帧/坏帧/解码花屏，画面为真实连续动作"
+      ],
+      "drift_found": [
+        "接缝 2→3（26.9s）：左右构图翻转（B 左 A 右倒地），B 的缺口刀漂移成长竹棍，灯笼被打落在地",
+        "接缝 3→4（40.4s）：灯笼数量 2→4、新增月亮与竹竿/葫芦等环境道具漂移",
+        "W5 尾（60.5s）：黑衣者出现 B 的络腮胡+发髻特征，疑似 A/B 身份融合",
+        "13.4s：刀插在右侧柱子上（道具瞬移伪影）"
+      ],
+      "verdict": "工程链路 PASS；跨窗口身份/道具/环境一致性存在漂移，参考绑定缓解但未完全锁死，属 8 步蒸馏+窗口续接的内容层局限，需 A/B 与提示词加固迭代"
+    }
   },
   "pending": [
-    "61s 全片 R3 采样 8 步完成（~2.5h）",
-    "解码阶段宿主内存实测（purge 后应从 ~58GB 回落）与出片",
-    "完整 61s 成片 ffprobe（1464 帧 / 61s / 1344×768 / 音轨）",
-    "与 baseline_32gb 的同 seed 抽帧 A/B"
+    "与 baseline_32gb 的同 seed 抽帧 A/B（8 步 vs 30 步画质）",
+    "跨窗口漂移治理：区间提示词逐窗口重复身份/道具锁、sequential_steps>0 融合、必要时 steps=12 回退",
+    "120s 总装三项裁定、0.50.0 再升级（未执行）"
   ]
 }
