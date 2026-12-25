@@ -15,7 +15,8 @@
     "context_overlap": 39,
     "windows": 5,
     "steps": 8,
-    "decode": ["VAEDecodeTiled", "VAEDecodeAudioTiled"],
+    "decode": ["VAEDecodeTiled", "VAEDecodeAudio"],
+    "purge_before_decode": ["309←304 output0（视频）", "310←304 output1（音频，含 process_latent_out 缩放）"],
     "ref_images": 3,
     "ref_audios": 1,
     "prefix": "FYJ9LF61_FAST768"
@@ -111,13 +112,34 @@
       "prompt_id": "7f14d205-5f6e-4cee-af33-abd37abc74e5",
       "config": "length=124(5s)/1 窗口/1344×768/8 步/fasth3_omniref_8step_pruned_int8_convrot/双 purge/视频分块+音频非分块",
       "purpose": "投入 2.5h 全片前先用 ~15min 短探针验证全链路（采样+双 purge+视频分块解码+音频非分块解码+出片）",
-      "status": "running"
+      "status": "success",
+      "completed_at": "2026-12-25 14:51 GMT+8（提交 14:43，全程 ~8min 含模型加载）",
+      "context_log": "Not using context windows since context length (107) exceeds input frames (37)（短探针单窗口直采，符合预期）",
+      "output_file": "/root/ComfyUI/output/FYJ9LF61_PROBE5S_00001_.mp4",
+      "ffprobe": {
+        "video": "h264 1344x768 24fps 124 帧",
+        "audio": "aac 32000Hz 2ch 163 帧（音频轨存在且非空，R2 的 IndexError 已消除）",
+        "duration_s": 5.167,
+        "size_bytes": 3887475
+      },
+      "verdict": "R3 接线全链路 PASS：采样→双 PurgeVRAM→VAEDecodeTiled→VAEDecodeAudio→CreateVideo→SaveVideo 出片，视频+音频双轨正常"
     },
-    "status": "probe_running"
+    "status": "probe_passed"
+  },
+  "r3_run": {
+    "prompt_id": "f577ce6c-58aa-41ea-9b61-698ff61b36af",
+    "submitted_at": "2026-12-25 14:53 GMT+8",
+    "prefix": "FYJ9LF61_FAST768_R3",
+    "submit_check": "PASS node_errors={}，QUEUE_BEFORE 0/0，QUEUE_AFTER running=1（--no-delete 有意保留执行）",
+    "workflow_nodes": 31,
+    "workflow": "docs/assets/风云决-V9-61s主链路化-fast_768p-工作流.json（309←[304,0] 视频 / 310←[304,1] 音频 / VAEDecodeAudio 非分块）",
+    "monitor": "/tmp/wf_report/fast768_r3_monitor.py（以 /history 状态为唯一完成判据；采样进度+cgroup 内存+出片 ffprobe）",
+    "status": "running",
+    "expected": "8 步 × ~1106s ≈ 2.47h 采样 + 双 purge 卸载 + 视频分块解码 + 音频非分块解码；预计 ~17:30 GMT+8 前后出片"
   },
   "pending": [
-    "5s 探针出片 ffprobe（视频轨+音频轨）确认 R3 接线正确",
-    "探针通过后提交 61s 全片 R3，监控解码阶段宿主内存与出片",
+    "61s 全片 R3 采样 8 步完成（~2.5h）",
+    "解码阶段宿主内存实测（purge 后应从 ~58GB 回落）与出片",
     "完整 61s 成片 ffprobe（1464 帧 / 61s / 1344×768 / 音轨）",
     "与 baseline_32gb 的同 seed 抽帧 A/B"
   ]

@@ -1876,3 +1876,38 @@ def test_v9_longfilm_fast768_quality_conserving_contract():
     assert fast["306"]["class_type"] == "VAEDecodeAudio"
     assert base["306"]["class_type"] == "VAEDecodeAudio"
     assert fast["4"]["inputs"]["sequential_steps"] == 0
+
+
+def test_v9_longfilm_probe5s_wiring_matches_fast768():
+    """5s 探针必须与 fast_768p 同权重/同画布/同参考/同 R3 解码路由（真机已 PASS）。"""
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parent.parent
+    r = subprocess.run([sys.executable, str(root / "tools" / "v9_longfilm_probe5s.py")],
+                       capture_output=True, text=True, cwd=str(root))
+    assert r.returncode == 0, r.stdout + r.stderr
+    wf = json.loads((root / "output" / "v9_probe5s_workflow.json").read_text(encoding="utf-8"))
+    fast = json.loads((root / "docs" / "assets" /
+                       "风云决-V9-61s主链路化-fast_768p-工作流.json").read_text(encoding="utf-8"))
+
+    # 只缩长度：124 帧 / 1 窗口，其余口径与快速档一致
+    assert wf["100"]["inputs"]["length"] == 124
+    assert wf["1"]["inputs"]["unet_name"] == fast["1"]["inputs"]["unet_name"]
+    assert wf["5"]["inputs"]["clip_name"] == fast["5"]["inputs"]["clip_name"]
+    assert (wf["100"]["inputs"]["width"], wf["100"]["inputs"]["height"]) == (1344, 768)
+    assert wf["301"]["inputs"]["steps"] == fast["301"]["inputs"]["steps"] == 8
+
+    # R3 路由：双 PurgeVRAM 分别透传 output0/1，音频非分块
+    assert wf["309"]["inputs"]["anything"] == ["304", 0]
+    assert wf["310"]["inputs"]["anything"] == ["304", 1]
+    assert wf["305"]["class_type"] == "VAEDecodeTiled"
+    assert wf["305"]["inputs"]["samples"] == ["309", 0]
+    assert wf["306"]["class_type"] == "VAEDecodeAudio"
+    assert wf["306"]["inputs"]["samples"] == ["310", 0]
+
+    # 参考契约不降：3 图 + 1 音频全套
+    ins = wf["100"]["inputs"]
+    assert [k for k in ins if k.startswith("ref_images.ref_image_")] == [
+        "ref_images.ref_image_%d" % j for j in range(3)]
+    assert "ref_audios.ref_audio_0" in ins
+    assert "<Audio 1>" in ins["prompt"] and "<Picture 1>" in ins["prompt"]
