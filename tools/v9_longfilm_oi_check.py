@@ -96,8 +96,10 @@ def check_workflow(wf: dict, oi: dict) -> list[str]:
                 continue
             if name in defs:
                 typ = defs[name][0]
+                # ComfyUI 通配符 * 与任何类型兼容（PurgeVRAM V2 的 anything/any）
                 if isinstance(typ, str) and typ != outs[out_idx] \
-                        and typ not in ('COMFY_AUTOGROW_V3',):
+                        and typ not in ('COMFY_AUTOGROW_V3',) \
+                        and typ != '*' and outs[out_idx] != '*':
                     problems.append('节点 %s 的 %s 连线类型 %s != 源输出 %s' %
                                     (nid, name, typ, outs[out_idx]))
     return problems

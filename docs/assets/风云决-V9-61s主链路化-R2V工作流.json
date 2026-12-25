@@ -466,11 +466,25 @@
    "title": "SamplerCustomAdvanced"
   }
  },
+ "309": {
+  "class_type": "LayerUtility: PurgeVRAM V2",
+  "inputs": {
+   "anything": [
+    "304",
+    0
+   ],
+   "purge_cache": true,
+   "purge_models": true
+  },
+  "_meta": {
+   "title": "LayerUtility: PurgeVRAM V2"
+  }
+ },
  "305": {
   "class_type": "VAEDecode",
   "inputs": {
    "samples": [
-    "304",
+    "309",
     0
    ],
    "vae": [
@@ -486,8 +500,8 @@
   "class_type": "VAEDecodeAudio",
   "inputs": {
    "samples": [
-    "304",
-    1
+    "309",
+    0
    ],
    "vae": [
     "7",

@@ -1620,9 +1620,17 @@ def test_v9_longfilm_workflow_contract():
     prompts = json.loads(pr_path.read_text(encoding="utf-8"))
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
 
-    assert len(wf) == 29 and len(prompts["intervals"]) == len(plan["windows"]) == 5
+    assert len(wf) == 30 and len(prompts["intervals"]) == len(plan["windows"]) == 5
     assert not m.validate_workflow(wf, plan, prompts["intervals"],
                                    prompts["ref_images"], prompts["ref_audios"])
+
+    # 解码前内存卸载契约（62GB cgroup OOM 教训）：309 透传 304，解码从 309 取 0
+    assert wf["309"]["class_type"] == "LayerUtility: PurgeVRAM V2"
+    assert wf["309"]["inputs"]["anything"] == ["304", 0]
+    assert wf["309"]["inputs"]["purge_cache"] is True
+    assert wf["309"]["inputs"]["purge_models"] is True
+    assert wf["305"]["inputs"]["samples"] == ["309", 0]
+    assert wf["306"]["inputs"]["samples"] == ["309", 0]
 
     # ContextWindows 契约
     cw = wf["4"]["inputs"]
@@ -1685,7 +1693,7 @@ def test_v9_longfilm_workflow_contract():
                                    prompts["ref_images"], prompts["ref_audios"])
     assert len([v for v in low_wf.values()
                 if v["class_type"] == "MiniMaxH3ReferenceToVideo"]) == 17
-    assert len(low_wf) == len(set(low_wf)) == 29 + 12 + 12
+    assert len(low_wf) == len(set(low_wf)) == 30 + 12 + 12
 
     r = subprocess.run([sys.executable, str(tool), "--check", str(wf_path)],
                        cwd=str(root), capture_output=True, text=True)

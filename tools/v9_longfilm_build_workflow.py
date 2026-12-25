@@ -63,6 +63,7 @@ REQUIRED_INPUTS = {
     "RandomNoise": ["noise_seed"],
     "SamplerCustomAdvanced": ["noise", "guider", "sampler", "sigmas",
                               "latent_image"],
+    "LayerUtility: PurgeVRAM V2": ["anything", "purge_cache", "purge_models"],
     "VAEDecode": ["samples", "vae"],
     "VAEDecodeAudio": ["samples", "vae"],
     "VAEDecodeTiled": ["samples", "vae", "tile_size", "overlap",
@@ -215,7 +216,8 @@ def build_workflow(plan: dict, story: dict, ref_images: list[str],
                    sequential_steps: int = 0, width: int = 1344, height: int = 768,
                    tiled_decode: bool = False, tile_size: int = 512,
                    temporal_size: int = 64, unet: str = UNET,
-                   clip_model: str = CLIP) -> tuple[dict, list[dict]]:
+                   clip_model: str = CLIP,
+                   purge_before_decode: bool = True) -> tuple[dict, list[dict]]:
     prompts = interval_prompts(story, plan, ref_images, ref_audios)
     n = len(plan["windows"])
     assert len(prompts) == n and n == len(plan["intervals"])
@@ -278,17 +280,29 @@ def build_workflow(plan: dict, story: dict, ref_images: list[str],
     sampled = _node(wf, "304", "SamplerCustomAdvanced", noise=noise,
                     guider=guider, sampler=sampler, sigmas=sigmas,
                     latent_image=[r2v_links[0][0], 1])
+    # 62GB cgroup 实测教训：8 步采样完成后 UNET+CLIP 仍驻留宿主内存（~48GB），
+    # 叠加 1467 帧 1344x768 fp32 解码帧（~18GB）触发 OOM Kill（exit 137）。
+    # 在采样与解码之间插入 PurgeVRAM V2：latent 原样透传，先卸载全部模型/缓存。
+    decode_src = sampled
+    audio_idx = 1
+    if purge_before_decode:
+        decode_src = _node(wf, "309", "LayerUtility: PurgeVRAM V2",
+                           anything=sampled, purge_cache=True, purge_models=True)
+        # PurgeVRAM V2 只有 1 个输出槽；denoise=1.0 时 304 的 0/1 输出是同一
+        # 最终 latent，音频改从透传后的索引 0 取，避免越界。
+        audio_idx = 0
     if tiled_decode:
         # 8GB 档：官方时空分块解码，避免 1467 帧全量 VAE 解码爆显存
-        frames = _node(wf, "305", "VAEDecodeTiled", samples=sampled, vae=vvae,
+        frames = _node(wf, "305", "VAEDecodeTiled", samples=decode_src, vae=vvae,
                        tile_size=tile_size, overlap=64,
                        temporal_size=temporal_size, temporal_overlap=8)
         sound = _node(wf, "306", "VAEDecodeAudioTiled",
-                      samples=[sampled[0], 1], vae=avae,
+                      samples=[decode_src[0], audio_idx], vae=avae,
                       tile_size=512, overlap=64)
     else:
-        frames = _node(wf, "305", "VAEDecode", samples=sampled, vae=vvae)
-        sound = _node(wf, "306", "VAEDecodeAudio", samples=[sampled[0], 1], vae=avae)
+        frames = _node(wf, "305", "VAEDecode", samples=decode_src, vae=vvae)
+        sound = _node(wf, "306", "VAEDecodeAudio",
+                      samples=[decode_src[0], audio_idx], vae=avae)
     video = _node(wf, "307", "CreateVideo", images=frames, fps=24.0, audio=sound)
     _node(wf, "308", "SaveVideo", video=video, filename_prefix=prefix,
           format="auto")
@@ -385,6 +399,22 @@ def validate_workflow(wf: dict, plan: dict, prompts: list[dict],
     if ref_audios and not any(n["class_type"] in ("VAEDecodeAudio", "VAEDecodeAudioTiled")
                               for n in wf.values()):
         problems.append("接了参考音频但没有音频解码节点")
+    # 解码前内存卸载契约（62GB cgroup OOM 教训）：
+    # 若存在 309 卸载节点，必须是 PurgeVRAM V2、透传 304 的 latent，
+    # 且两个解码器都从 309 取 samples（否则模型驻留内存叠加解码帧会 OOM）。
+    if "309" in wf:
+        purge = wf["309"]
+        if purge["class_type"] != "LayerUtility: PurgeVRAM V2":
+            problems.append("节点 309 不是 PurgeVRAM V2")
+        pi = purge.get("inputs", {})
+        if pi.get("anything") != ["304", 0]:
+            problems.append("PurgeVRAM 未透传 SamplerCustomAdvanced 的 latent")
+        if not (pi.get("purge_cache") and pi.get("purge_models")):
+            problems.append("PurgeVRAM 未同时开启 purge_cache/purge_models")
+        for nid in ("305", "306"):
+            src = wf.get(nid, {}).get("inputs", {}).get("samples")
+            if not (isinstance(src, list) and src == ["309", 0]):
+                problems.append("解码节点 %s 未从 PurgeVRAM 输出 0 取 samples" % nid)
     if len(ref_images) > 9 or len(ref_audios) > 3:
         problems.append("超过官方上限 9 图 / 3 音频")
 

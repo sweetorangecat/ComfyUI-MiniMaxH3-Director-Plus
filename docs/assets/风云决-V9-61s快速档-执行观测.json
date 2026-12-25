@@ -70,9 +70,34 @@
     "checkpoints": ["定妆脸与服饰", "缺口刀", "两盏纸灯笼", "雨打石阶", "A 左 B 右构图", "窗口接缝与身份是否重置"],
     "fallback": "8 步不达标先回退 steps=12，再考虑 30 步；不以降画布/降量化精度补画质"
   },
+  "r1_incident": {
+    "prompt_id": "405d7b30-3e76-4637-abfe-ff139c453e9e",
+    "sampling_completed": "8/8 [2:27:25<00:00, 1105.69s/it]（平均单步 1105.69s，与首步 1110.04s 一致）",
+    "failure": "采样全部完成后，AudioVAE 准备阶段进程被 SIGKILL（exit 137），服务宕机，无成片落盘",
+    "root_cause": "容器 cgroup 内存上限 62GiB（memory.max=66571993088，memory.high=60GiB，无 swap）；采样后 UNET 21140MB + TE 25882MB 仍驻留宿主内存（~46GB），叠加 1467 帧 1344×768 fp32 解码帧（~18GB）超限被 OOM Kill；memory.events high=1654831 证实长期内存高压",
+    "evidence": [
+      "start_0482.log: 100%|8/8 [2:27:25] → Model MiniMaxH3AudioVAE prepared → Killed (exit 137)",
+      "/sys/fs/cgroup/memory.max = 66571993088 (62GiB)，宿主 free 显示 503GiB 但容器受限",
+      "dmesg 无记录（容器内不可见），cgroup memory.events high 计数 1654831"
+    ],
+    "fix": "在 SamplerCustomAdvanced(304) 与两个解码器之间插入 LayerUtility: PurgeVRAM V2(309)：latent 原样透传，purge_cache+purge_models 全量卸载模型/缓存后再解码；音频改从 309 输出 0 取（denoise=1.0 时 304 的 0/1 输出为同一最终 latent，PurgeVRAM 仅 1 个输出槽）",
+    "fix_scope": "build_workflow 默认 purge_before_decode=True，四档工作流全部生效；画质/参考/步数/画布零改动",
+    "validation": "静态契约 PASS（含新增 309 透传/双解码器取 0 校验）、OI 真值 154 节点 PASS（通配符 * 兼容）、pytest 70 passed"
+  },
+  "r2_run": {
+    "prompt_id": "d17b6b2c-8af9-46ad-a51e-54eede2278bc",
+    "submitted_at": "2026-12-25 12:09 GMT+8",
+    "prefix": "FYJ9LF61_FAST768_R2",
+    "submit_check": "PASS node_errors={}，QUEUE_AFTER running=1（本次有意保留执行，--no-delete）",
+    "service_restart": "start-comfyui.sh + nohup 恢复 0.48.2，日志 start_0482_r2.log，队列 0/0 后提交",
+    "workflow_nodes": 30,
+    "monitor": "/tmp/wf_report/fast768_r2_monitor.py（采样进度 + cgroup memory.current + 解码 + 出片 ffprobe）",
+    "status": "running",
+    "expected": "8 步 × ~1106s ≈ 2.46h 采样 + 分块解码；解码阶段宿主内存应因 purge 显著回落（待实测）"
+  },
   "pending": [
-    "剩余 7 步完成与分块解码阶段是否无停滞",
-    "完整 61s 成片 ffprobe 与音轨",
+    "R2 剩余步数完成、purge 后解码阶段宿主内存实测",
+    "完整 61s 成片 ffprobe 与音轨（1464 帧 / 61s / 1344×768）",
     "与 baseline_32gb 的同 seed 抽帧 A/B"
   ]
 }
